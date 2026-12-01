@@ -171,6 +171,13 @@
     function getDefault(path, fallback) {
         try {
             var parts = String(path || '').split('.');
+            if (blockDefaults.isContentBody && parts.length) {
+                if (parts[0] === 'consultation_whatsapp') {
+                    parts[0] = 'article_consultation_whatsapp';
+                } else if (parts[0] === 'consultation_tg') {
+                    parts[0] = 'article_consultation_tg';
+                }
+            }
             var cur = blockDefaults;
             for (var i = 0; i < parts.length; i++) {
                 if (!cur || typeof cur !== 'object' || !(parts[i] in cur)) return fallback;
@@ -299,6 +306,9 @@
             || (details.medium && details.medium.source_url)
             || (details.medium_large && details.medium_large.source_url)
             || (details.large && details.large.source_url)
+            || (details.full && details.full.source_url)
+            || media.source_url
+            || media.url
             || '';
     }
 
@@ -313,6 +323,60 @@
             return 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';
         }
         return item.url || '';
+    }
+
+    /**
+     * Поле выбора иконки для карточек блоков темы (Результат, Продвижение и т.п.).
+     * Показывает превью выбранной иконки в редакторе и сохраняет attachment ID в атрибут.
+     */
+    function TolstenkoIconField(props) {
+        if (!MediaUpload || !MediaUploadCheck) {
+            return null;
+        }
+        var value = parseInt(props.value, 10) || 0;
+        var onSelect = props.onSelect || function () {};
+        var onClear = props.onClear || function () {};
+        var keyPrefix = props.keyPrefix || ('icon-field-' + value);
+
+        var mediaRecord = null;
+        if (useSelect) {
+            mediaRecord = useSelect(function (sel) {
+                if (!value) return null;
+                if (!(sel && sel('core') && sel('core').getMedia)) return null;
+                return sel('core').getMedia(value) || null;
+            }, [value]);
+        }
+        var mediaUrl = mediaRecord ? (pickPreviewUrlFromMedia(mediaRecord) || '') : '';
+        var placeholderUrl = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';
+
+        return el('div', { key: keyPrefix + '-wrap', style: { display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap', marginBottom: '8px' } }, [
+            value ? el('img', {
+                key: keyPrefix + '-preview',
+                src: mediaUrl || placeholderUrl,
+                alt: '',
+                style: { width: '44px', height: '44px', objectFit: 'contain', border: '1px solid #ddd', borderRadius: '4px', background: '#fff' }
+            }) : el('span', {
+                key: keyPrefix + '-ph',
+                style: { width: '44px', height: '44px', border: '1px dashed #ccc', borderRadius: '4px', display: 'inline-block', background: '#fff' }
+            }),
+            el(MediaUploadCheck, { key: keyPrefix + '-muc' }, el(MediaUpload, {
+                allowedTypes: ['image'],
+                value: value || undefined,
+                onSelect: function (m) {
+                    var id = (m && m.id) ? (parseInt(m.id, 10) || 0) : 0;
+                    onSelect(id);
+                },
+                render: function (obj) {
+                    return el(Button, { isSecondary: true, onClick: obj.open }, value ? 'Заменить иконку' : 'Иконка (SVG)');
+                }
+            })),
+            value && Button ? el(Button, {
+                key: keyPrefix + '-rm',
+                isDestructive: true,
+                isSmall: true,
+                onClick: function () { onClear(); }
+            }, 'Удалить') : null
+        ]);
     }
 
     // ======== НОВАЯ УНИВЕРСАЛЬНАЯ ФУНКЦИЯ ДЛЯ РЕПИТЕРОВ ========
@@ -1100,6 +1164,13 @@
                     key: 'h',
                     style: { marginTop: 0, marginBottom: '12px', opacity: 0.7, fontSize: '12px' }
                 }, 'Пустые поля и список отзывов — из дефолтов «Отзывы». Если отзывы не выбраны — показываются все. Контент каждого отзыва задаётся в CPT «Отзывы».'),
+                TextControl ? el(TextControl, {
+                    key: 'subtitle',
+                    label: 'Подзаголовок',
+                    value: attrs.block_reviews_subtitle || '',
+                    placeholder: getDefault('reviews.subtitle', ''),
+                    onChange: function (v) { set({ block_reviews_subtitle: v }); }
+                }) : null,
                 TextareaControl ? el(TextareaControl, {
                     key: 't',
                     label: 'Заголовок (HTML)',
@@ -1258,6 +1329,8 @@
             { key: 'block_consultation_tg_btn_text', label: 'Текст кнопки', defaultPath: 'consultation_tg.btn_text' },
             { key: 'block_consultation_tg_btn_url', label: 'Ссылка Telegram', defaultPath: 'consultation_tg.btn_url' },
             { key: 'block_consultation_tg_text_btn', label: 'Подпись под кнопкой', defaultPath: 'consultation_tg.text_btn' },
+            { key: 'block_consultation_tg_color', label: 'Цвет кнопки', defaultPath: 'consultation_tg.color', placeholder: '#2AABEE' },
+            { key: 'block_consultation_tg_color_hover', label: 'Цвет hover', defaultPath: 'consultation_tg.color_hover', placeholder: '#229ED9' },
             { type: 'image', key: 'block_consultation_tg_image', label: 'Фото / аватар' }
         ]
     });
@@ -1371,6 +1444,13 @@
 
             return wrapBlock(blockProps, [
                 el('p', { key: 'l', style: { marginBottom: '8px', fontWeight: '600' } }, 'Решение'),
+                TextControl ? el(TextControl, {
+                    key: 'subtitle',
+                    label: 'Подзаголовок',
+                    value: attrs.block_solution_subtitle || '',
+                    placeholder: getDefault('solution.subtitle', ''),
+                    onChange: function (v) { set({ block_solution_subtitle: v }); }
+                }) : null,
                 TextareaControl ? el(TextareaControl, {
                     key: 'title',
                     label: 'Заголовок (HTML)',
@@ -1936,6 +2016,13 @@
             return wrapBlock(blockProps, [
                 el('p', { key: 'l', style: { marginBottom: '8px', fontWeight: '600' } }, 'Партнёры'),
                 TextControl ? el(TextControl, {
+                    key: 'subtitle',
+                    label: 'Подзаголовок',
+                    value: attrs.block_partners_subtitle || '',
+                    placeholder: getDefault('partners.subtitle', ''),
+                    onChange: function (v) { set({ block_partners_subtitle: v }); }
+                }) : null,
+                TextControl ? el(TextControl, {
                     key: 'title',
                     label: 'Заголовок',
                     value: attrs.block_partners_title || '',
@@ -2072,6 +2159,7 @@
         itemsKey: 'block_strategy_items',
         simpleItems: true,
         fields: [
+            { key: 'block_strategy_section_subtitle', label: 'Подзаголовок секции', defaultPath: 'strategy.section_subtitle' },
             { key: 'block_strategy_title', label: 'Заголовок', defaultPath: 'strategy.title' },
             { type: 'headingTag', key: 'block_strategy_title_tag', label: 'Тег заголовка' },
             { key: 'block_strategy_subtitle', label: 'Подзаголовок', defaultPath: 'strategy.subtitle' },
@@ -2091,6 +2179,7 @@
         icon: 'groups',
         note: 'Карточки редактируются в «Дефолты блоков → Команда». Существующий блок «Команда» берёт людей из CPT.',
         fields: [
+            { key: 'block_team_cards_subtitle', label: 'Подзаголовок', defaultPath: 'team_cards.subtitle' },
             { key: 'block_team_cards_title', label: 'Заголовок', defaultPath: 'team_cards.title' },
             { type: 'headingTag', key: 'block_team_cards_title_tag', label: 'Тег заголовка' },
             { type: 'textarea', key: 'block_team_cards_text', label: 'Текст', defaultPath: 'team_cards.text' }
@@ -2301,6 +2390,101 @@
         save: function () { return null; }
     });
 
+    // А это не слишком долго?
+    wp.blocks.registerBlockType('tolstenko/too-long', {
+        title: 'А это не слишком долго?',
+        category: 'tolstenko-blocks-new',
+        icon: 'clock',
+        edit: function (props) {
+            var attrs = props.attributes || {};
+            var set = props.setAttributes;
+            var blockProps = useBlockProps ? useBlockProps() : {};
+
+            function normalizeItems(raw) {
+                if (!Array.isArray(raw)) return [];
+                return raw.map(function (it) {
+                    it = it || {};
+                    return {
+                        label: it.label || '',
+                        title: it.title || '',
+                        text: it.text || ''
+                    };
+                });
+            }
+
+            var items = normalizeItems(attrs.block_too_long_items);
+            function setItems(next) { set({ block_too_long_items: next.slice() }); }
+            function updateItem(index, patch) {
+                var next = items.slice();
+                next[index] = Object.assign({}, items[index] || {}, patch);
+                setItems(next);
+            }
+
+            var fields = [
+                el('p', { key: 'l', style: { marginBottom: '8px', fontWeight: '600' } }, 'А это не слишком долго?'),
+                el('p', { key: 'hint', style: { marginTop: 0, marginBottom: '8px', fontSize: '12px', color: '#757575' } }, 'Пустые поля подставятся из «Дефолты блоков → А это не слишком долго?».'),
+                TextControl ? el(TextControl, {
+                    key: 'subtitle',
+                    label: 'Надзаголовок',
+                    value: attrs.block_too_long_subtitle || '',
+                    placeholder: getDefault('too_long.subtitle', '«А это не слишком долго?»'),
+                    onChange: function (v) { set({ block_too_long_subtitle: v }); }
+                }) : null,
+                TextareaControl ? el(TextareaControl, {
+                    key: 'title',
+                    label: 'Заголовок (HTML, span для акцента)',
+                    value: attrs.block_too_long_title || '',
+                    placeholder: getDefault('too_long.title', ''),
+                    onChange: function (v) { set({ block_too_long_title: v }); },
+                    rows: 2
+                }) : null,
+                renderHeadingTagSelect(attrs, set, 'block_too_long_title_tag', 'Тег заголовка', 'h2'),
+                TextareaControl ? el(TextareaControl, {
+                    key: 'text',
+                    label: 'Текст под карточками',
+                    value: attrs.block_too_long_text || '',
+                    placeholder: getDefault('too_long.text', ''),
+                    onChange: function (v) { set({ block_too_long_text: v }); },
+                    rows: 2
+                }) : null,
+                renderRepeater({
+                    items: items,
+                    onChange: setItems,
+                    renderItem: function (item, index) {
+                        return el('div', { key: 'item-render-' + index }, [
+                            TextControl ? el(TextControl, {
+                                key: 'lb',
+                                label: 'Срок',
+                                value: item.label || '',
+                                onChange: function (v) { updateItem(index, { label: v }); }
+                            }) : null,
+                            TextControl ? el(TextControl, {
+                                key: 't',
+                                label: 'Заголовок',
+                                value: item.title || '',
+                                onChange: function (v) { updateItem(index, { title: v }); }
+                            }) : null,
+                            TextareaControl ? el(TextareaControl, {
+                                key: 'tx',
+                                label: 'Текст',
+                                value: item.text || '',
+                                onChange: function (v) { updateItem(index, { text: v }); },
+                                rows: 2
+                            }) : null
+                        ]);
+                    },
+                    label: 'Этапы',
+                    addLabel: 'Добавить карточку',
+                    emptyItem: { label: '', title: '', text: '' },
+                    keyPrefix: 'too-long-items'
+                })
+            ];
+
+            return wrapBlock(blockProps, fields);
+        },
+        save: function () { return null; }
+    });
+
     // Результат — гарантии в договоре.
     wp.blocks.registerBlockType('tolstenko/result', {
         title: 'Результат',
@@ -2349,6 +2533,14 @@
                     onChange: function (v) { set({ block_result_title: v }); },
                     rows: 2
                 }) : null,
+                TextareaControl ? el(TextareaControl, {
+                    key: 'text',
+                    label: 'Текст после карточек',
+                    value: attrs.block_result_text || '',
+                    placeholder: getDefault('result.text', ''),
+                    onChange: function (v) { set({ block_result_text: v }); },
+                    rows: 3
+                }) : null,
                 renderHeadingTagSelect(attrs, set, 'block_result_title_tag', 'Тег заголовка', 'h2'),
                 renderRepeater({
                     items: items,
@@ -2356,6 +2548,114 @@
                     renderItem: function (item, index) {
                         var icoId = parseInt(item.ico, 10) || 0;
                         return el('div', { key: 'item-render-' + index }, [
+                            el(TolstenkoIconField, {
+                                key: 'ico-' + index,
+                                value: icoId,
+                                keyPrefix: 'result-ico-' + index,
+                                onSelect: function (id) { updateItem(index, { ico: id }); },
+                                onClear: function () { updateItem(index, { ico: 0 }); }
+                            }),
+                            TextControl ? el(TextControl, { key: 't', label: 'Заголовок', value: item.title || '', onChange: function (v) { updateItem(index, { title: v }); } }) : null,
+                            TextareaControl ? el(TextareaControl, { key: 'tx', label: 'Текст', value: item.text || '', onChange: function (v) { updateItem(index, { text: v }); }, rows: 2 }) : null
+                        ]);
+                    },
+                    label: 'Карточки',
+                    addLabel: 'Добавить карточку',
+                    emptyItem: { ico: 0, title: '', text: '' },
+                    keyPrefix: 'result-items'
+                })
+            ];
+
+            return wrapBlock(blockProps, fields);
+        },
+        save: function () { return null; }
+    });
+
+    wp.blocks.registerBlockType('tolstenko/promotion', {
+        title: 'Продвижение',
+        category: 'tolstenko-blocks-new',
+        icon: 'trending-up',
+        edit: function (props) {
+            var attrs = props.attributes || {};
+            var set = props.setAttributes;
+            var blockProps = useBlockProps ? useBlockProps() : {};
+
+            function normalizeItems(raw) {
+                if (!Array.isArray(raw)) return [];
+                return raw.map(function (it) {
+                    it = it || {};
+                    return {
+                        ico: parseInt(it.ico, 10) || 0,
+                        title: it.title || '',
+                        text: it.text || ''
+                    };
+                });
+            }
+
+            var items = normalizeItems(attrs.block_promotion_items);
+            function setItems(next) { set({ block_promotion_items: next.slice() }); }
+            function updateItem(index, patch) {
+                var next = items.slice();
+                next[index] = Object.assign({}, items[index] || {}, patch);
+                setItems(next);
+            }
+
+            function normalizeList(raw) {
+                if (!Array.isArray(raw)) return [];
+                return raw.map(function (li) {
+                    if (li && typeof li === 'object') return li.text || '';
+                    return String(li || '');
+                });
+            }
+
+            var list = normalizeList(attrs.block_promotion_list);
+            function setList(next) { set({ block_promotion_list: next.slice() }); }
+            function updateList(index, value) {
+                var next = list.slice();
+                next[index] = value;
+                setList(next);
+            }
+
+            var fields = [
+                el('p', { key: 'l', style: { marginBottom: '8px', fontWeight: '600' } }, 'Продвижение'),
+                el('p', { key: 'hint', style: { marginTop: 0, marginBottom: '8px', fontSize: '12px', color: '#757575' } }, 'Пустые поля подставятся из «Дефолты блоков → Продвижение».'),
+                TextControl ? el(TextControl, {
+                    key: 'subtitle',
+                    label: 'Подзаголовок',
+                    value: attrs.block_promotion_subtitle || '',
+                    placeholder: getDefault('promotion.subtitle', 'Результат, а не позиции'),
+                    onChange: function (v) { set({ block_promotion_subtitle: v }); }
+                }) : null,
+                TextareaControl ? el(TextareaControl, {
+                    key: 'title',
+                    label: 'Заголовок (HTML, span для акцента)',
+                    value: attrs.block_promotion_title || '',
+                    placeholder: getDefault('promotion.title', ''),
+                    onChange: function (v) { set({ block_promotion_title: v }); },
+                    rows: 2
+                }) : null,
+                renderHeadingTagSelect(attrs, set, 'block_promotion_title_tag', 'Тег заголовка', 'h2'),
+                TextareaControl ? el(TextareaControl, {
+                    key: 'text',
+                    label: 'Текст слева',
+                    value: attrs.block_promotion_text || '',
+                    placeholder: getDefault('promotion.text', ''),
+                    onChange: function (v) { set({ block_promotion_text: v }); },
+                    rows: 3
+                }) : null,
+                renderRepeater({
+                    items: items,
+                    onChange: setItems,
+                    renderItem: function (item, index) {
+                        var icoId = parseInt(item.ico, 10) || 0;
+                        return el('div', { key: 'item-render-' + index }, [
+                            el(TolstenkoIconField, {
+                                key: 'ico-' + index,
+                                value: icoId,
+                                keyPrefix: 'promotion-ico-' + index,
+                                onSelect: function (id) { updateItem(index, { ico: id }); },
+                                onClear: function () { updateItem(index, { ico: 0 }); }
+                            }),
                             MediaUpload && MediaUploadCheck ? el('div', { key: 'ico', style: { marginBottom: '8px' } }, [
                                 el(MediaUploadCheck, { key: 'muc' }, el(MediaUpload, {
                                     allowedTypes: ['image'],
@@ -2374,11 +2674,265 @@
                             TextareaControl ? el(TextareaControl, { key: 'tx', label: 'Текст', value: item.text || '', onChange: function (v) { updateItem(index, { text: v }); }, rows: 2 }) : null
                         ]);
                     },
-                    label: 'Карточки',
+                    label: 'Карточки слева',
                     addLabel: 'Добавить карточку',
                     emptyItem: { ico: 0, title: '', text: '' },
-                    keyPrefix: 'result-items'
+                    keyPrefix: 'promotion-items'
+                }),
+                TextControl ? el(TextControl, {
+                    key: 'micro_title',
+                    label: 'Микрозаголовок справа',
+                    value: attrs.block_promotion_micro_title || '',
+                    placeholder: getDefault('promotion.micro_title', ''),
+                    onChange: function (v) { set({ block_promotion_micro_title: v }); }
+                }) : null,
+                renderRepeater({
+                    items: list,
+                    onChange: setList,
+                    renderItem: function (item, index) {
+                        return el('div', { key: 'list-render-' + index }, [
+                            TextControl ? el(TextControl, {
+                                key: 'li',
+                                label: 'Пункт',
+                                value: item || '',
+                                onChange: function (v) { updateList(index, v); }
+                            }) : null
+                        ]);
+                    },
+                    label: 'Список справа',
+                    addLabel: 'Добавить пункт',
+                    emptyItem: '',
+                    keyPrefix: 'promotion-list'
                 })
+            ];
+
+            return wrapBlock(blockProps, fields);
+        },
+        save: function () { return null; }
+    });
+
+    wp.blocks.registerBlockType('tolstenko/pricing', {
+        title: 'Расценки',
+        category: 'tolstenko-blocks-new',
+        icon: 'money-alt',
+        edit: function (props) {
+            var attrs = props.attributes || {};
+            var set = props.setAttributes;
+            var blockProps = useBlockProps ? useBlockProps() : {};
+
+            function normalizeItems(raw) {
+                if (!Array.isArray(raw)) return [];
+                return raw.map(function (it) {
+                    it = it || {};
+                    var list = Array.isArray(it.list) ? it.list.map(function (li) {
+                        return (li && typeof li === 'object') ? (li.text || '') : String(li || '');
+                    }) : [];
+                    return {
+                        name: it.name || '',
+                        for: it.for || '',
+                        price: it.price || '',
+                        note: it.note || '',
+                        badge: it.badge || '',
+                        btn_text: it.btn_text || '',
+                        btn_url: it.btn_url || '',
+                        list: list
+                    };
+                });
+            }
+
+            var items = normalizeItems(attrs.block_pricing_items);
+            function setItems(next) { set({ block_pricing_items: next.slice() }); }
+            function updateItem(index, patch) {
+                var next = items.slice();
+                next[index] = Object.assign({}, items[index] || {}, patch);
+                setItems(next);
+            }
+            function updateListItem(itemIndex, listIndex, value) {
+                var next = items.slice();
+                var list = (next[itemIndex].list || []).slice();
+                list[listIndex] = value;
+                next[itemIndex] = Object.assign({}, next[itemIndex], { list: list });
+                setItems(next);
+            }
+
+            var fields = [
+                el('p', { key: 'l', style: { marginBottom: '8px', fontWeight: '600' } }, 'Расценки'),
+                el('p', { key: 'hint', style: { marginTop: 0, marginBottom: '8px', fontSize: '12px', color: '#757575' } }, 'Пустые поля подставятся из «Дефолты блоков → Расценки».'),
+                TextControl ? el(TextControl, {
+                    key: 'subtitle',
+                    label: 'Подзаголовок',
+                    value: attrs.block_pricing_subtitle || '',
+                    placeholder: getDefault('pricing.subtitle', 'Пакеты продвижения'),
+                    onChange: function (v) { set({ block_pricing_subtitle: v }); }
+                }) : null,
+                TextareaControl ? el(TextareaControl, {
+                    key: 'title',
+                    label: 'Заголовок (HTML, span для акцента)',
+                    value: attrs.block_pricing_title || '',
+                    placeholder: getDefault('pricing.title', ''),
+                    onChange: function (v) { set({ block_pricing_title: v }); },
+                    rows: 2
+                }) : null,
+                renderHeadingTagSelect(attrs, set, 'block_pricing_title_tag', 'Тег заголовка', 'h2'),
+                TextareaControl ? el(TextareaControl, {
+                    key: 'text',
+                    label: 'Текст под заголовком',
+                    value: attrs.block_pricing_text || '',
+                    placeholder: getDefault('pricing.text', ''),
+                    onChange: function (v) { set({ block_pricing_text: v }); },
+                    rows: 3
+                }) : null,
+                renderRepeater({
+                    items: items,
+                    onChange: setItems,
+                    renderItem: function (item, index) {
+                        return el('div', { key: 'item-render-' + index }, [
+                            TextControl ? el(TextControl, {
+                                key: 'name', label: 'Название тарифа', value: item.name || '',
+                                onChange: function (v) { updateItem(index, { name: v }); }
+                            }) : null,
+                            TextControl ? el(TextControl, {
+                                key: 'badge', label: 'Бейдж (пусто = обычный)', value: item.badge || '',
+                                onChange: function (v) { updateItem(index, { badge: v }); }
+                            }) : null,
+                            TextareaControl ? el(TextareaControl, {
+                                key: 'for', label: 'Для кого (описание)', value: item.for || '',
+                                onChange: function (v) { updateItem(index, { for: v }); }, rows: 2
+                            }) : null,
+                            TextControl ? el(TextControl, {
+                                key: 'price', label: 'Цена (от 150 000 ₽/мес)', value: item.price || '',
+                                onChange: function (v) { updateItem(index, { price: v }); }
+                            }) : null,
+                            TextControl ? el(TextControl, {
+                                key: 'note', label: 'Примечание (KPI)', value: item.note || '',
+                                onChange: function (v) { updateItem(index, { note: v }); }
+                            }) : null,
+                            TextControl ? el(TextControl, {
+                                key: 'btn_text', label: 'Текст кнопки', value: item.btn_text || '',
+                                onChange: function (v) { updateItem(index, { btn_text: v }); }
+                            }) : null,
+                            TextControl ? el(TextControl, {
+                                key: 'btn_url', label: 'Ссылка кнопки (пусто = модалка)', value: item.btn_url || '',
+                                onChange: function (v) { updateItem(index, { btn_url: v }); }
+                            }) : null,
+                            renderRepeater({
+                                items: item.list || [],
+                                onChange: function (next) { updateItem(index, { list: next }); },
+                                renderItem: function (li, liIndex) {
+                                    return TextControl ? el(TextControl, {
+                                        key: 'li', label: 'Пункт «Что входит»', value: li || '',
+                                        onChange: function (v) { updateListItem(index, liIndex, v); }
+                                    }) : null;
+                                },
+                                label: 'Список «Что входит»',
+                                addLabel: 'Добавить пункт',
+                                emptyItem: '',
+                                keyPrefix: 'pricing-list-' + index
+                            })
+                        ]);
+                    },
+                    label: 'Тарифы',
+                    addLabel: 'Добавить тариф',
+                    emptyItem: { name: '', for: '', price: '', note: '', badge: '', btn_text: '', btn_url: '', list: [] },
+                    keyPrefix: 'pricing-items'
+                })
+            ];
+
+            return wrapBlock(blockProps, fields);
+        },
+        save: function () { return null; }
+    });
+
+    wp.blocks.registerBlockType('tolstenko/not-the-end', {
+        title: 'Ещё не конец',
+        category: 'tolstenko-blocks-new',
+        icon: 'format-chat',
+        edit: function (props) {
+            var attrs = props.attributes || {};
+            var set = props.setAttributes;
+            var blockProps = useBlockProps ? useBlockProps() : {};
+            var iconId = parseInt(attrs.block_not_the_end_icon, 10) || 0;
+
+            function normalizeAvatars(raw) {
+                if (!Array.isArray(raw)) return [];
+                return raw.map(function (it) {
+                    if (typeof it === 'number') return { image: parseInt(it, 10) || 0 };
+                    it = it || {};
+                    return { image: parseInt(it.image || it.id, 10) || 0 };
+                });
+            }
+
+            var avatars = normalizeAvatars(attrs.block_not_the_end_avatars);
+            function setAvatars(next) { set({ block_not_the_end_avatars: next.slice() }); }
+            function updateAvatar(index, patch) {
+                var next = avatars.slice();
+                next[index] = Object.assign({}, avatars[index] || {}, patch);
+                setAvatars(next);
+            }
+
+            var fields = [
+                el('p', { key: 'l', style: { marginBottom: '8px', fontWeight: '600' } }, 'Ещё не конец'),
+                el('p', { key: 'hint', style: { marginTop: 0, marginBottom: '8px', fontSize: '12px', color: '#757575' } }, 'Пустые поля подставятся из «Дефолты блоков → Ещё не конец». Ссылка по умолчанию — #comments.'),
+                TextareaControl ? el(TextareaControl, {
+                    key: 'title',
+                    label: 'Заголовок (HTML, span для акцента, br)',
+                    value: attrs.block_not_the_end_title || '',
+                    placeholder: getDefault('not_the_end.title', ''),
+                    onChange: function (v) { set({ block_not_the_end_title: v }); },
+                    rows: 2
+                }) : null,
+                TextareaControl ? el(TextareaControl, {
+                    key: 'text',
+                    label: 'Текст',
+                    value: attrs.block_not_the_end_text || '',
+                    placeholder: getDefault('not_the_end.text', ''),
+                    onChange: function (v) { set({ block_not_the_end_text: v }); },
+                    rows: 3
+                }) : null,
+                el('div', { key: 'icon', style: { marginTop: '8px' } }, [
+                    el('p', { key: 'il', style: { marginBottom: '6px', fontWeight: '600' } }, 'Иконка слева (пусто = чат по умолчанию)'),
+                    el(TolstenkoIconField, {
+                        key: 'ico',
+                        value: iconId,
+                        keyPrefix: 'not-the-end-ico',
+                        onSelect: function (id) { set({ block_not_the_end_icon: id }); },
+                        onClear: function () { set({ block_not_the_end_icon: 0 }); }
+                    })
+                ]),
+                renderRepeater({
+                    items: avatars,
+                    onChange: setAvatars,
+                    renderItem: function (item, index) {
+                        var imgId = parseInt(item.image, 10) || 0;
+                        return el('div', { key: 'ava-render-' + index }, [
+                            el(TolstenkoIconField, {
+                                key: 'ava-' + index,
+                                value: imgId,
+                                keyPrefix: 'not-the-end-ava-' + index,
+                                onSelect: function (id) { updateAvatar(index, { image: id }); },
+                                onClear: function () { updateAvatar(index, { image: 0 }); }
+                            })
+                        ]);
+                    },
+                    label: 'Аватары превью чата',
+                    addLabel: 'Добавить аватар',
+                    emptyItem: { image: 0 },
+                    keyPrefix: 'not-the-end-avatars'
+                }),
+                TextControl ? el(TextControl, {
+                    key: 'btn_text',
+                    label: 'Текст кнопки',
+                    value: attrs.block_not_the_end_btn_text || '',
+                    placeholder: getDefault('not_the_end.btn_text', 'Читать комментарии'),
+                    onChange: function (v) { set({ block_not_the_end_btn_text: v }); }
+                }) : null,
+                TextControl ? el(TextControl, {
+                    key: 'btn_url',
+                    label: 'Ссылка (якорь или URL)',
+                    value: attrs.block_not_the_end_btn_url || '',
+                    placeholder: getDefault('not_the_end.btn_url', '#comments'),
+                    onChange: function (v) { set({ block_not_the_end_btn_url: v }); }
+                }) : null
             ];
 
             return wrapBlock(blockProps, fields);
@@ -2419,6 +2973,13 @@
             return wrapBlock(blockProps, [
                 el('p', { key: 'l', style: { marginBottom: '8px', fontWeight: '600' } }, 'FAQ'),
                 el('p', { key: 'hint', style: { marginTop: 0, marginBottom: '8px', fontSize: '12px', color: '#757575' } }, 'Пустые поля подставятся из «Настройки сайта → Дефолты блоков».'),
+                TextControl ? el(TextControl, {
+                    key: 'subtitle',
+                    label: 'Подзаголовок',
+                    value: attrs.block_faq_subtitle || '',
+                    placeholder: getDefault('faq.subtitle', ''),
+                    onChange: function (v) { set({ block_faq_subtitle: v }); }
+                }) : null,
                 TextControl ? el(TextControl, {
                     key: 'title',
                     label: 'Заголовок',
@@ -2852,6 +3413,13 @@
                 el('p', { key: 'l', style: { marginBottom: '8px', fontWeight: '600' } }, 'SEO продвижение'),
                 el('p', { key: 'hint', style: { marginTop: 0, marginBottom: '8px', fontSize: '12px', color: '#757575' } }, 'Пустые поля подставятся из «Настройки сайта → Дефолты блоков». Тело секции на фронте свёрнуто, раскрывает кнопка «Читать далее».'),
                 TextControl ? el(TextControl, {
+                    key: 'subtitle',
+                    label: 'Подзаголовок',
+                    value: attrs.block_seo_section_subtitle || '',
+                    placeholder: getDefault('seo_section.subtitle', ''),
+                    onChange: function (v) { set({ block_seo_section_subtitle: v }); }
+                }) : null,
+                TextControl ? el(TextControl, {
                     key: 'title',
                     label: 'Заголовок',
                     value: attrs.block_seo_section_title || '',
@@ -2859,13 +3427,6 @@
                     onChange: function (v) { set({ block_seo_section_title: v }); }
                 }) : null,
                 renderHeadingTagSelect(attrs, set, 'block_seo_section_title_tag', 'Тег заголовка', 'h2'),
-                TextareaControl ? el(TextareaControl, {
-                    key: 'subtitle',
-                    label: 'Подзаголовок',
-                    value: attrs.block_seo_section_subtitle || '',
-                    placeholder: getDefault('seo_section.subtitle', ''),
-                    onChange: function (v) { set({ block_seo_section_subtitle: v }); }
-                }) : null,
                 TextControl ? el(TextControl, {
                     key: 'more',
                     label: 'Текст кнопки раскрытия',
@@ -2973,6 +3534,13 @@
                 el('p', { key: 'l', style: { marginBottom: '8px', fontWeight: '600' } }, 'Мы можем'),
                 el('p', { key: 'hint', style: { marginTop: 0, marginBottom: '8px', fontSize: '12px', color: '#757575' } }, 'Пустые поля и списки подставятся из «Дефолты блоков → Партнёры блоки».'),
                 TextControl ? el(TextControl, {
+                    key: 'subtitle',
+                    label: 'Подзаголовок',
+                    value: attrs.block_we_can_subtitle || '',
+                    placeholder: getDefault('we_can.subtitle', ''),
+                    onChange: function (v) { set({ block_we_can_subtitle: v }); }
+                }) : null,
+                TextControl ? el(TextControl, {
                     key: 'title',
                     label: 'Заголовок',
                     value: attrs.block_we_can_title || '',
@@ -3065,6 +3633,13 @@
                 el('p', { key: 'l', style: { marginBottom: '8px', fontWeight: '600' } }, 'Рефералка'),
                 el('p', { key: 'hint', style: { marginTop: 0, marginBottom: '8px', fontSize: '12px', color: '#757575' } }, 'Пустые поля и списки подставятся из «Дефолты блоков → Партнёры блоки».'),
                 TextControl ? el(TextControl, {
+                    key: 'subtitle',
+                    label: 'Подзаголовок',
+                    value: attrs.block_referal_subtitle || '',
+                    placeholder: getDefault('referal.subtitle', ''),
+                    onChange: function (v) { set({ block_referal_subtitle: v }); }
+                }) : null,
+                TextControl ? el(TextControl, {
                     key: 'title',
                     label: 'Заголовок',
                     value: attrs.block_referal_title || '',
@@ -3137,6 +3712,13 @@
             var fields = [
                 el('p', { key: 'l', style: { marginBottom: '8px', fontWeight: '600' } }, 'Вознаграждение'),
                 el('p', { key: 'hint', style: { marginTop: 0, marginBottom: '8px', fontSize: '12px', color: '#757575' } }, 'Пустые поля подставятся из «Дефолты блоков → Партнёры блоки».'),
+                TextControl ? el(TextControl, {
+                    key: 'subtitle',
+                    label: 'Подзаголовок',
+                    value: attrs.block_commission_subtitle || '',
+                    placeholder: getDefault('commission.subtitle', ''),
+                    onChange: function (v) { set({ block_commission_subtitle: v }); }
+                }) : null,
                 TextControl ? el(TextControl, {
                     key: 'title',
                     label: 'Заголовок',
@@ -3235,6 +3817,13 @@
             var fields = [
                 el('p', { key: 'l', style: { marginBottom: '8px', fontWeight: '600' } }, 'Преимущества'),
                 el('p', { key: 'hint', style: { marginTop: 0, marginBottom: '8px', fontSize: '12px', color: '#757575' } }, 'Пустые поля подставятся из «Дефолты блоков → Партнёры блоки».'),
+                TextControl ? el(TextControl, {
+                    key: 'subtitle',
+                    label: 'Подзаголовок',
+                    value: attrs.block_benefits_cooperation_subtitle || '',
+                    placeholder: getDefault('benefits_cooperation.subtitle', ''),
+                    onChange: function (v) { set({ block_benefits_cooperation_subtitle: v }); }
+                }) : null,
                 TextControl ? el(TextControl, {
                     key: 'title',
                     label: 'Заголовок',
@@ -3363,6 +3952,13 @@
             var fields = [
                 el('p', { key: 'l', style: { marginBottom: '8px', fontWeight: '600' } }, 'Образование'),
                 el('p', { key: 'h', style: { marginTop: 0, marginBottom: '8px', fontSize: '12px', color: '#757575' } }, 'Пустые поля — из «Дефолты блоков → Пресс-портрет».'),
+                TextControl ? el(TextControl, {
+                    key: 'subtitle',
+                    label: 'Подзаголовок',
+                    value: attrs.block_aducation_subtitle || '',
+                    placeholder: getDefault('aducation.subtitle', ''),
+                    onChange: function (v) { set({ block_aducation_subtitle: v }); }
+                }) : null,
                 TextControl ? el(TextControl, {
                     key: 'title', label: 'Заголовок',
                     value: attrs.block_aducation_title || '',
@@ -3505,6 +4101,13 @@
                     onChange: function (v) { set({ block_clients_show_top: !!v }); }
                 }) : null,
                 showTop ? el('div', { key: 'top' }, [
+                    TextControl ? el(TextControl, {
+                        key: 'section-subtitle',
+                        label: 'Подзаголовок',
+                        value: attrs.block_clients_section_subtitle || '',
+                        placeholder: getDefault('clients.section_subtitle', ''),
+                        onChange: function (v) { set({ block_clients_section_subtitle: v }); }
+                    }) : null,
                     TextControl ? el(TextControl, {
                         key: 'title', label: 'Заголовок',
                         value: attrs.block_clients_title || '',
@@ -3742,6 +4345,13 @@
                 el('p', { key: 'l', style: { marginBottom: '8px', fontWeight: '600' } }, 'Рекомендации'),
                 el('p', { key: 'hint', style: { marginTop: 0, marginBottom: '8px', fontSize: '12px', color: '#757575' } }, 'Пустые поля и списки подставятся из «Дефолты блоков → Партнёры блоки».'),
                 TextControl ? el(TextControl, {
+                    key: 'subtitle',
+                    label: 'Подзаголовок',
+                    value: attrs.block_recomendation_subtitle || '',
+                    placeholder: getDefault('recomendation.subtitle', ''),
+                    onChange: function (v) { set({ block_recomendation_subtitle: v }); }
+                }) : null,
+                TextControl ? el(TextControl, {
                     key: 'title',
                     label: 'Заголовок',
                     value: attrs.block_recomendation_title || '',
@@ -3890,6 +4500,13 @@
                 el('p', { key: 'l', style: { marginBottom: '8px', fontWeight: '600' } }, 'Акции, бонусы, подарки'),
                 el('p', { key: 'h', style: { marginTop: 0, marginBottom: '12px', opacity: 0.7, fontSize: '12px' } }, 'Карточки свои (до 4). Запись «Акции» — только ссылка на страницу.'),
                 TextControl ? el(TextControl, {
+                    key: 'subtitle',
+                    label: 'Подзаголовок',
+                    value: attrs.block_actions_subtitle || '',
+                    placeholder: getDefault('actions.subtitle', ''),
+                    onChange: function (v) { set({ block_actions_subtitle: v }); }
+                }) : null,
+                TextControl ? el(TextControl, {
                     key: 't',
                     label: 'Заголовок',
                     value: attrs.block_actions_title || '',
@@ -3995,6 +4612,13 @@
                 el('p', { key: 'l', style: { marginBottom: '8px', fontWeight: '600' } }, 'Города'),
                 el('p', { key: 'h', style: { marginTop: 0, marginBottom: '12px', opacity: 0.7, fontSize: '12px' } }, 'Пустые поля = дефолты. Список — из записей «Город».'),
                 TextControl ? el(TextControl, {
+                    key: 'subtitle',
+                    label: 'Подзаголовок',
+                    value: attrs.block_city_subtitle || '',
+                    placeholder: getDefault('city.subtitle', ''),
+                    onChange: function (v) { set({ block_city_subtitle: v }); }
+                }) : null,
+                TextControl ? el(TextControl, {
                     key: 't',
                     label: 'Заголовок',
                     value: attrs.block_city_title || '',
@@ -4086,6 +4710,13 @@
                 el('p', { key: 'l', style: { marginBottom: '8px', fontWeight: '600' } }, 'Секция вакансий'),
                 el('p', { key: 'h', style: { marginTop: 0, marginBottom: '12px', opacity: 0.7, fontSize: '12px' } }, 'Карточки и фильтр — из CPT «Вакансии» / vacancy_cat.'),
                 TextControl ? el(TextControl, {
+                    key: 'subtitle',
+                    label: 'Подзаголовок',
+                    value: attrs.block_vacancies_section_subtitle || '',
+                    placeholder: getDefault('vacancies_section.subtitle', ''),
+                    onChange: function (v) { set({ block_vacancies_section_subtitle: v }); }
+                }) : null,
+                TextControl ? el(TextControl, {
                     key: 't',
                     label: 'Заголовок',
                     value: attrs.block_vacancies_section_title || '',
@@ -4162,6 +4793,13 @@
                 el('p', { key: 'l', style: { marginBottom: '8px', fontWeight: '600' } }, 'Кейсы'),
                 el('p', { key: 'h', style: { marginTop: 0, marginBottom: '12px', opacity: 0.7, fontSize: '12px' } }, 
                     'Пустые поля и фильтр — из дефолтов. Если кейсы не выбраны — показываются все. Карточки и фильтр — из CPT «Кейсы» / case_cat. Изображение карточки — миниатюра записи.'),
+                TextControl ? el(TextControl, {
+                    key: 'subtitle',
+                    label: 'Подзаголовок',
+                    value: attrs.block_case_section_subtitle || '',
+                    placeholder: getDefault('case_section.subtitle', ''),
+                    onChange: function (v) { set({ block_case_section_subtitle: v }); }
+                }) : null,
                 TextareaControl ? el(TextareaControl, {
                     key: 't',
                     label: 'Заголовок (HTML)',
@@ -4274,6 +4912,13 @@
                     }, withFilters
                         ? 'Пустые поля и список услуг — из дефолтов «Слайдер услуг (фильтры)». Если услуги не выбраны ни в блоке, ни в дефолтах — N новых. Фильтр категорий сужает выборку.'
                         : 'Пустые поля и список услуг — из дефолтов «Слайдер услуг». Если услуги не выбраны ни в блоке, ни в дефолтах — N новых.'),
+                    TextControl ? el(TextControl, {
+                        key: 'subtitle',
+                        label: 'Подзаголовок',
+                        value: attrs.block_service_section_subtitle || '',
+                        placeholder: getDefault(withFilters ? 'service_section_filters.subtitle' : 'service_section.subtitle', ''),
+                        onChange: function (v) { set({ block_service_section_subtitle: v }); }
+                    }) : null,
                     TextareaControl ? el(TextareaControl, {
                         key: 't',
                         label: 'Заголовок (HTML)',
@@ -4382,6 +5027,13 @@
                     key: 'h',
                     style: { marginTop: 0, marginBottom: '12px', opacity: 0.7, fontSize: '12px' }
                 }, 'Пустые поля — из дефолтов «Слайдер статей». Выбранные статьи идут первыми; до 12 добиваем свежими. Без выбора — 12 последних. На single текущая статья исключается.'),
+                TextControl ? el(TextControl, {
+                    key: 'subtitle',
+                    label: 'Подзаголовок',
+                    value: attrs.block_blog_section_subtitle || '',
+                    placeholder: getDefault('blog_section.subtitle', ''),
+                    onChange: function (v) { set({ block_blog_section_subtitle: v }); }
+                }) : null,
                 TextareaControl ? el(TextareaControl, {
                     key: 't',
                     label: 'Заголовок (HTML)',
@@ -4802,18 +5454,27 @@
                 items = Array.isArray(defWarn) && defWarn.length ? defWarn.map(function (it) {
                     return {
                         type: (it && it.type) || 'warn',
+                        title: (it && it.title) || '',
                         text: (it && it.text) || '',
                         icon: (it && it.icon) || 0
                     };
-                }) : [{ type: 'warn', text: '', icon: 0 }];
+                }) : [{ type: 'warn', title: '', text: '', icon: 0 }];
             }
             function setItems(next) { set({ block_blog_warning_items: next }); }
             var typeOptions = [
                 { label: 'Внимание', value: 'warn' },
                 { label: 'Подметить', value: 'pin' },
                 { label: 'Идея', value: 'ide' },
+                { label: 'Ошибка', value: 'err' },
                 { label: 'Кастомный (иконка необязательна)', value: 'custom' }
             ];
+            var titlePlaceholders = {
+                warn: 'Важно',
+                pin: 'На заметку',
+                ide: 'Совет',
+                err: 'Частая ошибка',
+                custom: ''
+            };
             return wrapBlock(blockProps, [
                 el('p', { key: 'l', style: { fontWeight: '600', marginBottom: '8px' } }, 'Статья: предупреждения'),
                 renderRepeater({
@@ -4839,6 +5500,17 @@
                                 help: type === 'custom'
                                     ? 'Без иконки — тёмная плашка и текст по центру. С иконкой — слева иконка, справа текст.'
                                     : undefined
+                            }) : null,
+                            TextControl ? el(TextControl, {
+                                key: 'title',
+                                label: 'Заглавие',
+                                value: (item && item.title) || '',
+                                placeholder: titlePlaceholders[type] || '',
+                                onChange: function (v) {
+                                    var next = items.slice();
+                                    next[index] = Object.assign({}, item || {}, { title: v });
+                                    setItems(next);
+                                }
                             }) : null,
                             el('p', {
                                 key: 'txt-l',
@@ -4893,10 +5565,179 @@
                     },
                     label: null,
                     addLabel: 'Добавить пункт',
-                    emptyItem: { type: 'warn', text: '', icon: 0 },
+                    emptyItem: { type: 'warn', title: '', text: '', icon: 0 },
                     keyPrefix: 'warning-items'
                 })
             ]);
+        },
+        save: function () { return null; }
+    });
+
+    wp.blocks.registerBlockType('tolstenko/blog-pros-cons', {
+        title: 'Статья: плюсы и минусы',
+        category: 'tolstenko-blocks-new',
+        icon: 'plus-alt',
+        edit: function (props) {
+            var attrs = props.attributes || {};
+            var set = props.setAttributes;
+            var blockProps = useBlockProps ? useBlockProps() : {};
+            function mapLines(raw) {
+                if (!Array.isArray(raw) || !raw.length) return [{ text: '' }];
+                return raw.map(function (it) {
+                    return { text: (it && it.text) || String(it || '') };
+                });
+            }
+            var prosTitle = attrs.block_blog_pros_cons_pros_title || '';
+            var consTitle = attrs.block_blog_pros_cons_cons_title || '';
+            var pros = Array.isArray(attrs.block_blog_pros_cons_pros) ? attrs.block_blog_pros_cons_pros.slice() : [];
+            var cons = Array.isArray(attrs.block_blog_pros_cons_cons) ? attrs.block_blog_pros_cons_cons.slice() : [];
+            if (!pros.length && !cons.length && !prosTitle && !consTitle) {
+                var defPc = getDefault('blog_pros_cons', {}) || {};
+                prosTitle = defPc.pros_title || '';
+                consTitle = defPc.cons_title || '';
+                pros = mapLines(defPc.pros);
+                cons = mapLines(defPc.cons);
+            } else {
+                if (!pros.length) pros = [{ text: '' }];
+                if (!cons.length) cons = [{ text: '' }];
+            }
+            return wrapBlock(blockProps, [
+                el('p', { key: 'l', style: { fontWeight: '600', marginBottom: '8px' } }, 'Статья: плюсы и минусы'),
+                TextControl ? el(TextControl, {
+                    key: 'pt',
+                    label: 'Заглавие плюсов',
+                    value: prosTitle,
+                    placeholder: getDefault('blog_pros_cons.pros_title', 'Плюсы'),
+                    onChange: function (v) { set({ block_blog_pros_cons_pros_title: v }); }
+                }) : null,
+                renderRepeater({
+                    items: pros,
+                    onChange: function (next) { set({ block_blog_pros_cons_pros: next }); },
+                    renderItem: function (item, index) {
+                        return TextControl ? el(TextControl, {
+                            key: 'p-' + index,
+                            label: 'Плюс ' + (index + 1),
+                            value: (item && item.text) || '',
+                            onChange: function (v) {
+                                var next = pros.slice();
+                                next[index] = { text: v };
+                                set({ block_blog_pros_cons_pros: next });
+                            }
+                        }) : null;
+                    },
+                    label: null,
+                    addLabel: 'Добавить плюс',
+                    emptyItem: { text: '' },
+                    keyPrefix: 'pros-items'
+                }),
+                TextControl ? el(TextControl, {
+                    key: 'ct',
+                    label: 'Заглавие минусов',
+                    value: consTitle,
+                    placeholder: getDefault('blog_pros_cons.cons_title', 'Минусы'),
+                    onChange: function (v) { set({ block_blog_pros_cons_cons_title: v }); }
+                }) : null,
+                renderRepeater({
+                    items: cons,
+                    onChange: function (next) { set({ block_blog_pros_cons_cons: next }); },
+                    renderItem: function (item, index) {
+                        return TextControl ? el(TextControl, {
+                            key: 'c-' + index,
+                            label: 'Минус ' + (index + 1),
+                            value: (item && item.text) || '',
+                            onChange: function (v) {
+                                var next = cons.slice();
+                                next[index] = { text: v };
+                                set({ block_blog_pros_cons_cons: next });
+                            }
+                        }) : null;
+                    },
+                    label: null,
+                    addLabel: 'Добавить минус',
+                    emptyItem: { text: '' },
+                    keyPrefix: 'cons-items'
+                })
+            ]);
+        },
+        save: function () { return null; }
+    });
+
+    wp.blocks.registerBlockType('tolstenko/blog-definition', {
+        title: 'Статья: определение',
+        category: 'tolstenko-blocks-new',
+        icon: 'editor-quote',
+        edit: function (props) {
+            var attrs = props.attributes || {};
+            var set = props.setAttributes;
+            var blockProps = useBlockProps ? useBlockProps() : {};
+            var mode = attrs.block_blog_definition_mode || getDefault('blog_definition.mode', 'define') || 'define';
+            if (mode !== 'define' && mode !== 'card') {
+                mode = 'define';
+            }
+            var kicker = attrs.block_blog_definition_kicker || '';
+            var term = attrs.block_blog_definition_term || '';
+            var suffix = attrs.block_blog_definition_suffix || '';
+            var title = attrs.block_blog_definition_title || '';
+            var text = attrs.block_blog_definition_text || '';
+            var fields = [
+                el('p', { key: 'l', style: { fontWeight: '600', marginBottom: '8px' } }, 'Статья: определение'),
+                SelectControl ? el(SelectControl, {
+                    key: 'mode',
+                    label: 'Вид',
+                    value: mode,
+                    options: [
+                        { label: 'Определение (метка + термин)', value: 'define' },
+                        { label: 'Термин (заголовок + текст)', value: 'card' }
+                    ],
+                    onChange: function (v) { set({ block_blog_definition_mode: v }); }
+                }) : null
+            ];
+            if (mode === 'define') {
+                fields.push(
+                    TextControl ? el(TextControl, {
+                        key: 'kicker',
+                        label: 'Метка',
+                        value: kicker,
+                        placeholder: getDefault('blog_definition.kicker', 'Определение'),
+                        onChange: function (v) { set({ block_blog_definition_kicker: v }); }
+                    }) : null,
+                    TextControl ? el(TextControl, {
+                        key: 'term',
+                        label: 'Термин',
+                        value: term,
+                        placeholder: getDefault('blog_definition.term', 'Продвижение сайта статьями'),
+                        onChange: function (v) { set({ block_blog_definition_term: v }); }
+                    }) : null,
+                    TextareaControl ? el(TextareaControl, {
+                        key: 'suffix',
+                        label: 'Текст после тире',
+                        help: 'Тире перед этим текстом подставляется само.',
+                        value: suffix,
+                        placeholder: getDefault('blog_definition.suffix', 'способ SEO-продвижения через публикацию полезного контента.'),
+                        onChange: function (v) { set({ block_blog_definition_suffix: v }); },
+                        rows: 3
+                    }) : null
+                );
+            } else {
+                fields.push(
+                    TextControl ? el(TextControl, {
+                        key: 'title',
+                        label: 'Заголовок',
+                        value: title,
+                        placeholder: getDefault('blog_definition.title', 'Семантическое ядро'),
+                        onChange: function (v) { set({ block_blog_definition_title: v }); }
+                    }) : null,
+                    TextareaControl ? el(TextareaControl, {
+                        key: 'text',
+                        label: 'Текст',
+                        value: text,
+                        placeholder: getDefault('blog_definition.text', ''),
+                        onChange: function (v) { set({ block_blog_definition_text: v }); },
+                        rows: 3
+                    }) : null
+                );
+            }
+            return wrapBlock(blockProps, fields);
         },
         save: function () { return null; }
     });
@@ -4956,6 +5797,13 @@
                     key: 'h',
                     style: { marginTop: 0, marginBottom: '12px', opacity: 0.7, fontSize: '12px' }
                 }, 'Сетка услуг; табы — ссылки на /services/ и /services/{cat}/. «Показать ещё» после 6 карточек. Пустые поля — из дефолтов «Услуги (плитка)».'),
+                TextControl ? el(TextControl, {
+                    key: 'subtitle',
+                    label: 'Подзаголовок',
+                    value: attrs.block_service_section_subtitle || '',
+                    placeholder: getDefault('service_section_tile.subtitle', ''),
+                    onChange: function (v) { set({ block_service_section_subtitle: v }); }
+                }) : null,
                 TextareaControl ? el(TextareaControl, {
                     key: 't',
                     label: 'Заголовок (HTML)',
@@ -5032,6 +5880,13 @@
             return wrapBlock(blockProps, [
                 el('p', { key: 'l', style: { marginBottom: '8px', fontWeight: '600' } }, 'Сертификаты'),
                 el('p', { key: 'hint', style: { marginTop: 0, marginBottom: '8px', fontSize: '12px', color: '#757575' } }, 'Пустые поля подставятся из «Настройки сайта → Дефолты блоков».'),
+                TextControl ? el(TextControl, {
+                    key: 'subtitle',
+                    label: 'Подзаголовок',
+                    value: attrs.block_certificates_subtitle || '',
+                    placeholder: getDefault('certificates.subtitle', ''),
+                    onChange: function (v) { set({ block_certificates_subtitle: v }); }
+                }) : null,
                 TextControl ? el(TextControl, {
                     key: 'title',
                     label: 'Заголовок',
@@ -5257,13 +6112,24 @@
                     onChange: function (v) { set({ block_vacancy_content_title: v }); }
                 }) : null,
                 renderHeadingTagSelect(attrs, set, 'block_vacancy_content_title_tag', 'Тег заголовка', 'h2'),
-                TextareaControl ? el(TextareaControl, {
-                    key: 'html',
-                    label: 'Текст',
-                    value: attrs.block_vacancy_content_html || '',
-                    placeholder: 'Пусто = из шаблона вакансии',
-                    onChange: function (v) { set({ block_vacancy_content_html: v }); }
-                }) : null,
+                el('p', { key: 'html-l', style: { margin: '8px 0 4px', fontSize: '11px', fontWeight: '600', textTransform: 'uppercase', color: '#1e1e1e' } }, 'Текст'),
+                el('div', { key: 'html-wrap', className: 'tolstenko-richtext-editor' },
+                    RichText ? el(RichText, {
+                        key: 'html',
+                        tagName: 'div',
+                        className: 'tolstenko-vacancy-content-editor',
+                        placeholder: 'Пусто = из шаблона вакансии',
+                        value: attrs.block_vacancy_content_html || '',
+                        onChange: function (v) { set({ block_vacancy_content_html: v }); },
+                        allowedFormats: ['core/bold', 'core/italic', 'core/link', 'core/list', 'core/strikethrough']
+                    }) : (TextareaControl ? el(TextareaControl, {
+                        key: 'html',
+                        label: 'Текст',
+                        value: attrs.block_vacancy_content_html || '',
+                        placeholder: 'Пусто = из шаблона вакансии',
+                        onChange: function (v) { set({ block_vacancy_content_html: v }); }
+                    }) : null)
+                ),
                 TextControl ? el(TextControl, {
                     key: 'apply',
                     label: 'Текст кнопки заявки',

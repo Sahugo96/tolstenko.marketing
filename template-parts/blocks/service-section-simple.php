@@ -17,6 +17,11 @@ if ( ! is_array( $defaults ) ) {
 	$defaults = array();
 }
 
+$subtitle = function_exists( 'tolstenko_block_section_subtitle' )
+	? tolstenko_block_section_subtitle( $block_attrs, $defaults, 'block_service_section_subtitle', 'subtitle' )
+	: '';
+
+
 $title = '';
 if ( ! empty( $block_attrs['block_service_section_title'] ) ) {
 	$title = (string) $block_attrs['block_service_section_title'];
@@ -74,6 +79,29 @@ $items_html = function_exists( 'tolstenko_render_filtered_posts_html' )
 	)
 	: '';
 
+// Режим кастомных карточек (чекбокс «пост-селект» выключен в дефолтах).
+$use_post_select = ! isset( $defaults['use_post_select'] ) || ! empty( $defaults['use_post_select'] );
+$custom_cards    = ( ! $use_post_select && ! empty( $defaults['custom_cards'] ) && is_array( $defaults['custom_cards'] ) )
+	? $defaults['custom_cards']
+	: array();
+
+if ( $custom_cards && function_exists( 'tolstenko_get_service_custom_card_data' ) ) {
+	$cards_html = '';
+	foreach ( $custom_cards as $custom_card ) {
+		if ( ! is_array( $custom_card ) ) {
+			continue;
+		}
+		set_query_var( 'tolstenko_service_post', null );
+		set_query_var( 'tolstenko_service_card_override', tolstenko_get_service_custom_card_data( $custom_card ) );
+		set_query_var( 'tolstenko_service_card_class', 'service-section__item service-card swiper-slide' );
+		ob_start();
+		get_template_part( 'template-parts/blocks/service-card' );
+		$cards_html .= (string) ob_get_clean();
+	}
+	set_query_var( 'tolstenko_service_card_override', null );
+	$items_html = $cards_html;
+}
+
 if ( $title === '' && $text === '' && $items_html === '' ) {
 	return;
 }
@@ -81,6 +109,9 @@ if ( $title === '' && $text === '' && $items_html === '' ) {
 <section class="service-section service-section--slider section" data-section-id="<?php echo esc_attr( $section_id ); ?>">
 	<div class="container">
 		<div class="service-section__top section-top">
+			<?php if ( $subtitle !== '' ) : ?>
+				<p class="section-subtitle"><?php echo tolstenko_kses_html( $subtitle ); ?></p>
+			<?php endif; ?>
 			<?php if ( $title !== '' ) : ?>
 				<<?php echo esc_attr( $title_tag ); ?> class="service-section__title h2"><?php echo tolstenko_kses_html( $title ); ?></<?php echo esc_attr( $title_tag ); ?>>
 			<?php endif; ?>
@@ -126,4 +157,5 @@ if ( $title === '' && $text === '' && $items_html === '' ) {
 set_query_var( 'tolstenko_service_post', null );
 set_query_var( 'tolstenko_service_card_class', '' );
 set_query_var( 'tolstenko_service_card_selected_category', '' );
+set_query_var( 'tolstenko_service_card_override', null );
 ?>

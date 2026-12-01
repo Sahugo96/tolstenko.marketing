@@ -9,14 +9,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $post = get_query_var( 'tolstenko_case_post' );
-if ( ! $post instanceof WP_Post || $post->post_type !== 'case' ) {
+$override = get_query_var( 'tolstenko_case_card_override', null );
+$override = is_array( $override ) ? $override : null;
+
+// Кастомная карточка из дефолтов блока (без привязки к записи «кейс»).
+if ( null === $override && ( ! $post instanceof WP_Post || $post->post_type !== 'case' ) ) {
 	return;
 }
 
-$post_id = (int) $post->ID;
-$data    = function_exists( 'tolstenko_get_case_card_data' )
-	? tolstenko_get_case_card_data( $post_id )
-	: array();
+$post_id = null !== $override ? 0 : (int) $post->ID;
+$data    = array();
+if ( null !== $override ) {
+	$data = $override;
+} elseif ( function_exists( 'tolstenko_get_case_card_data' ) ) {
+	$data = tolstenko_get_case_card_data( $post_id );
+}
 
 $title       = (string) ( $data['title'] ?? get_the_title( $post ) );
 $text        = (string) ( $data['text'] ?? '' );
@@ -25,8 +32,12 @@ $image_url   = (string) ( $data['image_url'] ?? '' );
 $image_alt   = (string) ( $data['image_alt'] ?? $title );
 $service_url = (string) ( $data['service_url'] ?? '' );
 $link        = (string) ( $data['link'] ?? '' );
+$btn_url     = (string) ( $data['btn_url'] ?? '' );
+if ( $btn_url === '' ) {
+	$btn_url = $link;
+}
 $extra_class      = (string) get_query_var( 'tolstenko_case_card_class', 'case-section__item case-card fade-in-element splide__slide swiper-slide' );
-$has_btns         = ( $link !== '' || $service_url !== '' );
+$has_btns         = ( $btn_url !== '' || $service_url !== '' );
 $is_placeholder   = ( $image_url === '' );
 if ( $is_placeholder ) {
 	$image_url = tolstenko_get_card_placeholder_image_url( 'large' );
@@ -34,13 +45,13 @@ if ( $is_placeholder ) {
 }
 ?>
 <article class="<?php echo esc_attr( $extra_class ); ?>">
-	<div class="case-card__image<?php echo $is_placeholder ? ' case-card__image--placeholder' : ''; ?>">
+	<a class="case-card__image<?php echo $is_placeholder ? ' case-card__image--placeholder' : ''; ?>" href="<?php echo esc_url( $link ); ?>">
 		<img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $image_alt ); ?>" loading="lazy">
-	</div>
+	</a>
 
 	<div class="case-card__wrapper">
 		<?php if ( $title !== '' ) : ?>
-			<h3 class="case-card__title"><?php echo esc_html( $title ); ?></h3>
+			<a class="case-card__title" href="<?php echo esc_url( $link ); ?>"><?php echo esc_html( $title ); ?></a>
 		<?php endif; ?>
 
 		<?php if ( $text !== '' ) : ?>
@@ -64,8 +75,8 @@ if ( $is_placeholder ) {
 
 		<?php if ( $has_btns ) : ?>
 			<div class="case-card__btns">
-				<?php if ( $link !== '' ) : ?>
-					<a class="case-card__btn case-card__btn--transparent default-btn" href="<?php echo esc_url( $link ); ?>">
+				<?php if ( $btn_url !== '' ) : ?>
+					<a class="case-card__btn case-card__btn--transparent default-btn" href="<?php echo esc_url( $btn_url ); ?>">
 						<?php esc_html_e( 'Разобрать кейс', 'tolstenko-theme' ); ?>
 					</a>
 				<?php endif; ?>

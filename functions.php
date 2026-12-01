@@ -239,11 +239,20 @@ function tolstenko_theme_scripts() {
         )
     );
 
+    // URL страницы «Спасибо»: сначала страница со slug thanks, затем ok-thanks;
+    // относительный путь — без http/https mismatch на локалке (как restUrl выше).
+    $thanks_page = get_page_by_path( 'thanks' );
+    if ( ! $thanks_page instanceof WP_Post ) {
+        $thanks_page = get_page_by_path( 'ok-thanks' );
+    }
+    $thanks_url = $thanks_page instanceof WP_Post ? (string) get_permalink( $thanks_page ) : home_url( '/thanks/' );
+
     wp_localize_script(
         'tolstenko-main',
         'tolstenkoAjax',
         array(
-            'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+            'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
+            'thanksUrl' => wp_make_link_relative( $thanks_url ),
         )
     );
 
@@ -343,6 +352,24 @@ function tolstenko_kses_html( $html ) {
 	}
 
 	return wp_kses( $html, $allowed );
+}
+
+/**
+ * Подзаголовок секции: атрибут Gutenberg, иначе дефолт.
+ *
+ * @param array  $attrs       Block attributes.
+ * @param array  $defaults    Defaults.
+ * @param string $attr_key    Attribute name.
+ * @param string $default_key Defaults key.
+ * @return string
+ */
+function tolstenko_block_section_subtitle( $attrs, $defaults, $attr_key, $default_key = 'subtitle' ) {
+	$attrs    = is_array( $attrs ) ? $attrs : array();
+	$defaults = is_array( $defaults ) ? $defaults : array();
+	if ( isset( $attrs[ $attr_key ] ) && trim( (string) $attrs[ $attr_key ] ) !== '' ) {
+		return (string) $attrs[ $attr_key ];
+	}
+	return (string) ( $defaults[ $default_key ] ?? '' );
 }
 
 /**
@@ -548,7 +575,7 @@ function tolstenko_get_root_page_class() {
     }
 
     // Карточка услуги (service.html) — CPT service
-    if ( is_singular( 'service' ) ) {
+    if ( is_singular( array( 'service', 'actions' ) ) ) {
         return 'service-page';
     }
 
@@ -577,8 +604,8 @@ function tolstenko_get_root_page_class() {
         return 'article-page';
     }
 
-    // Страница спасибо (thanks.html)
-    if ( is_page( array( 'thanks', 'ok-thanks' ) ) ) {
+    // Страница спасибо (thanks.html / thanks-com.html)
+    if ( is_page( array( 'thanks', 'thanks-com', 'ok-thanks' ) ) ) {
         return 'thanks-page';
     }
 
@@ -597,7 +624,7 @@ function tolstenko_is_service_single_page() {
     if ( ! empty( $GLOBALS['tolstenko_service_single_render'] ) ) {
         return true;
     }
-    return is_singular( 'service' );
+    return is_singular( array( 'service', 'actions' ) );
 }
 
 /**
@@ -821,8 +848,8 @@ function tolstenko_register_cpts() {
             'show_in_nav_menus' => true,
             'menu_position'     => 25,
             'menu_icon'         => 'dashicons-megaphone',
-            // Как у статьи: редактор + комментарии; без таксономий; уникальные meta action_*.
-            'supports'          => array( 'title', 'editor', 'thumbnail', 'comments', 'custom-fields' ),
+            // Как у услуги: Gutenberg-страница из блоков темы; плитка — meta action_*.
+            'supports'          => array( 'title', 'editor', 'thumbnail', 'custom-fields' ),
             'has_archive'       => false,
             'rewrite'           => array(
                 'slug'       => 'actions',
@@ -1169,6 +1196,163 @@ function tolstenko_get_case_card_data( $post_id ) {
 		'image_id'    => $image_id,
 		'image_url'   => $image_url,
 		'image_alt'   => $image_alt,
+	);
+}
+
+/**
+ * Данные карточки кейса из кастомного повторителя дефолтов блока «Кейсы».
+ * Пустые поля берутся из связанной записи кейса (record_id).
+ *
+ * @param array $card Строка повторителя custom_cards.
+ * @return array
+ */
+function tolstenko_get_case_custom_card_data( $card ) {
+	$card = is_array( $card ) ? $card : array();
+
+	$record_id = (int) ( $card['record_id'] ?? 0 );
+	$title     = (string) ( $card['title'] ?? '' );
+	$text      = (string) ( $card['text'] ?? '' );
+	$url       = trim( (string) ( $card['url'] ?? '' ) );
+	$btn_url   = trim( (string) ( $card['btn_url'] ?? '' ) );
+	$image_id  = (int) ( $card['image_id'] ?? 0 );
+	$items     = ( isset( $card['items'] ) && is_array( $card['items'] ) ) ? $card['items'] : array();
+
+	// Значения по умолчанию — из записи кейса.
+	if ( $record_id > 0 && get_post_status( $record_id ) && function_exists( 'tolstenko_get_case_card_data' ) ) {
+		$rec = tolstenko_get_case_card_data( $record_id );
+		if ( $title === '' ) {
+			$title = (string) $rec['title'];
+		}
+		if ( $text === '' ) {
+			$text = (string) $rec['text'];
+		}
+		if ( $url === '' ) {
+			$url = (string) $rec['link'];
+		}
+		if ( $btn_url === '' ) {
+			$btn_url = (string) $rec['link'];
+		}
+		if ( $image_id <= 0 ) {
+			$image_id = (int) $rec['image_id'];
+		}
+		if ( ! $items ) {
+			$items = $rec['items'];
+		}
+	}
+
+	// Нормализация показателей.
+	$norm_items = array();
+	foreach ( $items as $item ) {
+		if ( ! is_array( $item ) ) {
+			continue;
+		}
+		$v = (string) ( $item['value'] ?? '' );
+		$t = (string) ( $item['text'] ?? '' );
+		if ( $v === '' && $t === '' ) {
+			continue;
+		}
+		$norm_items[] = array(
+			'value' => $v,
+			'text'  => $t,
+		);
+	}
+
+	$image_url = $image_id ? (string) wp_get_attachment_image_url( $image_id, 'large' ) : '';
+	$image_alt = $image_id ? (string) get_post_meta( $image_id, '_wp_attachment_image_alt', true ) : '';
+	if ( $image_alt === '' ) {
+		$image_alt = $title;
+	}
+
+	return array(
+		'title'       => $title,
+		'text'        => $text,
+		'link'        => $url,
+		'btn_url'     => $btn_url,
+		'items'       => $norm_items,
+		'service_id'  => 0,
+		'service_url' => '',
+		'image_id'    => $image_id,
+		'image_url'   => $image_url,
+		'image_alt'   => $image_alt,
+	);
+}
+
+/**
+ * Данные кастомной карточки услуги из повторителя дефолтов блока «Слайдер услуг».
+ * Пустые поля берутся из связанной записи услуги (record_id).
+ *
+ * @param array $card Строка повторителя custom_cards.
+ * @return array
+ */
+function tolstenko_get_service_custom_card_data( $card ) {
+	$card = is_array( $card ) ? $card : array();
+
+	$record_id   = (int) ( $card['record_id'] ?? 0 );
+	$title       = (string) ( $card['title'] ?? '' );
+	$description = (string) ( $card['description'] ?? '' );
+	$price_from  = (string) ( $card['price_from'] ?? '' );
+	$price_old   = (string) ( $card['price_old'] ?? '' );
+	$discount    = (string) ( $card['discount'] ?? '' );
+	$tag_name    = (string) ( $card['tag_name'] ?? '' );
+	$is_hit      = ! empty( $card['is_hit'] );
+	$image_id    = (int) ( $card['image_id'] ?? 0 );
+	$url         = trim( (string) ( $card['url'] ?? '' ) );
+	$btn_url     = trim( (string) ( $card['btn_url'] ?? '' ) );
+
+	// Значения по умолчанию — из записи услуги.
+	if ( $record_id > 0 && get_post_status( $record_id ) && function_exists( 'tolstenko_get_service_card_data' ) ) {
+		$rec = tolstenko_get_service_card_data( $record_id );
+		if ( $title === '' ) {
+			$title = (string) $rec['title'];
+		}
+		if ( $description === '' ) {
+			$description = (string) $rec['description'];
+		}
+		if ( $price_from === '' ) {
+			$price_from = (string) $rec['price_from'];
+		}
+		if ( $price_old === '' ) {
+			$price_old = (string) $rec['price_old'];
+		}
+		if ( $discount === '' ) {
+			$discount = (string) $rec['discount'];
+		}
+		if ( $tag_name === '' ) {
+			$tag_name = (string) $rec['tag_name'];
+		}
+		if ( ! $is_hit && ! empty( $rec['is_hit'] ) ) {
+			$is_hit = true;
+		}
+		if ( $image_id <= 0 ) {
+			$image_id = (int) $rec['image_id'];
+		}
+		if ( $url === '' ) {
+			$url = (string) get_permalink( $record_id );
+		}
+	}
+	if ( $btn_url === '' ) {
+		$btn_url = $url;
+	}
+
+	$image_url = $image_id ? (string) wp_get_attachment_image_url( $image_id, 'large' ) : '';
+	$image_alt = $image_id ? (string) get_post_meta( $image_id, '_wp_attachment_image_alt', true ) : '';
+	if ( $image_alt === '' ) {
+		$image_alt = $title;
+	}
+
+	return array(
+		'title'       => $title,
+		'description' => $description,
+		'price_from'  => $price_from,
+		'price_old'   => $price_old,
+		'is_hit'      => $is_hit,
+		'discount'    => $discount,
+		'tag_name'    => $tag_name,
+		'image_id'    => $image_id,
+		'image_url'   => $image_url,
+		'image_alt'   => $image_alt,
+		'link'        => $url,
+		'btn_url'     => $btn_url,
 	);
 }
 
@@ -2395,6 +2579,7 @@ require_once get_template_directory() . '/inc/acf-service-fields.php';
 require_once get_template_directory() . '/inc/service-category-extra-blocks.php';
 require_once get_template_directory() . '/inc/service-category-article-sections.php';
 require_once get_template_directory() . '/inc/service-category-admin-hero-fields.php';
+require_once get_template_directory() . '/inc/service-category-admin-seo-fields.php';
 
 /**
  * ACF: поля для категорий услуг (страница подкатегории — баннер и т.д.)
@@ -2438,6 +2623,7 @@ require_once get_template_directory() . '/inc/rest-posts-filter.php';
  */
 require_once get_template_directory() . '/inc/contact-data-admin.php';
 require_once get_template_directory() . '/inc/contacts-page-admin.php';
+require_once get_template_directory() . '/inc/site-variables-admin.php';
 
 /**
  * Данные шапки и подвала (телефон, соцсети) из «Контактных данных».

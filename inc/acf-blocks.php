@@ -84,7 +84,7 @@ function tolstenko_filter_allowed_blocks_by_post_type( $allowed, $editor_context
         return array_merge( $vacancy_blocks, array( 'tolstenko/consultation-free' ) );
     }
 
-    // Статья / Акция: текст Gutenberg + блоки гибкого содержимого тела.
+    // Статья / кейс: текст Gutenberg + блоки гибкого содержимого тела.
     $body_types = function_exists( 'tolstenko_get_content_body_post_types' )
         ? tolstenko_get_content_body_post_types()
         : array( 'blog', 'actions' );
@@ -116,16 +116,21 @@ function tolstenko_filter_allowed_blocks_by_post_type( $allowed, $editor_context
         'tolstenko/consultation-tel', 'tolstenko/consultation-free',
         'tolstenko/free-audit', 'tolstenko/solution', 'tolstenko/one-team', 'tolstenko/author', 'tolstenko/different-experiences', 'tolstenko/partners',
         'tolstenko/strategy', 'tolstenko/team-cards', 'tolstenko/tg-channel',
-        'tolstenko/three-steps', 'tolstenko/faq', 'tolstenko/doubts', 'tolstenko/familiar', 'tolstenko/result', 'tolstenko/seo-section', 'tolstenko/hidden-seo',
+        'tolstenko/three-steps', 'tolstenko/faq', 'tolstenko/doubts', 'tolstenko/familiar', 'tolstenko/too-long', 'tolstenko/result', 'tolstenko/promotion', 'tolstenko/pricing', 'tolstenko/not-the-end', 'tolstenko/seo-section', 'tolstenko/hidden-seo',
+        'tolstenko/three-steps', 'tolstenko/faq', 'tolstenko/doubts', 'tolstenko/familiar', 'tolstenko/too-long', 'tolstenko/result', 'tolstenko/promotion', 'tolstenko/pricing', 'tolstenko/seo-section', 'tolstenko/hidden-seo',
     );
 
-    if ( $post_type === 'service' ) {
+    if ( in_array( $post_type, array( 'service', 'actions' ), true ) ) {
+        $hide = $vacancy_blocks;
+        if ( $post_type === 'service' ) {
+            $hide = array_merge( $vacancy_blocks, $content_only );
+        }
         if ( $allowed === true ) {
             $registry = WP_Block_Type_Registry::get_instance()->get_all_registered();
-            return array_values( array_diff( array_keys( $registry ), array_merge( $vacancy_blocks, $content_only ) ) );
+            return array_values( array_diff( array_keys( $registry ), $hide ) );
         }
         if ( is_array( $allowed ) ) {
-            return array_values( array_diff( array_merge( $allowed, $tolstenko_service ), array_merge( $vacancy_blocks, $content_only ) ) );
+            return array_values( array_diff( array_merge( $allowed, $tolstenko_service ), $hide ) );
         }
         return $tolstenko_service;
     }
@@ -234,9 +239,22 @@ function tolstenko_enqueue_editor_blocks() {
                 'blog_blockquote'   => function_exists( 'tolstenko_get_blog_content_defaults' ) ? tolstenko_get_blog_content_defaults( 'blog_blockquote' ) : tolstenko_get_block_defaults( 'blog_blockquote' ),
                 'blog_number_list'  => function_exists( 'tolstenko_get_blog_content_defaults' ) ? tolstenko_get_blog_content_defaults( 'blog_number_list' ) : tolstenko_get_block_defaults( 'blog_number_list' ),
                 'blog_warning'      => function_exists( 'tolstenko_get_blog_content_defaults' ) ? tolstenko_get_blog_content_defaults( 'blog_warning' ) : tolstenko_get_block_defaults( 'blog_warning' ),
+                'blog_pros_cons'    => function_exists( 'tolstenko_get_blog_content_defaults' ) ? tolstenko_get_blog_content_defaults( 'blog_pros_cons' ) : tolstenko_get_block_defaults( 'blog_pros_cons' ),
+                'blog_definition'   => function_exists( 'tolstenko_get_blog_content_defaults' ) ? tolstenko_get_blog_content_defaults( 'blog_definition' ) : tolstenko_get_block_defaults( 'blog_definition' ),
                 'blog_seo'          => function_exists( 'tolstenko_get_blog_content_defaults' ) ? tolstenko_get_blog_content_defaults( 'blog_seo' ) : tolstenko_get_block_defaults( 'blog_seo' ),
                 'consultation_whatsapp' => tolstenko_get_block_defaults( 'consultation_whatsapp' ),
                 'consultation_tg'       => tolstenko_get_block_defaults( 'consultation_tg' ),
+                'article_consultation_whatsapp' => function_exists( 'tolstenko_get_article_consultation_defaults' ) ? tolstenko_get_article_consultation_defaults( 'article_consultation_whatsapp', 'consultation_whatsapp' ) : array(),
+                'article_consultation_tg'       => function_exists( 'tolstenko_get_article_consultation_defaults' ) ? tolstenko_get_article_consultation_defaults( 'article_consultation_tg', 'consultation_tg' ) : array(),
+                'isContentBody' => ( static function () {
+                    $pt = '';
+                    if ( ! empty( $_GET['post'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+                        $pt = (string) get_post_type( (int) $_GET['post'] );
+                    } elseif ( ! empty( $_GET['post_type'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+                        $pt = sanitize_key( wp_unslash( $_GET['post_type'] ) );
+                    }
+                    return $pt !== '' && function_exists( 'tolstenko_is_content_body_post_type' ) && tolstenko_is_content_body_post_type( $pt );
+                } )(),
                 'consultation_tel'      => tolstenko_get_block_defaults( 'consultation_tel' ),
                 'consultation_free'     => tolstenko_get_block_defaults( 'consultation_free' ),
                 'free_audit'            => tolstenko_get_block_defaults( 'free_audit' ),
@@ -252,7 +270,11 @@ function tolstenko_enqueue_editor_blocks() {
                 'faq'                   => tolstenko_get_block_defaults( 'faq' ),
                 'doubts'                => tolstenko_get_block_defaults( 'doubts' ),
                 'familiar'              => tolstenko_get_block_defaults( 'familiar' ),
+                'too_long'              => tolstenko_get_block_defaults( 'too_long' ),
                 'result'                => tolstenko_get_block_defaults( 'result' ),
+                'promotion'             => tolstenko_get_block_defaults( 'promotion' ),
+                'pricing'               => tolstenko_get_block_defaults( 'pricing' ),
+                'not_the_end'           => tolstenko_get_block_defaults( 'not_the_end' ),
                 'seo_section'           => tolstenko_get_block_defaults( 'seo_section' ),
                 'we_can'                => tolstenko_get_block_defaults( 'we_can' ),
                 'recomendation'         => tolstenko_get_block_defaults( 'recomendation' ),
@@ -313,6 +335,7 @@ function tolstenko_get_theme_block_attributes() {
             'block_thanks_description' => array( 'type' => 'string', 'default' => '' ),
         ),
         'reviews' => array(
+            'block_reviews_subtitle' => array( 'type' => 'string', 'default' => '' ),
             'block_reviews_title'      => array( 'type' => 'string', 'default' => '' ),
             'block_reviews_title_tag'  => array( 'type' => 'string', 'default' => 'h2' ),
             'block_reviews_text'       => array( 'type' => 'string', 'default' => '' ),
@@ -324,12 +347,14 @@ function tolstenko_get_theme_block_attributes() {
             ),
         ),
         'certificates' => array(
+            'block_certificates_subtitle' => array( 'type' => 'string', 'default' => '' ),
             'block_certificates_title'     => array( 'type' => 'string', 'default' => '' ),
             'block_certificates_title_tag' => array( 'type' => 'string', 'default' => 'h2' ),
             'block_certificates_text'      => array( 'type' => 'string', 'default' => '' ),
             'block_certificates_items'     => array( 'type' => 'array', 'default' => array() ),
         ),
         'actions' => array(
+            'block_actions_subtitle' => array( 'type' => 'string', 'default' => '' ),
             'block_actions_title'     => array( 'type' => 'string', 'default' => '' ),
             'block_actions_title_tag' => array( 'type' => 'string', 'default' => 'h2' ),
             'block_actions_items'     => array( 'type' => 'array', 'default' => array() ),
@@ -340,6 +365,7 @@ function tolstenko_get_theme_block_attributes() {
             'block_actions_section_text'      => array( 'type' => 'string', 'default' => '' ),
         ),
         'city' => array(
+            'block_city_subtitle' => array( 'type' => 'string', 'default' => '' ),
             'block_city_title'     => array( 'type' => 'string', 'default' => '' ),
             'block_city_title_tag' => array( 'type' => 'string', 'default' => 'h2' ),
             'block_city_text'      => array( 'type' => 'string', 'default' => '' ),
@@ -351,17 +377,25 @@ function tolstenko_get_theme_block_attributes() {
             'block_vacancies_banner_image'     => array( 'type' => 'integer', 'default' => 0 ),
         ),
         'vacancies-section' => array(
+            'block_vacancies_section_subtitle' => array( 'type' => 'string', 'default' => '' ),
             'block_vacancies_section_title'     => array( 'type' => 'string', 'default' => '' ),
             'block_vacancies_section_title_tag' => array( 'type' => 'string', 'default' => 'h2' ),
             'block_vacancies_section_text'      => array( 'type' => 'string', 'default' => '' ),
         ),
         'case-section' => array(
+            'block_case_section_subtitle' => array( 'type' => 'string', 'default' => '' ),
             'block_case_section_title'           => array( 'type' => 'string', 'default' => '' ),
             'block_case_section_title_tag'       => array( 'type' => 'string', 'default' => 'h2' ),
             'block_case_section_text'            => array( 'type' => 'string', 'default' => '' ),
             'block_case_section_posts_per_page'  => array( 'type' => 'number', 'default' => 4 ),
+            'block_case_section_ids'             => array(
+                'type'    => 'array',
+                'items'   => array( 'type' => 'number' ),
+                'default' => array(),
+            ),
         ),
         'service-section' => array(
+            'block_service_section_subtitle' => array( 'type' => 'string', 'default' => '' ),
             'block_service_section_title'           => array( 'type' => 'string', 'default' => '' ),
             'block_service_section_title_tag'       => array( 'type' => 'string', 'default' => 'h2' ),
             'block_service_section_text'            => array( 'type' => 'string', 'default' => '' ),
@@ -373,6 +407,7 @@ function tolstenko_get_theme_block_attributes() {
             ),
         ),
         'service-section-simple' => array(
+            'block_service_section_subtitle' => array( 'type' => 'string', 'default' => '' ),
             'block_service_section_title'           => array( 'type' => 'string', 'default' => '' ),
             'block_service_section_title_tag'       => array( 'type' => 'string', 'default' => 'h2' ),
             'block_service_section_text'            => array( 'type' => 'string', 'default' => '' ),
@@ -384,6 +419,7 @@ function tolstenko_get_theme_block_attributes() {
             ),
         ),
         'blog-section-simple' => array(
+            'block_blog_section_subtitle' => array( 'type' => 'string', 'default' => '' ),
             'block_blog_section_title'           => array( 'type' => 'string', 'default' => '' ),
             'block_blog_section_title_tag'       => array( 'type' => 'string', 'default' => 'h2' ),
             'block_blog_section_text'            => array( 'type' => 'string', 'default' => '' ),
@@ -422,6 +458,7 @@ function tolstenko_get_theme_block_attributes() {
             ),
         ),
         'service-section-tile' => array(
+            'block_service_section_subtitle' => array( 'type' => 'string', 'default' => '' ),
             'block_service_section_title'     => array( 'type' => 'string', 'default' => '' ),
             'block_service_section_title_tag' => array( 'type' => 'string', 'default' => 'h2' ),
             'block_service_section_text'      => array( 'type' => 'string', 'default' => '' ),
@@ -436,13 +473,15 @@ function tolstenko_get_theme_block_attributes() {
             'block_consultation_whatsapp_color_hover' => array( 'type' => 'string', 'default' => '' ),
         ),
         'consultation-tg' => array(
-            'block_consultation_tg_title'     => array( 'type' => 'string', 'default' => '' ),
-            'block_consultation_tg_title_tag' => array( 'type' => 'string', 'default' => 'h2' ),
-            'block_consultation_tg_text'      => array( 'type' => 'string', 'default' => '' ),
-            'block_consultation_tg_btn_text'  => array( 'type' => 'string', 'default' => '' ),
-            'block_consultation_tg_btn_url'   => array( 'type' => 'string', 'default' => '' ),
-            'block_consultation_tg_text_btn'  => array( 'type' => 'string', 'default' => '' ),
-            'block_consultation_tg_image'     => array( 'type' => 'integer', 'default' => 0 ),
+            'block_consultation_tg_title'       => array( 'type' => 'string', 'default' => '' ),
+            'block_consultation_tg_title_tag'   => array( 'type' => 'string', 'default' => 'h2' ),
+            'block_consultation_tg_text'        => array( 'type' => 'string', 'default' => '' ),
+            'block_consultation_tg_btn_text'    => array( 'type' => 'string', 'default' => '' ),
+            'block_consultation_tg_btn_url'     => array( 'type' => 'string', 'default' => '' ),
+            'block_consultation_tg_text_btn'    => array( 'type' => 'string', 'default' => '' ),
+            'block_consultation_tg_color'       => array( 'type' => 'string', 'default' => '' ),
+            'block_consultation_tg_color_hover' => array( 'type' => 'string', 'default' => '' ),
+            'block_consultation_tg_image'       => array( 'type' => 'integer', 'default' => 0 ),
         ),
         'consultation-tel' => array(
             'block_consultation_tel_title'              => array( 'type' => 'string', 'default' => '' ),
@@ -475,6 +514,7 @@ function tolstenko_get_theme_block_attributes() {
             'block_free_audit_btn_url'  => array( 'type' => 'string', 'default' => '' ),
         ),
         'solution' => array(
+            'block_solution_subtitle' => array( 'type' => 'string', 'default' => '' ),
             'block_solution_title'         => array( 'type' => 'string', 'default' => '' ),
             'block_solution_title_tag'     => array( 'type' => 'string', 'default' => 'h2' ),
             'block_solution_text'          => array( 'type' => 'string', 'default' => '' ),
@@ -522,12 +562,14 @@ function tolstenko_get_theme_block_attributes() {
             'block_different_experiences_modal_url' => array( 'type' => 'string', 'default' => '' ),
         ),
         'partners' => array(
+            'block_partners_subtitle' => array( 'type' => 'string', 'default' => '' ),
             'block_partners_title'     => array( 'type' => 'string', 'default' => '' ),
             'block_partners_title_tag' => array( 'type' => 'string', 'default' => 'h2' ),
             'block_partners_text'      => array( 'type' => 'string', 'default' => '' ),
             'block_partners_items'     => array( 'type' => 'array', 'default' => array() ),
         ),
         'strategy' => array(
+            'block_strategy_section_subtitle' => array( 'type' => 'string', 'default' => '' ),
             'block_strategy_title'          => array( 'type' => 'string', 'default' => '' ),
             'block_strategy_title_tag'      => array( 'type' => 'string', 'default' => 'h2' ),
             'block_strategy_subtitle'       => array( 'type' => 'string', 'default' => '' ),
@@ -545,6 +587,7 @@ function tolstenko_get_theme_block_attributes() {
             'block_strategy_image_mob'      => array( 'type' => 'integer', 'default' => 0 ),
         ),
         'team-cards' => array(
+            'block_team_cards_subtitle' => array( 'type' => 'string', 'default' => '' ),
             'block_team_cards_title'     => array( 'type' => 'string', 'default' => '' ),
             'block_team_cards_title_tag' => array( 'type' => 'string', 'default' => 'h2' ),
             'block_team_cards_text'      => array( 'type' => 'string', 'default' => '' ),
@@ -578,13 +621,46 @@ function tolstenko_get_theme_block_attributes() {
             'block_familiar_text'      => array( 'type' => 'string', 'default' => '' ),
             'block_familiar_items'     => array( 'type' => 'array', 'default' => array() ),
         ),
+        'too-long' => array(
+            'block_too_long_subtitle'  => array( 'type' => 'string', 'default' => '' ),
+            'block_too_long_title'     => array( 'type' => 'string', 'default' => '' ),
+            'block_too_long_title_tag' => array( 'type' => 'string', 'default' => 'h2' ),
+            'block_too_long_text'      => array( 'type' => 'string', 'default' => '' ),
+            'block_too_long_items'     => array( 'type' => 'array', 'default' => array() ),
+        ),
         'result' => array(
             'block_result_subtitle'  => array( 'type' => 'string', 'default' => '' ),
             'block_result_title'     => array( 'type' => 'string', 'default' => '' ),
             'block_result_title_tag' => array( 'type' => 'string', 'default' => 'h2' ),
             'block_result_items'     => array( 'type' => 'array', 'default' => array() ),
+            'block_result_text'      => array( 'type' => 'string', 'default' => '' ),
+        ),
+        'promotion' => array(
+            'block_promotion_subtitle'   => array( 'type' => 'string', 'default' => '' ),
+            'block_promotion_title'      => array( 'type' => 'string', 'default' => '' ),
+            'block_promotion_title_tag'  => array( 'type' => 'string', 'default' => 'h2' ),
+            'block_promotion_text'       => array( 'type' => 'string', 'default' => '' ),
+            'block_promotion_items'      => array( 'type' => 'array', 'default' => array() ),
+            'block_promotion_micro_title'=> array( 'type' => 'string', 'default' => '' ),
+            'block_promotion_list'       => array( 'type' => 'array', 'default' => array() ),
+        ),
+        'pricing' => array(
+            'block_pricing_subtitle'     => array( 'type' => 'string', 'default' => '' ),
+            'block_pricing_title'        => array( 'type' => 'string', 'default' => '' ),
+            'block_pricing_title_tag'    => array( 'type' => 'string', 'default' => 'h2' ),
+            'block_pricing_text'         => array( 'type' => 'string', 'default' => '' ),
+            'block_pricing_items'        => array( 'type' => 'array', 'default' => array() ),
+        ),
+        'not-the-end' => array(
+            'block_not_the_end_title'    => array( 'type' => 'string', 'default' => '' ),
+            'block_not_the_end_text'     => array( 'type' => 'string', 'default' => '' ),
+            'block_not_the_end_icon'     => array( 'type' => 'integer', 'default' => 0 ),
+            'block_not_the_end_avatars'  => array( 'type' => 'array', 'default' => array() ),
+            'block_not_the_end_btn_text' => array( 'type' => 'string', 'default' => '' ),
+            'block_not_the_end_btn_url'  => array( 'type' => 'string', 'default' => '' ),
         ),
         'faq' => array(
+            'block_faq_subtitle' => array( 'type' => 'string', 'default' => '' ),
             'block_faq_title'        => array( 'type' => 'string', 'default' => '' ),
             'block_faq_title_tag'    => array( 'type' => 'string', 'default' => 'h2' ),
             'block_faq_text'         => array( 'type' => 'string', 'default' => '' ),
@@ -605,6 +681,7 @@ function tolstenko_get_theme_block_attributes() {
         ),
         'hidden-seo'  => array(),
         'we-can' => array(
+            'block_we_can_subtitle' => array( 'type' => 'string', 'default' => '' ),
             'block_we_can_title'      => array( 'type' => 'string', 'default' => '' ),
             'block_we_can_title_tag'  => array( 'type' => 'string', 'default' => 'h2' ),
             'block_we_can_items'      => array( 'type' => 'array', 'default' => array() ),
@@ -614,6 +691,7 @@ function tolstenko_get_theme_block_attributes() {
             'block_we_can_form_text'  => array( 'type' => 'string', 'default' => '' ),
         ),
         'recomendation' => array(
+            'block_recomendation_subtitle' => array( 'type' => 'string', 'default' => '' ),
             'block_recomendation_title'      => array( 'type' => 'string', 'default' => '' ),
             'block_recomendation_title_tag'  => array( 'type' => 'string', 'default' => 'h2' ),
             'block_recomendation_text'       => array( 'type' => 'string', 'default' => '' ),
@@ -624,6 +702,7 @@ function tolstenko_get_theme_block_attributes() {
             'block_recomendation_btn_url'    => array( 'type' => 'string', 'default' => '' ),
         ),
         'referal' => array(
+            'block_referal_subtitle' => array( 'type' => 'string', 'default' => '' ),
             'block_referal_title'      => array( 'type' => 'string', 'default' => '' ),
             'block_referal_title_tag'  => array( 'type' => 'string', 'default' => 'h2' ),
             'block_referal_items'      => array( 'type' => 'array', 'default' => array() ),
@@ -633,23 +712,27 @@ function tolstenko_get_theme_block_attributes() {
             'block_referal_btn_url'    => array( 'type' => 'string', 'default' => '' ),
         ),
         'commission' => array(
+            'block_commission_subtitle' => array( 'type' => 'string', 'default' => '' ),
             'block_commission_title'     => array( 'type' => 'string', 'default' => '' ),
             'block_commission_title_tag' => array( 'type' => 'string', 'default' => 'h2' ),
             'block_commission_text'      => array( 'type' => 'string', 'default' => '' ),
             'block_commission_items'     => array( 'type' => 'array', 'default' => array() ),
         ),
         'benefits-cooperation' => array(
+            'block_benefits_cooperation_subtitle' => array( 'type' => 'string', 'default' => '' ),
             'block_benefits_cooperation_title'     => array( 'type' => 'string', 'default' => '' ),
             'block_benefits_cooperation_title_tag' => array( 'type' => 'string', 'default' => 'h2' ),
             'block_benefits_cooperation_items'     => array( 'type' => 'array', 'default' => array() ),
         ),
         'aducation' => array(
+            'block_aducation_subtitle' => array( 'type' => 'string', 'default' => '' ),
             'block_aducation_title'     => array( 'type' => 'string', 'default' => '' ),
             'block_aducation_title_tag' => array( 'type' => 'string', 'default' => 'h2' ),
             'block_aducation_items'     => array( 'type' => 'array', 'default' => array() ),
             'block_aducation_images'    => array( 'type' => 'array', 'default' => array() ),
         ),
         'clients' => array(
+            'block_clients_section_subtitle' => array( 'type' => 'string', 'default' => '' ),
             'block_clients_title'         => array( 'type' => 'string', 'default' => '' ),
             'block_clients_title_tag'     => array( 'type' => 'string', 'default' => 'h2' ),
             'block_clients_text'          => array( 'type' => 'string', 'default' => '' ),
@@ -733,6 +816,26 @@ function tolstenko_get_theme_block_attributes() {
                 'default' => array(),
             ),
         ),
+        'blog-pros-cons' => array(
+            'block_blog_pros_cons_pros_title' => array( 'type' => 'string', 'default' => '' ),
+            'block_blog_pros_cons_cons_title' => array( 'type' => 'string', 'default' => '' ),
+            'block_blog_pros_cons_pros'       => array(
+                'type'    => 'array',
+                'default' => array(),
+            ),
+            'block_blog_pros_cons_cons'       => array(
+                'type'    => 'array',
+                'default' => array(),
+            ),
+        ),
+        'blog-definition' => array(
+            'block_blog_definition_mode'   => array( 'type' => 'string', 'default' => '' ),
+            'block_blog_definition_kicker' => array( 'type' => 'string', 'default' => '' ),
+            'block_blog_definition_term'   => array( 'type' => 'string', 'default' => '' ),
+            'block_blog_definition_suffix' => array( 'type' => 'string', 'default' => '' ),
+            'block_blog_definition_title'  => array( 'type' => 'string', 'default' => '' ),
+            'block_blog_definition_text'   => array( 'type' => 'string', 'default' => '' ),
+        ),
         'blog-seo' => array(
             'block_blog_seo_title'   => array( 'type' => 'string', 'default' => '' ),
             'block_blog_seo_btn'     => array( 'type' => 'string', 'default' => '' ),
@@ -775,6 +878,8 @@ function tolstenko_register_theme_blocks() {
         array( 'name' => 'blog-blockquote', 'title' => __( 'Статья: цитата', 'tolstenko-theme' ), 'category' => $cat_new ),
         array( 'name' => 'blog-number-list', 'title' => __( 'Статья: нумерованный список', 'tolstenko-theme' ), 'category' => $cat_new ),
         array( 'name' => 'blog-warning', 'title' => __( 'Статья: предупреждения', 'tolstenko-theme' ), 'category' => $cat_new ),
+        array( 'name' => 'blog-pros-cons', 'title' => __( 'Статья: плюсы и минусы', 'tolstenko-theme' ), 'category' => $cat_new ),
+        array( 'name' => 'blog-definition', 'title' => __( 'Статья: определение', 'tolstenko-theme' ), 'category' => $cat_new ),
         array( 'name' => 'blog-seo', 'title' => __( 'Статья: SEO / CTA', 'tolstenko-theme' ), 'category' => $cat_new ),
         array( 'name' => 'consultation-whatsapp', 'title' => __( 'Забронируйте место', 'tolstenko-theme' ), 'category' => $cat_new ),
         array( 'name' => 'consultation-tg', 'title' => __( 'Консультация Telegram', 'tolstenko-theme' ), 'category' => $cat_new ),
@@ -793,7 +898,11 @@ function tolstenko_register_theme_blocks() {
         array( 'name' => 'faq', 'title' => __( 'FAQ', 'tolstenko-theme' ), 'category' => $cat_new ),
         array( 'name' => 'doubts', 'title' => __( 'Сомнения', 'tolstenko-theme' ), 'category' => $cat_new ),
         array( 'name' => 'familiar', 'title' => __( 'Знакомая ситуация', 'tolstenko-theme' ), 'category' => $cat_new ),
+        array( 'name' => 'too-long', 'title' => __( 'А это не слишком долго?', 'tolstenko-theme' ), 'category' => $cat_new ),
         array( 'name' => 'result', 'title' => __( 'Результат', 'tolstenko-theme' ), 'category' => $cat_new ),
+        array( 'name' => 'promotion', 'title' => __( 'Продвижение', 'tolstenko-theme' ), 'category' => $cat_new ),
+        array( 'name' => 'pricing', 'title' => __( 'Расценки', 'tolstenko-theme' ), 'category' => $cat_new ),
+        array( 'name' => 'not-the-end', 'title' => __( 'Ещё не конец', 'tolstenko-theme' ), 'category' => $cat_new ),
         array( 'name' => 'seo-section', 'title' => __( 'SEO продвижение', 'tolstenko-theme' ), 'category' => $cat_new ),
         array( 'name' => 'hidden-seo', 'title' => __( 'Скрытый seo', 'tolstenko-theme' ), 'category' => $cat_new ),
         array( 'name' => 'we-can', 'title' => __( 'Мы можем', 'tolstenko-theme' ), 'category' => $cat_partner ),
@@ -861,7 +970,7 @@ function tolstenko_render_theme_block( $attributes, $content, $block ) {
     // В теле статьи/акции — компактная вёрстка без section/container.
     $blog_inline = function_exists( 'tolstenko_is_content_body_singular' )
         ? tolstenko_is_content_body_singular()
-        : is_singular( array( 'blog', 'actions' ) );
+        : is_singular( array( 'blog' ) );
     $bem         = function_exists( 'tolstenko_get_single_content_bem' )
         ? tolstenko_get_single_content_bem()
         : 'single-blog';

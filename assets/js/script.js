@@ -1,10 +1,9 @@
 
-
 document.addEventListener('DOMContentLoaded', () => {
-    // thanks page: redirect to home after 20 seconds
+    // thanks pages: redirect to home after 20 seconds
     (function() {
         var path = (window.location.pathname || '').replace(/\/+$/, '');
-        if (path !== '/thanks') return;
+        if (path !== '/thanks' && path !== '/thanks-com') return;
         window.setTimeout(function() {
             window.location.href = '/';
         }, 20000);
@@ -48,6 +47,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
             link.setAttribute('rel', rel.join(' '));
+        });
+    })();
+
+    (function () {
+        var sub_menu = document.querySelectorAll('.header__menu-list .menu-item-has-children > a');
+        if (!sub_menu) return;
+
+        sub_menu.forEach(function (item) {
+            item.addEventListener('click', function (event) {
+                event.preventDefault();
+                item.parentElement.classList.toggle('open');
+            });
         });
     })();
 
@@ -141,6 +152,33 @@ document.addEventListener('DOMContentLoaded', () => {
     })();
     // services panel end
 
+    // search results filter (search.php) — фильтр-пилюли как в «Слайдере услуг»
+    (function () {
+        var filterWrap = document.querySelector('.search-results__content');
+        if (!filterWrap) return;
+
+        var radios = filterWrap.parentElement.querySelectorAll('.search-results-filter-radio');
+        var groups = filterWrap.querySelectorAll('.search-results__group');
+
+        if (!radios.length || !groups.length) return;
+
+        function activateGroup(value) {
+            groups.forEach(function (group) {
+                var on = group.getAttribute('data-group') === value;
+                group.classList.toggle('is-active', on);
+                group.hidden = !on;
+            });
+        }
+
+        radios.forEach(function (radio) {
+            radio.addEventListener('change', function () {
+                if (!radio.checked) return;
+                activateGroup(radio.value || '');
+            });
+        });
+    })();
+    // search results filter end
+
 
     // mobile menu (marketing: .header.active + body.lock)
     (function () {
@@ -217,22 +255,29 @@ document.addEventListener('DOMContentLoaded', () => {
     })();
     // search end
     
-    // После успешной отправки CF7 — редирект на страницу «Спасибо» (без устаревшего on_sent_ok)
+    // После успешной отправки CF7 — сразу открываем страницу «Спасибо» (без задержки и всплывашки).
+    // (без устаревшего on_sent_ok; поиск — нативная GET-форма, в обработчик не попадает).
     document.addEventListener('wpcf7mailsent', function(ev) {
         if (!ev.detail || !ev.detail.contactFormId) return;
         var form = ev.target && ev.target.tagName === 'FORM' ? ev.target : document.querySelector('#' + (ev.detail.unitTag || '') + ' form');
         if (!form) return;
-        // Модалка заявки: экран «спасибо» внутри .modal
-        if (form.closest && form.closest('.modal')) {
-            var modalEl = form.closest('.modal');
-            modalEl.classList.add('active', 'success');
-            document.body.classList.add('lock');
-            return;
+
+        // URL страницы благодарности: из data-thanks-url контейнера или из конфигурации темы.
+        var thanksUrl = '';
+        // Форма комментариев — при успешной отправке ведём на отдельную страницу /thanks-com/.
+        if (form.closest && form.closest('#comments, .comments__form')) {
+            thanksUrl = '/thanks-com/';
+        } else {
+            var container = form.closest && form.closest('[data-thanks-url]');
+            if (container) {
+                thanksUrl = container.getAttribute('data-thanks-url') || '';
+            }
+            if (!thanksUrl && typeof tolstenkoAjax !== 'undefined' && tolstenkoAjax.thanksUrl) {
+                thanksUrl = tolstenkoAjax.thanksUrl;
+            }
         }
-        var container = form.closest && form.closest('[data-thanks-url]');
-        if (!container) return;
-        var thanksUrl = container.getAttribute('data-thanks-url');
         if (!thanksUrl) return;
+
         window.location.href = thanksUrl;
     }, false);
 
@@ -1343,6 +1388,47 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     })();
 
+    // А это не слишком долго? (.too-long) — слайдер только на мобиле (<992), на ПК сетка.
+    (function() {
+        if (typeof Swiper === 'undefined') return;
+
+        function syncTooLongOverflow(root, swiper) {
+            if (!root || !swiper) return;
+            var mobile = window.matchMedia('(max-width: 991.98px)').matches;
+            root.classList.toggle('is-overflow', mobile && !swiper.isLocked);
+        }
+
+        document.querySelectorAll('.too-long__splide .splide__track.swiper').forEach(function(el) {
+            var root = el.closest('.too-long__splide');
+            if (!root || !el.querySelector('.swiper-slide')) return;
+            if (el.swiper) return;
+
+            var pagEl = root.querySelector('.splide__pagination');
+            new Swiper(el, {
+                slidesPerView: 1,
+                slidesPerGroup: 1,
+                spaceBetween: 20,
+                watchOverflow: true,
+                autoHeight: true,
+                pagination: pagEl ? { el: pagEl, clickable: true } : false,
+                breakpoints: {
+                    992: {
+                        enabled: false,
+                        autoHeight: false
+                    }
+                },
+                on: {
+                    init: function () { syncTooLongOverflow(root, this); },
+                    resize: function () { syncTooLongOverflow(root, this); },
+                    update: function () { syncTooLongOverflow(root, this); },
+                    breakpoint: function () { syncTooLongOverflow(root, this); },
+                    lock: function () { syncTooLongOverflow(root, this); },
+                    unlock: function () { syncTooLongOverflow(root, this); }
+                }
+            });
+        });
+    })();
+
     // Знакомая ситуация (.familiar) — слайдер только на мобиле (<992), на ПК сетка.
     (function() {
         if (typeof Swiper === 'undefined') return;
@@ -1573,6 +1659,61 @@ document.addEventListener('DOMContentLoaded', () => {
                     loadFilter(section, getActiveTerm(section), page);
                     section.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 });
+            }
+        });
+    })();
+
+    // Чип-фильтры: auto-width + стрелки (.filter--slider).
+    (function() {
+        if (typeof Swiper === 'undefined') return;
+
+        function fitFilterSlides(el) {
+            el.querySelectorAll('.swiper-slide').forEach(function(slide) {
+                slide.style.width = 'auto';
+                var chip = slide.querySelector('.filter__label');
+                var w = chip ? chip.getBoundingClientRect().width : slide.scrollWidth;
+                if (w > 0) {
+                    slide.style.width = Math.ceil(w) + 'px';
+                }
+            });
+        }
+
+        document.querySelectorAll('.filter.filter--slider').forEach(function(root) {
+            var el = root.querySelector('.filter__form.swiper');
+            if (!el || el.swiper || !el.querySelector('.swiper-slide')) return;
+
+            fitFilterSlides(el);
+
+            var swiper = new Swiper(el, {
+                slidesPerView: 'auto',
+                spaceBetween: 10,
+                speed: 400,
+                watchOverflow: true,
+                slideToClickedSlide: true,
+                preventClicks: false,
+                preventClicksPropagation: false,
+                observer: true,
+                observeParents: true,
+                setWrapperSize: true,
+                navigation: {
+                    nextEl: root.querySelector('.splide__arrow--next'),
+                    prevEl: root.querySelector('.splide__arrow--prev')
+                },
+                on: {
+                    resize: function() {
+                        fitFilterSlides(el);
+                        this.update();
+                    }
+                }
+            });
+
+            var active = el.querySelector('.tolstenko-filter-radio:checked, .filter__link.active');
+            var slide = active ? active.closest('.swiper-slide') : null;
+            if (!slide) return;
+            var slides = el.querySelectorAll('.swiper-slide');
+            var idx = Array.prototype.indexOf.call(slides, slide);
+            if (idx > 0) {
+                swiper.slideTo(idx, 0);
             }
         });
     })();
@@ -1962,5 +2103,97 @@ document.addEventListener('DOMContentLoaded', () => {
         sections.forEach(function (el) { observer.observe(el); });
         checkAll(observer);
         window.addEventListener('scroll', function () { checkAll(observer); }, { passive: true });
+    })();
+
+    (function () {
+        var section = document.getElementById('comments');
+        if (!section) return;
+
+        var formWrap = section.querySelector('.comments__form');
+        if (!formWrap) return;
+
+        var titleEl = formWrap.querySelector('[data-comments-form-title]') || formWrap.querySelector('.comments__form-title');
+        var defaultTitle = titleEl ? (titleEl.getAttribute('data-default-title') || titleEl.textContent || '') : '';
+        var hint = formWrap.querySelector('[data-comments-reply-hint]');
+        var hintText = formWrap.querySelector('[data-comments-reply-hint-text]');
+        var cancel = formWrap.querySelector('[data-comments-reply-cancel]');
+
+        function getParentInput() {
+            var input = formWrap.querySelector('input[name="tolstenko_parent_comment"]');
+            if (input) return input;
+            var cf7form = formWrap.querySelector('.wpcf7-form') || formWrap.querySelector('form');
+            if (!cf7form) return null;
+            input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = 'tolstenko_parent_comment';
+            input.value = '';
+            cf7form.appendChild(input);
+            return input;
+        }
+
+        function clearTargets() {
+            section.querySelectorAll('.comments__item.is-reply-target').forEach(function (item) {
+                item.classList.remove('is-reply-target');
+            });
+        }
+
+        function setReply(id, author) {
+            var input = getParentInput();
+            if (input) input.value = id || '';
+            if (titleEl) {
+                titleEl.textContent = id ? 'ОТВЕТИТЬ' : defaultTitle;
+            }
+            formWrap.classList.toggle('is-reply', !!id);
+            clearTargets();
+            if (id) {
+                var target = section.querySelector('.comments__item[data-comment-id="' + id + '"]');
+                if (target) target.classList.add('is-reply-target');
+            }
+            if (hint) {
+                if (id) {
+                    hint.hidden = false;
+                    if (hintText) {
+                        hintText.textContent = author ? ('Ответ для ' + author) : 'Ответ на комментарий';
+                    }
+                } else {
+                    hint.hidden = true;
+                    if (hintText) hintText.textContent = '';
+                }
+            }
+        }
+
+        function resetReply() {
+            setReply('', '');
+        }
+
+        section.addEventListener('click', function (e) {
+            var btn = e.target.closest('[data-comment-reply]');
+            if (!btn || !section.contains(btn)) return;
+            e.preventDefault();
+            var id = btn.getAttribute('data-comment-id') || '';
+            var author = btn.getAttribute('data-comment-author') || '';
+            var input = getParentInput();
+            if (input && input.value === id) {
+                resetReply();
+                return;
+            }
+            setReply(id, author);
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            var field = formWrap.querySelector('input[type="text"], textarea');
+            if (field) field.focus();
+        });
+
+        if (cancel) {
+            cancel.addEventListener('click', function (e) {
+                e.preventDefault();
+                resetReply();
+            });
+        }
+
+        document.addEventListener('wpcf7mailsent', function (ev) {
+            var sentForm = ev.target && ev.target.closest ? ev.target.closest('form') : null;
+            if (!sentForm || !formWrap.contains(sentForm)) return;
+            resetReply();
+        });
     })();
 })

@@ -18,6 +18,7 @@ if ( $category_term instanceof WP_Term && function_exists( 'tolstenko_sc_resolve
 		$block_attrs,
 		tolstenko_sc_resolve_category_block_attributes( 'main_hero', $category_term, '_tolstenko_sc_main_hero' )
 	);
+	$block_attrs['block_main_hero_title_tag'] = 'h2';
 }
 
 $defaults = function_exists( 'tolstenko_get_block_defaults' ) ? tolstenko_get_block_defaults( 'main_hero' ) : array();
@@ -147,7 +148,7 @@ $list_svg = '<svg class="hero__list-svg" viewBox="0 0 30 30" fill="none" xmlns="
 			<?php endif; ?>
 
 			<?php if ( $text !== '' ) : ?>
-				<div class="hero__text line-13-15"><?php echo tolstenko_kses_html( $text ); ?></div>
+				<div class="hero__text line-15-18"><?php echo tolstenko_kses_html( $text ); ?></div>
 			<?php endif; ?>
 
 			<?php if ( ! empty( $items ) ) : ?>
@@ -155,7 +156,7 @@ $list_svg = '<svg class="hero__list-svg" viewBox="0 0 30 30" fill="none" xmlns="
 					<?php foreach ( $items as $item_text ) : ?>
 						<div class="hero__list-item">
 							<?php echo $list_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG ?>
-							<p class="hero__list-text line-13-15"><?php echo tolstenko_kses_html( $item_text ); ?></p>
+							<p class="hero__list-text line-15-18"><?php echo tolstenko_kses_html( $item_text ); ?></p>
 						</div>
 					<?php endforeach; ?>
 				</div>

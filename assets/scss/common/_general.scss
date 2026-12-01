@@ -130,7 +130,8 @@ body {
   margin-bottom: vw(50px, $mobile);
   @media (min-width: $desk) {
     grid-gap: vw(32px, $desktop);
-    margin-bottom: vw(50px, $desktop);
+    max-width: 80%;
+    margin: 0 auto vw(50px, $desktop);
   }
   @media (min-width: $desk_large) {
     grid-gap: vw(32px, $desktop_large);
@@ -142,7 +143,7 @@ body {
   text-align: center;
   font-family: $Montserrat;
   font-size: vw(16px, $mobile);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.1;
   text-transform: uppercase;
   color: var(--brand-accent-yellow-color);
@@ -358,14 +359,14 @@ body {
   }
   &.default-btn--tg {
     color: var(--white-color);
-    background-color: var(--telegram-color);
+    background-color: var(--color-btn, var(--telegram-color));
     svg {
       fill: var(--white-color);
     }
     @media (any-hover: hover) {
       transition: all .3s linear;
       &:hover {
-        background-color: var(--telegram-2-color);
+        background-color: var(--color-hover-btn, var(--telegram-2-color));
       }
     }
   }
@@ -499,6 +500,32 @@ body {
   }
   @media (min-width: $desk_large) {
     font-size: vw(13px, $desktop_large);
+  }
+}
+.line-16-18 {
+  font-family: $Montserrat;
+  font-size: vw(16px, $mobile);
+  font-weight: 400;
+  line-height: 1.188;
+  letter-spacing: -1%;
+  @media (min-width: $desk) {
+    font-size: vw(16px, $desktop);
+  }
+  @media (min-width: $desk_large) {
+    font-size: vw(16px, $desktop_large);
+  }
+}
+.line-15-18 {
+  font-family: $Montserrat;
+  font-size: vw(15px, $mobile);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -1%;
+  @media (min-width: $desk) {
+    font-size: vw(15px, $desktop);
+  }
+  @media (min-width: $desk_large) {
+    font-size: vw(15px, $desktop_large);
   }
 }
 .paragraph-15-25 {
