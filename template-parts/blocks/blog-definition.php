@@ -89,4 +89,8 @@ if ( $title === '' && $text === '' ) {
 		<p class="single-blog__define-text"><?php echo esc_html( $text ); ?></p>
 	<?php endif; ?>
 </div>
+<<<<<<< HEAD
 <?php
+=======
+<?php
+>>>>>>> 0b26146ed060c9e3f679c4f094db44f82edc6f55

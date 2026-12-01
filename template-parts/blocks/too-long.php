@@ -97,4 +97,8 @@ if ( $subtitle === '' && $title === '' && $text === '' && empty( $items ) ) {
 			<?php endif; ?>
 		</div>
 	</div>
+<<<<<<< HEAD
 </section>
+=======
+</section>
+>>>>>>> 0b26146ed060c9e3f679c4f094db44f82edc6f55

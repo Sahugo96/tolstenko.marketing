@@ -213,4 +213,8 @@ function tolstenko_start_site_variables_buffer() {
 		return;
 	}
 	ob_start( 'tolstenko_replace_site_variables' );
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 0b26146ed060c9e3f679c4f094db44f82edc6f55
