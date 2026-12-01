@@ -105,4 +105,8 @@ $minus_svg = '<svg class="con" viewBox="0 0 16 16" fill="none" xmlns="http://www
 		</div>
 	<?php endif; ?>
 </div>
+<<<<<<< HEAD
 <?php
+=======
+<?php
+>>>>>>> 74a56b4617e2537378260d9e4393756c0acb1fe6

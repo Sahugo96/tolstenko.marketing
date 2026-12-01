@@ -142,7 +142,11 @@ if ( $title === '' && $text === '' && $items_html === '' && empty( $categories_w
 			<?php endif; ?>
 		</div>
 
+<<<<<<< HEAD
 		<?php if ( ! $custom_cards && ! empty( $categories_with_posts ) ) : ?>
+=======
+		<?php if ( ! empty( $categories_with_posts ) ) : ?>
+>>>>>>> 74a56b4617e2537378260d9e4393756c0acb1fe6
 			<div class="case-section__filter filter filter--slider">
 				<div class="filter__form swiper">
 					<div class="swiper-wrapper">
