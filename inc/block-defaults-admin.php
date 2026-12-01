@@ -42,6 +42,7 @@ function tolstenko_block_defaults_schema() {
 			'memory_hours'  => 24,
 		),
 		'reviews' => array(
+			'subtitle'   => '',
 			'title'      => 'Отзывы',
 			'text'       => '',
 			'show_items' => true,
@@ -49,11 +50,13 @@ function tolstenko_block_defaults_schema() {
 			'cards'      => array(),
 		),
 		'certificates' => array(
+			'subtitle' => '',
 			'title' => 'Сертификаты и лицензии',
 			'text'  => 'Документы, подтверждающие качество материалов и работ.',
 			'items' => array(),
 		),
 		'actions' => array(
+			'subtitle' => '',
 			'title' => 'Акции, бонусы, подарки',
 			'items' => array(),
 		),
@@ -62,6 +65,7 @@ function tolstenko_block_defaults_schema() {
 			'text'  => '',
 		),
 		'city' => array(
+			'subtitle' => '',
 			'title' => 'Города',
 			'text'  => '',
 		),
@@ -71,32 +75,46 @@ function tolstenko_block_defaults_schema() {
 			'image' => 0,
 		),
 		'vacancies_section' => array(
+			'subtitle' => '',
 			'title' => 'Открытые вакансии',
 			'text'  => '',
 		),
 		'case_section' => array(
+			'subtitle'        => '',
 			'title'          => 'Кейсы',
 			'text'           => '',
 			'posts_per_page' => 4,
 			'ids'            => array(),
+			// true — выбор кейсов пост-селектом (текущее поведение),
+			// false — кастомные карточек из повторителя.
+			'use_post_select' => true,
+			'custom_cards'    => array(),
 		),
 		'service_section' => array(
+			'subtitle'        => '',
 			'title'          => 'Услуги',
 			'text'           => '',
 			'posts_per_page' => 6,
 			'ids'            => array(),
+			// true — выбор услуг пост-селектом (текущее поведение),
+			// false — кастомные карточки из повторителя.
+			'use_post_select' => true,
+			'custom_cards'    => array(),
 		),
 		'service_section_filters' => array(
+			'subtitle'        => '',
 			'title'          => 'Услуги',
 			'text'           => '',
 			'posts_per_page' => 6,
 			'ids'            => array(),
 		),
 		'service_section_tile' => array(
+			'subtitle' => '',
 			'title' => 'Услуги',
 			'text'  => '',
 		),
 		'blog_section' => array(
+			'subtitle'        => '',
 			'title'          => 'Похожие статьи',
 			'text'           => '',
 			'posts_per_page' => 12,
@@ -144,6 +162,20 @@ function tolstenko_block_defaults_schema() {
 		'blog_warning' => array(
 			'items' => array(),
 		),
+		'blog_pros_cons' => array(
+			'pros_title' => 'Плюсы',
+			'cons_title' => 'Минусы',
+			'pros'       => array(),
+			'cons'       => array(),
+		),
+		'blog_definition' => array(
+			'mode'   => 'define',
+			'kicker' => 'Определение',
+			'term'   => 'Продвижение сайта статьями',
+			'suffix' => 'способ SEO-продвижения через публикацию полезного контента.',
+			'title'  => 'Семантическое ядро',
+			'text'   => 'Набор поисковых запросов, по которым пользователи ищут ваш продукт.',
+		),
 		'blog_seo' => array(
 			'title'   => 'Нужна помощь с продвижением?',
 			'btn'     => 'Получить консультацию',
@@ -158,12 +190,14 @@ function tolstenko_block_defaults_schema() {
 			'color_hover' => '#1EBE57',
 		),
 		'consultation_tg' => array(
-			'title'    => 'Консультация в Telegram',
-			'text'     => 'Быстрые ответы и удобное общение в мессенджере.',
-			'btn_text' => 'Написать в Telegram',
-			'btn_url'  => '',
-			'text_btn' => 'Обычно отвечаем в течение 15 минут',
-			'image'    => 0,
+			'title'       => 'Консультация в Telegram',
+			'text'        => 'Быстрые ответы и удобное общение в мессенджере.',
+			'btn_text'    => 'Написать в Telegram',
+			'btn_url'     => '',
+			'text_btn'    => 'Обычно отвечаем в течение 15 минут',
+			'color'       => '#2AABEE',
+			'color_hover' => '#229ED9',
+			'image'       => 0,
 		),
 		'consultation_tel' => array(
 			'title'             => 'Позвоните нам — расскажем всё по телефону',
@@ -227,11 +261,13 @@ function tolstenko_block_defaults_schema() {
 			'modal_url'  => '',
 		),
 		'partners' => array(
+			'subtitle' => '',
 			'title' => 'Наши партнёры',
 			'text'  => 'Компании, с которыми мы успешно сотрудничаем.',
 			'items' => array(),
 		),
 		'strategy' => array(
+			'section_subtitle' => '',
 			'title'          => 'Стратегия роста',
 			'subtitle'       => 'Что входит в работу',
 			'text'           => 'Разрабатываем план продвижения и помогаем внедрить его на практике.',
@@ -252,6 +288,7 @@ function tolstenko_block_defaults_schema() {
 			'image_mob'      => 0,
 		),
 		'team_cards' => array(
+			'subtitle' => '',
 			'title' => 'Наша команда',
 			'text'  => 'Специалисты, которые ведут ваши проекты.',
 			'items' => array(),
@@ -269,6 +306,7 @@ function tolstenko_block_defaults_schema() {
 			'image'    => 0,
 		),
 		'solution' => array(
+			'subtitle' => '',
 			'title' => 'Подберём <span>Решение</span>',
 			'text'  => '',
 			'items' => array(
@@ -401,9 +439,32 @@ function tolstenko_block_defaults_schema() {
 				),
 			),
 		),
+		'too_long' => array(
+			'subtitle' => '«А это не слишком долго?»',
+			'title'    => 'Когда SEO начинает <span>приносить заявки</span>',
+			'text'     => 'Одинакового срока «для всех» не бывает. Но прогресс виден уже по пути — по росту заявок по новым запросам, а не только по финальным позициям.',
+			'items'    => array(
+				array(
+					'label' => '1-3 месяц',
+					'title' => 'Фундамент и старт роста',
+					'text'  => 'Аудит, стратегия, техника. Рост видимости и первые точки роста по заявкам.',
+				),
+				array(
+					'label' => '3-6 месяц',
+					'title' => 'Заметный рост',
+					'text'  => 'Позиции и целевой трафик растут, появляются стабильные заявки, работаем над конверсией.',
+				),
+				array(
+					'label' => 'От 6 месяца',
+					'title' => 'Окупаемость и масштаб',
+					'text'  => 'SEO окупается, масштабируем решения, расширяем структуру и регионы.',
+				),
+			),
+		),
 		'result' => array(
 			'subtitle' => 'Отвечаем за результат',
 			'title'    => 'Наши гарантии <span>в договоре</span>',
+			'text'     => '',
 			'items'    => array(
 				array(
 					'ico'   => 0,
@@ -427,7 +488,105 @@ function tolstenko_block_defaults_schema() {
 				),
 			),
 		),
+		'promotion' => array(
+			'subtitle'    => 'Результат, а не позиции',
+			'title'       => 'Что вы получаете <span>от продвижения</span>',
+			'text'        => 'Переводим разговор с абстрактных позиций на понятный бизнес-результат.',
+			'items'       => array(
+				array(
+					'ico'   => 0,
+					'title' => 'Целевые заявки из поиска',
+					'text'  => 'Обращения от тех, кто уже ищет ваш продукт',
+				),
+				array(
+					'ico'   => 0,
+					'title' => 'Меньше зависимости от рекламы',
+					'text'  => 'Часть трафика перестаёт зависеть от бюджета',
+				),
+				array(
+					'ico'   => 0,
+					'title' => 'Качество обращений выше',
+					'text'  => 'Приходят покупатели, а не «сколько подешевле»',
+				),
+				array(
+					'ico'   => 0,
+					'title' => 'Сайт-актив',
+					'text'  => 'Приводит клиентов месяцами и годами',
+				),
+			),
+			'micro_title' => 'Связка, которую мы выстраиваем',
+			'list'        => array(
+				'Поиск',
+				'Целевой трафик',
+				'Заявки',
+				'Продажи',
+			),
+		),
+		'pricing' => array(
+			'subtitle' => 'Пакеты продвижения',
+			'title'    => 'Сколько стоит <span>продвижение</span>',
+			'text'     => 'Единой цены «для всех» нет. Точную стоимость и окупаемость считаем после бесплатного аудита.',
+			'items'    => array(
+				array(
+					'name'     => 'Бизнес-старт',
+					'for'      => 'Сайт с историей, 1 регион, старт системной работы',
+					'price'    => 'от 150 000 ₽/мес',
+					'note'     => 'KPI: рост видимости и первых заявок',
+					'badge'    => '',
+					'btn_text' => 'Оставить заявку',
+					'btn_url'  => '',
+					'list'     => array(
+						'Аудит, семантика, техническая оптимизация',
+						'Базовая оптимизация страниц',
+						'Ежемесячная отчётность',
+						'Персональный менеджер',
+					),
+				),
+				array(
+					'name'     => 'Бизнес-рост',
+					'for'      => 'Стабильный поток заявок, несколько направлений',
+					'price'    => 'от 200 000 ₽/мес',
+					'note'     => 'KPI: заявки + стоимость обращения',
+					'badge'    => 'Хит · рекомендуем',
+					'btn_text' => 'Обсудить проект',
+					'btn_url'  => '',
+					'list'     => array(
+						'Расширенная семантика и кластеризация',
+						'Контент и коммерческие факторы',
+						'Персональная стратегия под задачи',
+						'Отчётность по заявкам',
+					),
+				),
+				array(
+					'name'     => 'Максимум / под ключ',
+					'for'      => 'Конкурентные ниши, несколько регионов, амбициозные цели',
+					'price'    => 'Индивидуально',
+					'note'     => 'KPI: заявки, продажи, доля в поиске',
+					'badge'    => '',
+					'btn_text' => 'Запросить расчёт',
+					'btn_url'  => '',
+					'list'     => array(
+						'Приоритетная скорость работ',
+						'Работа над конверсией сайта',
+						'GEO / продвижение в нейросетях',
+						'Стратегические сессии',
+					),
+				),
+			),
+		),
+		'not_the_end' => array(
+			'title'    => 'Это ещё не конец 👇<br><span>Дальше — опыт тех, кто уже прошёл этот путь</span>',
+			'text'     => 'Люди делятся своим опытом и рассказывают, что помогло им увеличить трафик, получать больше заявок и продавать больше.',
+			'icon'     => 0,
+			'avatars'  => array(
+				array( 'image' => 0 ),
+				array( 'image' => 0 ),
+			),
+			'btn_text' => 'Читать комментарии',
+			'btn_url'  => '#comments',
+		),
 		'faq' => array(
+			'subtitle'   => '',
 			'title'      => 'Частые вопросы',
 			'text'       => 'Ответы на популярные вопросы о работе с нами.',
 			'items'      => array(
@@ -454,6 +613,7 @@ function tolstenko_block_defaults_schema() {
 			'blocks'    => array(),
 		),
 		'we_can' => array(
+			'subtitle'   => '',
 			'title'      => 'Мы можем',
 			'items'      => array(
 				'Привести клиентов по вашей услуге',
@@ -470,6 +630,7 @@ function tolstenko_block_defaults_schema() {
 			'form_text'  => 'Оставьте заявку, и мы свяжемся с вами в ближайшее время, чтобы обсудить детали вашего проекта',
 		),
 		'recomendation' => array(
+			'subtitle'   => '',
 			'title'      => 'Рекомендации',
 			'text'       => 'Выберите удобный формат сотрудничества — мы подстроим процесс под вас.',
 			'items'      => array(
@@ -494,6 +655,7 @@ function tolstenko_block_defaults_schema() {
 			'btn_url'    => '',
 		),
 		'referal' => array(
+			'subtitle'   => '',
 			'title'      => 'Рефералка',
 			'items'      => array(
 				'Рекомендуете нас клиенту',
@@ -510,6 +672,7 @@ function tolstenko_block_defaults_schema() {
 			'btn_url'    => '',
 		),
 		'commission' => array(
+			'subtitle' => '',
 			'title' => 'Вознаграждение',
 			'text'  => 'Прозрачные условия — вы заранее понимаете размер выплаты.',
 			'items' => array(
@@ -532,6 +695,7 @@ function tolstenko_block_defaults_schema() {
 			),
 		),
 		'benefits_cooperation' => array(
+			'subtitle' => '',
 			'title' => 'Преимущества сотрудничества',
 			'items' => array(
 				array(
@@ -565,6 +729,7 @@ function tolstenko_block_defaults_schema() {
 			),
 		),
 		'aducation' => array(
+			'subtitle' => '',
 			'title'  => 'Образование',
 			'items'  => array(
 				array(
@@ -577,6 +742,7 @@ function tolstenko_block_defaults_schema() {
 			'images' => array(),
 		),
 		'clients' => array(
+			'section_subtitle' => '',
 			'title'        => 'Клиенты',
 			'text'         => '',
 			'items'        => array(),
@@ -958,24 +1124,263 @@ function tolstenko_sanitize_service_section_ids( $raw ) {
 }
 
 /**
+ * Санитизация повторителя кастомных карточек кейсов (блок «Кейсы»).
+ *
+ * Поля повторяют метаполя записи «кейс»:
+ * record_id — ID записи кейса (источник значений по умолчанию),
+ * title / text / url — метаполя case_title / case_text / case_link,
+ * service_id — метаполе case_service, image_id — картинка (иначе миниатюра записи),
+ * items — показатели (метаполе case_items).
+ *
+ * @param mixed $raw Raw repeater data.
+ * @return array<int, array<string, mixed>>
+ */
+function tolstenko_sanitize_case_custom_cards( $raw ) {
+	$cards = array();
+	if ( ! is_array( $raw ) ) {
+		return $cards;
+	}
+	foreach ( $raw as $row ) {
+		if ( ! is_array( $row ) ) {
+			continue;
+		}
+		$record_id = isset( $row['record_id'] ) ? (int) $row['record_id'] : 0;
+		$title     = tolstenko_kses_html( $row['title'] ?? '' );
+		$text      = tolstenko_kses_html( $row['text'] ?? '' );
+		$url       = esc_url_raw( (string) ( $row['url'] ?? '' ) );
+		$btn_url   = esc_url_raw( (string) ( $row['btn_url'] ?? '' ) );
+		$image_id  = isset( $row['image_id'] ) ? (int) $row['image_id'] : 0;
+
+		if ( $record_id > 0 && get_post_type( $record_id ) !== 'case' ) {
+			$record_id = 0;
+		}
+
+		$items = array();
+		if ( ! empty( $row['items'] ) && is_array( $row['items'] ) ) {
+			foreach ( $row['items'] as $item ) {
+				if ( ! is_array( $item ) ) {
+					continue;
+				}
+				$v = sanitize_text_field( (string) ( $item['value'] ?? '' ) );
+				$t = sanitize_text_field( (string) ( $item['text'] ?? '' ) );
+				if ( $v === '' && $t === '' ) {
+					continue;
+				}
+				$items[] = array(
+					'value' => $v,
+					'text'  => $t,
+				);
+			}
+		}
+
+		if ( $record_id === 0 && $title === '' && $text === '' && $url === '' && $btn_url === '' && $image_id === 0 && ! $items ) {
+			continue;
+		}
+
+		$cards[] = array(
+			'record_id' => $record_id,
+			'title'     => $title,
+			'text'      => $text,
+			'url'       => $url,
+			'btn_url'   => $btn_url,
+			'image_id'  => $image_id,
+			'items'     => $items,
+		);
+	}
+	return $cards;
+}
+
+/**
+ * Санитизация кастомных карточек услуг из повторителя дефолтов блока «Слайдер услуг».
+ *
+ * @param mixed $raw Сырые данные из $_POST.
+ * @return array<int, array<string, mixed>>
+ */
+function tolstenko_sanitize_service_custom_cards( $raw ) {
+	$cards = array();
+	if ( ! is_array( $raw ) ) {
+		return $cards;
+	}
+	foreach ( $raw as $row ) {
+		if ( ! is_array( $row ) ) {
+			continue;
+		}
+		$record_id     = isset( $row['record_id'] ) ? (int) $row['record_id'] : 0;
+		$title         = tolstenko_kses_html( $row['title'] ?? '' );
+		$description   = tolstenko_kses_html( $row['description'] ?? '' );
+		$price_from    = sanitize_text_field( (string) ( $row['price_from'] ?? '' ) );
+		$price_old     = sanitize_text_field( (string) ( $row['price_old'] ?? '' ) );
+		$discount      = sanitize_text_field( (string) ( $row['discount'] ?? '' ) );
+		$tag_name      = sanitize_text_field( (string) ( $row['tag_name'] ?? '' ) );
+		$is_hit        = ! empty( $row['is_hit'] );
+		$url           = esc_url_raw( (string) ( $row['url'] ?? '' ) );
+		$btn_url       = esc_url_raw( (string) ( $row['btn_url'] ?? '' ) );
+		$image_id      = isset( $row['image_id'] ) ? (int) $row['image_id'] : 0;
+
+		if ( $record_id > 0 && get_post_type( $record_id ) !== 'service' ) {
+			$record_id = 0;
+		}
+
+		if ( $record_id === 0 && $title === '' && $description === '' && $price_from === '' && $price_old === '' && $discount === '' && $tag_name === '' && ! $is_hit && $url === '' && $btn_url === '' && $image_id === 0 ) {
+			continue;
+		}
+
+		$cards[] = array(
+			'record_id'   => $record_id,
+			'title'       => $title,
+			'description' => $description,
+			'price_from'  => $price_from,
+			'price_old'   => $price_old,
+			'discount'    => $discount,
+			'tag_name'    => $tag_name,
+			'is_hit'      => $is_hit,
+			'url'         => $url,
+			'btn_url'     => $btn_url,
+			'image_id'    => $image_id,
+		);
+	}
+	return $cards;
+}
+
+/**
+ * Разметка повторителя кастомных карточек услуг для дефолтов блока «Слайдер услуг».
+ *
+ * @param string $key                 Ключ блока (service_section).
+ * @param array  $custom_cards        Сохранённые карточки.
+ * @param array  $record_choices      Список услуг (id => title) для <select>.
+ * @param string $record_options_html HTML опций услуг (для генератора репитера).
+ */
+function tolstenko_render_service_custom_cards_fields( $key, $custom_cards, $record_choices, $record_options_html ) {
+	$key            = sanitize_key( $key );
+	$custom_cards   = is_array( $custom_cards ) ? $custom_cards : array();
+	$record_choices = is_array( $record_choices ) ? $record_choices : array();
+	?>
+	<div class="tolstenko-custom-cards-wrap" style="display:none">
+		<div class="row">
+			<div class="muted"><?php esc_html_e( 'Кастомные карточки услуг (вместо пост-селекта). Пустые поля берутся из выбранной записи услуги.', 'tolstenko-theme' ); ?></div>
+		</div>
+		<div class="row">
+			<div data-repeater-list="service-cards-list">
+				<?php foreach ( $custom_cards as $sv_idx => $sv_card ) : ?>
+					<?php
+					$sv_card = is_array( $sv_card ) ? $sv_card : array();
+					$sv_rec_id       = (int) ( $sv_card['record_id'] ?? 0 );
+					$sv_card_title   = (string) ( $sv_card['title'] ?? '' );
+					$sv_card_desc    = (string) ( $sv_card['description'] ?? '' );
+					$sv_card_pf      = (string) ( $sv_card['price_from'] ?? '' );
+					$sv_card_po      = (string) ( $sv_card['price_old'] ?? '' );
+					$sv_card_disc    = (string) ( $sv_card['discount'] ?? '' );
+					$sv_card_tag     = (string) ( $sv_card['tag_name'] ?? '' );
+					$sv_card_hit     = ! empty( $sv_card['is_hit'] );
+					$sv_card_url     = (string) ( $sv_card['url'] ?? '' );
+					$sv_card_btn_url = (string) ( $sv_card['btn_url'] ?? '' );
+					$sv_card_image   = (int) ( $sv_card['image_id'] ?? 0 );
+					$sv_card_img_url = $sv_card_image ? (string) wp_get_attachment_image_url( $sv_card_image, 'medium' ) : '';
+					?>
+					<div class="repeater-item" data-repeater-item>
+						<div class="cols">
+							<select name="tolstenko_block_defaults[<?php echo esc_attr( $key ); ?>][custom_cards][<?php echo (int) $sv_idx; ?>][record_id]" title="<?php esc_attr_e( 'Запись услуги', 'tolstenko-theme' ); ?>">
+								<option value="0"><?php esc_html_e( '— Запись услуги —', 'tolstenko-theme' ); ?></option>
+								<?php foreach ( $record_choices as $sv_rec_choice_id => $sv_rec_choice_title ) : ?>
+									<option value="<?php echo (int) $sv_rec_choice_id; ?>" <?php selected( $sv_rec_id, (int) $sv_rec_choice_id ); ?>><?php echo esc_html( $sv_rec_choice_title ); ?></option>
+								<?php endforeach; ?>
+							</select>
+							<input type="text" name="tolstenko_block_defaults[<?php echo esc_attr( $key ); ?>][custom_cards][<?php echo (int) $sv_idx; ?>][title]" value="<?php echo esc_attr( $sv_card_title ); ?>" placeholder="<?php esc_attr_e( 'Заголовок (пусто = из записи)', 'tolstenko-theme' ); ?>" style="flex:1 1 200px">
+							<button type="button" class="button move-btn" data-move-up title="<?php esc_attr_e( 'Вверх', 'tolstenko-theme' ); ?>">↑</button>
+							<button type="button" class="button move-btn" data-move-down title="<?php esc_attr_e( 'Вниз', 'tolstenko-theme' ); ?>">↓</button>
+							<button type="button" class="button" data-remove-item><?php esc_html_e( 'Удалить', 'tolstenko-theme' ); ?></button>
+						</div>
+						<div class="row">
+							<textarea name="tolstenko_block_defaults[<?php echo esc_attr( $key ); ?>][custom_cards][<?php echo (int) $sv_idx; ?>][description]" rows="2" style="width:100%" placeholder="<?php esc_attr_e( 'Описание (пусто = из записи)', 'tolstenko-theme' ); ?>"><?php echo esc_textarea( $sv_card_desc ); ?></textarea>
+						</div>
+						<div class="cols row">
+							<input type="text" name="tolstenko_block_defaults[<?php echo esc_attr( $key ); ?>][custom_cards][<?php echo (int) $sv_idx; ?>][price_from]" value="<?php echo esc_attr( $sv_card_pf ); ?>" placeholder="<?php esc_attr_e( 'Цена от', 'tolstenko-theme' ); ?>" style="width:120px">
+							<input type="text" name="tolstenko_block_defaults[<?php echo esc_attr( $key ); ?>][custom_cards][<?php echo (int) $sv_idx; ?>][price_old]" value="<?php echo esc_attr( $sv_card_po ); ?>" placeholder="<?php esc_attr_e( 'Старая цена', 'tolstenko-theme' ); ?>" style="width:120px">
+							<input type="text" name="tolstenko_block_defaults[<?php echo esc_attr( $key ); ?>][custom_cards][<?php echo (int) $sv_idx; ?>][discount]" value="<?php echo esc_attr( $sv_card_disc ); ?>" placeholder="<?php esc_attr_e( 'Скидка', 'tolstenko-theme' ); ?>" style="width:100px">
+							<input type="text" name="tolstenko_block_defaults[<?php echo esc_attr( $key ); ?>][custom_cards][<?php echo (int) $sv_idx; ?>][tag_name]" value="<?php echo esc_attr( $sv_card_tag ); ?>" placeholder="<?php esc_attr_e( 'Тег', 'tolstenko-theme' ); ?>" style="width:140px">
+							<label><input type="checkbox" name="tolstenko_block_defaults[<?php echo esc_attr( $key ); ?>][custom_cards][<?php echo (int) $sv_idx; ?>][is_hit]" value="1" <?php checked( $sv_card_hit ); ?>> <?php esc_html_e( 'Хит', 'tolstenko-theme' ); ?></label>
+						</div>
+						<div class="cols">
+							<input type="url" name="tolstenko_block_defaults[<?php echo esc_attr( $key ); ?>][custom_cards][<?php echo (int) $sv_idx; ?>][url]" value="<?php echo esc_attr( $sv_card_url ); ?>" placeholder="<?php esc_attr_e( 'Ссылка (пусто = страница услуги)', 'tolstenko-theme' ); ?>" style="flex:1 1 200px">
+							<input type="url" name="tolstenko_block_defaults[<?php echo esc_attr( $key ); ?>][custom_cards][<?php echo (int) $sv_idx; ?>][btn_url]" value="<?php echo esc_attr( $sv_card_btn_url ); ?>" placeholder="<?php esc_attr_e( 'Ссылка кнопки «Подробнее» (пусто = страница услуги)', 'tolstenko-theme' ); ?>" style="flex:1 1 200px">
+						</div>
+						<div class="row tolstenko-defaults-image-row">
+							<input type="hidden" class="tolstenko-defaults-icon-id" name="tolstenko_block_defaults[<?php echo esc_attr( $key ); ?>][custom_cards][<?php echo (int) $sv_idx; ?>][image_id]" value="<?php echo (int) $sv_card_image; ?>">
+							<button type="button" class="button tolstenko-defaults-pick-icon"><?php esc_html_e( 'Картинка карточки', 'tolstenko-theme' ); ?></button>
+							<span class="muted"><?php esc_html_e( 'пусто = миниатюра записи', 'tolstenko-theme' ); ?></span>
+							<span class="icon-preview"><?php echo $sv_card_img_url ? '<img src="' . esc_url( $sv_card_img_url ) . '" alt="" style="max-height:80px">' : ''; ?></span>
+						</div>
+					</div>
+				<?php endforeach; ?>
+			</div>
+			<button type="button" class="button" data-add-item="service-cards-list"><?php esc_html_e( 'Добавить карточку', 'tolstenko-theme' ); ?></button>
+		</div>
+	</div>
+	<?php
+}
+
+
+
+/**
  * Поля дефолтов для слайдера услуг (обычный / с фильтрами).
  */
 function tolstenko_render_service_section_defaults_fields( $key, $data ) {
 	$key  = sanitize_key( $key );
 	$data = is_array( $data ) ? $data : array();
 	$ids  = tolstenko_sanitize_service_section_ids( $data['ids'] ?? array() );
+
+	// Повторитель кастомных карточек — только для обычного «Слайдера услуг» (не для версии с фильтрами).
+	$allow_custom    = ( 'service_section' === $key );
+	$use_post_select = ! isset( $data['use_post_select'] ) || ! empty( $data['use_post_select'] );
+	$custom_cards    = ( isset( $data['custom_cards'] ) && is_array( $data['custom_cards'] ) ) ? $data['custom_cards'] : array();
+
+	$sv_record_choices      = array();
+	$sv_record_options_html = '';
+	if ( $allow_custom ) {
+		$sv_records = get_posts(
+			array(
+				'post_type'              => 'service',
+				'post_status'            => 'publish',
+				'posts_per_page'         => 200,
+				'orderby'                => 'title',
+				'order'                  => 'ASC',
+				'no_found_rows'          => true,
+				'update_post_meta_cache' => false,
+				'update_post_term_cache' => false,
+			)
+		);
+		foreach ( $sv_records as $sv_post ) {
+			if ( ! $sv_post instanceof WP_Post ) {
+				continue;
+			}
+			$sv_record_choices[ (int) $sv_post->ID ] = get_the_title( $sv_post );
+			$sv_record_options_html                 .= '<option value="' . (int) $sv_post->ID . '">' . esc_html( get_the_title( $sv_post ) ) . '</option>';
+		}
+	}
 	?>
+	<div class="row"><input type="text" name="tolstenko_block_defaults[<?php echo esc_attr( $key ); ?>][subtitle]" value="<?php echo esc_attr( $data['subtitle'] ?? '' ); ?>" style="width:100%" placeholder="Подзаголовок"></div>
 	<div class="row"><textarea name="tolstenko_block_defaults[<?php echo esc_attr( $key ); ?>][title]" rows="2" style="width:100%" placeholder="Заголовок (HTML)"><?php echo esc_textarea( $data['title'] ?? '' ); ?></textarea></div>
 	<div class="row"><textarea name="tolstenko_block_defaults[<?php echo esc_attr( $key ); ?>][text]" rows="3" style="width:100%" placeholder="Текст под заголовком"><?php echo esc_textarea( $data['text'] ?? '' ); ?></textarea></div>
 	<div class="row"><input type="number" min="-1" name="tolstenko_block_defaults[<?php echo esc_attr( $key ); ?>][posts_per_page]" value="<?php echo esc_attr( (string) ( $data['posts_per_page'] ?? 6 ) ); ?>" style="width:100%" placeholder="Количество услуг, если ничего не выбрано (6, -1 = все)"></div>
-	<div class="row">
-		<?php tolstenko_render_post_select( 
+	<?php if ( $allow_custom ) : ?>
+		<div class="row">
+			<label>
+				<input type="checkbox" class="tolstenko-toggle-post-select" name="tolstenko_block_defaults[<?php echo esc_attr( $key ); ?>][use_post_select]" value="1" <?php checked( $use_post_select ); ?>>
+				<?php esc_html_e( 'Выбирать услуги пост-селектом (текущее поведение)', 'tolstenko-theme' ); ?>
+			</label>
+		</div>
+	<?php endif; ?>
+	<div class="row tolstenko-post-select-row">
+		<?php tolstenko_render_post_select(
 			'tolstenko_block_defaults[' . $key . '][ids]',
 			$ids,
 			'service',
 			'Услуги (пусто = самые новые по количеству выше)'
 		); ?>
 	</div>
+	<?php if ( $allow_custom ) : ?>
+		<?php tolstenko_render_service_custom_cards_fields( $key, $custom_cards, $sv_record_choices, $sv_record_options_html ); ?>
+	<?php endif; ?>
 	<?php
 }
 
@@ -987,6 +1392,9 @@ function tolstenko_render_blog_section_defaults_fields( $key, $data ) {
 	$data = is_array( $data ) ? $data : array();
 	$ids  = tolstenko_sanitize_service_section_ids( $data['ids'] ?? array() );
 	?>
+	<?php if ( $key === 'blog_section' ) : ?>
+	<div class="row"><input type="text" name="tolstenko_block_defaults[<?php echo esc_attr( $key ); ?>][subtitle]" value="<?php echo esc_attr( $data['subtitle'] ?? '' ); ?>" style="width:100%" placeholder="Подзаголовок"></div>
+	<?php endif; ?>
 	<div class="row"><textarea name="tolstenko_block_defaults[<?php echo esc_attr( $key ); ?>][title]" rows="2" style="width:100%" placeholder="Заголовок (HTML)"><?php echo esc_textarea( $data['title'] ?? '' ); ?></textarea></div>
 	<div class="row"><textarea name="tolstenko_block_defaults[<?php echo esc_attr( $key ); ?>][text]" rows="3" style="width:100%" placeholder="Текст под заголовком"><?php echo esc_textarea( $data['text'] ?? '' ); ?></textarea></div>
 	<div class="row"><input type="number" min="-1" name="tolstenko_block_defaults[<?php echo esc_attr( $key ); ?>][posts_per_page]" value="<?php echo esc_attr( (string) ( $data['posts_per_page'] ?? 6 ) ); ?>" style="width:100%" placeholder="Количество статей, если ничего не выбрано (6, -1 = все)"></div>
@@ -1185,7 +1593,11 @@ function tolstenko_render_block_defaults_admin_page() {
 				<button type="button" class="tolstenko-df-tab" data-panel="three_steps" data-group="main"><?php esc_html_e( 'Три шага', 'tolstenko-theme' ); ?></button>
 				<button type="button" class="tolstenko-df-tab" data-panel="doubts" data-group="main"><?php esc_html_e( 'Сомнения', 'tolstenko-theme' ); ?></button>
 				<button type="button" class="tolstenko-df-tab" data-panel="familiar" data-group="main"><?php esc_html_e( 'Знакомая ситуация', 'tolstenko-theme' ); ?></button>
+				<button type="button" class="tolstenko-df-tab" data-panel="too_long" data-group="main"><?php esc_html_e( 'А это не слишком долго?', 'tolstenko-theme' ); ?></button>
 				<button type="button" class="tolstenko-df-tab" data-panel="result" data-group="main"><?php esc_html_e( 'Результат', 'tolstenko-theme' ); ?></button>
+				<button type="button" class="tolstenko-df-tab" data-panel="promotion" data-group="main"><?php esc_html_e( 'Продвижение', 'tolstenko-theme' ); ?></button>
+				<button type="button" class="tolstenko-df-tab" data-panel="pricing" data-group="main"><?php esc_html_e( 'Расценки', 'tolstenko-theme' ); ?></button>
+				<button type="button" class="tolstenko-df-tab" data-panel="not_the_end" data-group="main"><?php esc_html_e( 'Ещё не конец', 'tolstenko-theme' ); ?></button>
 				<button type="button" class="tolstenko-df-tab" data-panel="strategy" data-group="main"><?php esc_html_e( 'Стратегия', 'tolstenko-theme' ); ?></button>
 				<button type="button" class="tolstenko-df-tab" data-panel="author" data-group="main"><?php esc_html_e( 'Автор', 'tolstenko-theme' ); ?></button>
 				<button type="button" class="tolstenko-df-tab" data-panel="team_cards" data-group="main"><?php esc_html_e( 'Команда', 'tolstenko-theme' ); ?></button>
@@ -1314,6 +1726,7 @@ function tolstenko_render_block_defaults_admin_page() {
 			$rv_ids  = isset( $rv['ids'] ) && is_array( $rv['ids'] ) ? array_map( 'intval', $rv['ids'] ) : array();
 			$rv_cards = isset( $rv['cards'] ) && is_array( $rv['cards'] ) ? $rv['cards'] : array();
 			?>
+			<div class="row"><input type="text" name="tolstenko_block_defaults[reviews][subtitle]" value="<?php echo esc_attr( $rv['subtitle'] ?? '' ); ?>" style="width:100%" placeholder="Подзаголовок"></div>
 			<div class="row"><textarea name="tolstenko_block_defaults[reviews][title]" rows="2" style="width:100%" placeholder="Заголовок (HTML)"><?php echo esc_textarea( $rv['title'] ?? '' ); ?></textarea></div>
 			<div class="row"><textarea name="tolstenko_block_defaults[reviews][text]" rows="3" style="width:100%" placeholder="Текст под заголовком"><?php echo esc_textarea( $rv['text'] ?? '' ); ?></textarea></div>
 			<div class="row">
@@ -1357,6 +1770,7 @@ function tolstenko_render_block_defaults_admin_page() {
 		</div>
 
 		<div class="tolstenko-df-panel" data-panel="certificates" data-group="main">
+			<div class="row"><input type="text" name="tolstenko_block_defaults[certificates][subtitle]" value="<?php echo esc_attr( $all['certificates']['subtitle'] ?? '' ); ?>" style="width:100%" placeholder="Подзаголовок"></div>
 			<div class="row"><input type="text" name="tolstenko_block_defaults[certificates][title]" value="<?php echo esc_attr( $all['certificates']['title'] ?? '' ); ?>" style="width:100%" placeholder="Заголовок"></div>
 			<div class="row"><textarea name="tolstenko_block_defaults[certificates][text]" rows="3" placeholder="Текст под заголовком"><?php echo esc_textarea( $all['certificates']['text'] ?? '' ); ?></textarea></div>
 			<div class="row">
@@ -1405,6 +1819,7 @@ function tolstenko_render_block_defaults_admin_page() {
 		);
 		?>
 		<div class="tolstenko-df-panel" data-panel="actions">
+			<div class="row"><input type="text" name="tolstenko_block_defaults[actions][subtitle]" value="<?php echo esc_attr( $act_slider['subtitle'] ?? '' ); ?>" style="width:100%" placeholder="Подзаголовок"></div>
 			<div class="row"><input type="text" name="tolstenko_block_defaults[actions][title]" value="<?php echo esc_attr( $act_slider['title'] ?? '' ); ?>" style="width:100%" placeholder="Заголовок секции"></div>
 			<div class="row">
 				<div class="muted"><?php esc_html_e( 'Карточки (до 4). Текст на карточке свой; запись «Акции» — только ссылка.', 'tolstenko-theme' ); ?></div>
@@ -1445,6 +1860,7 @@ function tolstenko_render_block_defaults_admin_page() {
 		</div>
 
 		<div class="tolstenko-df-panel" data-panel="city">
+			<div class="row"><input type="text" name="tolstenko_block_defaults[city][subtitle]" value="<?php echo esc_attr( $all['city']['subtitle'] ?? '' ); ?>" style="width:100%" placeholder="Подзаголовок"></div>
 			<div class="row"><input type="text" name="tolstenko_block_defaults[city][title]" value="<?php echo esc_attr( $all['city']['title'] ?? '' ); ?>" style="width:100%" placeholder="Заголовок"></div>
 			<div class="row"><textarea name="tolstenko_block_defaults[city][text]" rows="3" placeholder="Текст под заголовком"><?php echo esc_textarea( $all['city']['text'] ?? '' ); ?></textarea></div>
 			<p class="muted"><?php esc_html_e( 'Список берётся из записей «Город».', 'tolstenko-theme' ); ?></p>
@@ -1470,6 +1886,7 @@ function tolstenko_render_block_defaults_admin_page() {
 		</div>
 
 		<div class="tolstenko-df-panel" data-panel="vacancies_section">
+			<div class="row"><input type="text" name="tolstenko_block_defaults[vacancies_section][subtitle]" value="<?php echo esc_attr( $all['vacancies_section']['subtitle'] ?? '' ); ?>" style="width:100%" placeholder="Подзаголовок"></div>
 			<div class="row"><input type="text" name="tolstenko_block_defaults[vacancies_section][title]" value="<?php echo esc_attr( $all['vacancies_section']['title'] ?? '' ); ?>" style="width:100%" placeholder="Заголовок"></div>
 			<div class="row"><textarea name="tolstenko_block_defaults[vacancies_section][text]" rows="3" placeholder="Текст под заголовком"><?php echo esc_textarea( $all['vacancies_section']['text'] ?? '' ); ?></textarea></div>
 			<p class="muted"><?php esc_html_e( 'Карточки и фильтр берутся из CPT «Вакансии» и таксономии vacancy_cat.', 'tolstenko-theme' ); ?></p>
@@ -1503,6 +1920,8 @@ function tolstenko_render_block_defaults_admin_page() {
 			<div class="row"><input type="text" name="tolstenko_block_defaults[consultation_tg][btn_text]" value="<?php echo esc_attr( $ctg['btn_text'] ?? '' ); ?>" style="width:100%" placeholder="Текст кнопки"></div>
 			<div class="row"><input type="url" name="tolstenko_block_defaults[consultation_tg][btn_url]" value="<?php echo esc_attr( $ctg['btn_url'] ?? '' ); ?>" style="width:100%" placeholder="Ссылка Telegram"></div>
 			<div class="row"><input type="text" name="tolstenko_block_defaults[consultation_tg][text_btn]" value="<?php echo esc_attr( $ctg['text_btn'] ?? '' ); ?>" style="width:100%" placeholder="Подпись под кнопкой"></div>
+			<div class="row"><input type="text" name="tolstenko_block_defaults[consultation_tg][color]" value="<?php echo esc_attr( $ctg['color'] ?? '#2AABEE' ); ?>" style="width:48%" placeholder="Цвет кнопки"></div>
+			<div class="row"><input type="text" name="tolstenko_block_defaults[consultation_tg][color_hover]" value="<?php echo esc_attr( $ctg['color_hover'] ?? '#229ED9' ); ?>" style="width:48%" placeholder="Цвет hover"></div>
 			<div class="row">
 				<div class="muted"><?php esc_html_e( 'Фото / аватар', 'tolstenko-theme' ); ?></div>
 				<div class="tolstenko-defaults-image-row">
@@ -1624,6 +2043,7 @@ function tolstenko_render_block_defaults_admin_page() {
 		</div>
 
 		<div class="tolstenko-df-panel" data-panel="solution" data-group="main">
+			<div class="row"><input type="text" name="tolstenko_block_defaults[solution][subtitle]" value="<?php echo esc_attr( $sol['subtitle'] ?? '' ); ?>" style="width:100%" placeholder="Подзаголовок"></div>
 			<div class="row"><textarea name="tolstenko_block_defaults[solution][title]" rows="2" style="width:100%" placeholder="Заголовок (HTML)"><?php echo esc_textarea( $sol['title'] ?? '' ); ?></textarea></div>
 			<div class="row"><textarea name="tolstenko_block_defaults[solution][text]" rows="3" style="width:100%" placeholder="Текст под заголовком"><?php echo esc_textarea( $sol['text'] ?? '' ); ?></textarea></div>
 			<div class="row">
@@ -1839,17 +2259,127 @@ function tolstenko_render_block_defaults_admin_page() {
 			<?php
 			$cs = $all['case_section'] ?? array();
 			$cs_ids = isset( $cs['ids'] ) && is_array( $cs['ids'] ) ? array_map( 'intval', $cs['ids'] ) : array();
+			// Пост-селект включён по умолчанию (текущее поведение блока).
+			$cs_use_post_select = ! isset( $cs['use_post_select'] ) || ! empty( $cs['use_post_select'] );
+			$cs_cards           = ( isset( $cs['custom_cards'] ) && is_array( $cs['custom_cards'] ) ) ? $cs['custom_cards'] : array();
+
+			// Записи кейсов (источник данных карточки: заголовок, ссылка, миниатюра).
+			$cs_case_posts        = get_posts(
+				array(
+					'post_type'              => 'case',
+					'post_status'            => 'publish',
+					'posts_per_page'         => 200,
+					'orderby'                => 'title',
+					'order'                  => 'ASC',
+					'no_found_rows'          => true,
+					'update_post_meta_cache' => false,
+					'update_post_term_cache' => false,
+				)
+			);
+			$cs_case_choices      = array();
+			$cs_case_options_html = '';
+			foreach ( $cs_case_posts as $cs_case_post ) {
+				if ( ! $cs_case_post instanceof WP_Post ) {
+					continue;
+				}
+				$cs_case_choices[ (int) $cs_case_post->ID ] = get_the_title( $cs_case_post );
+				$cs_case_options_html                      .= '<option value="' . (int) $cs_case_post->ID . '">' . esc_html( get_the_title( $cs_case_post ) ) . '</option>';
+			}
+
+			// Услуги (кнопка «Подробнее об услуге»), как в метабоксе кейса.
+			$cs_services             = function_exists( 'tolstenko_case_get_service_choices' ) ? tolstenko_case_get_service_choices() : array();
+			$cs_service_options_html = '<option value="0">' . esc_html__( '— Не выбрано —', 'tolstenko-theme' ) . '</option>';
+			foreach ( $cs_services as $cs_service_id => $cs_service_title ) {
+				$cs_service_options_html .= '<option value="' . (int) $cs_service_id . '">' . esc_html( $cs_service_title ) . '</option>';
+			}
 			?>
+			<div class="row"><input type="text" name="tolstenko_block_defaults[case_section][subtitle]" value="<?php echo esc_attr( $cs['subtitle'] ?? '' ); ?>" style="width:100%" placeholder="Подзаголовок"></div>
 			<div class="row"><textarea name="tolstenko_block_defaults[case_section][title]" rows="2" style="width:100%" placeholder="Заголовок (HTML)"><?php echo esc_textarea( $cs['title'] ?? '' ); ?></textarea></div>
 			<div class="row"><textarea name="tolstenko_block_defaults[case_section][text]" rows="3" style="width:100%" placeholder="Текст под заголовком"><?php echo esc_textarea( $cs['text'] ?? '' ); ?></textarea></div>
 			<div class="row"><input type="number" min="-1" name="tolstenko_block_defaults[case_section][posts_per_page]" value="<?php echo esc_attr( (string) ( $cs['posts_per_page'] ?? 4 ) ); ?>" style="width:100%" placeholder="Количество кейсов (4, -1 = все)"></div>
 			<div class="row">
+				<label>
+					<input type="checkbox" class="tolstenko-toggle-post-select" name="tolstenko_block_defaults[case_section][use_post_select]" value="1" <?php checked( $cs_use_post_select ); ?>>
+					<?php esc_html_e( 'Выбирать кейсы пост-селектом (текущее поведение)', 'tolstenko-theme' ); ?>
+				</label>
+			</div>
+			<div class="row tolstenko-post-select-row" style="<?php echo $cs_use_post_select ? '' : 'display:none'; ?>">
 				<?php tolstenko_render_post_select( 
 					'tolstenko_block_defaults[case_section][ids]',
 					$cs_ids,
 					'case',
 					'Кейсы (пусто = все)'
 				); ?>
+			</div>
+			<div class="tolstenko-custom-cards-wrap" style="<?php echo $cs_use_post_select ? 'display:none' : ''; ?>">
+				<div class="row">
+					<div class="muted"><?php esc_html_e( 'Кастомные карточки кейсов (вместо пост-селекта). Пустые поля берутся из выбранной записи кейса.', 'tolstenko-theme' ); ?></div>
+				</div>
+				<div class="row">
+					<div data-repeater-list="case-cards-list">
+						<?php foreach ( $cs_cards as $cs_idx => $cs_card ) : ?>
+							<?php
+							$cs_card         = is_array( $cs_card ) ? $cs_card : array();
+							$cs_rec_id       = (int) ( $cs_card['record_id'] ?? 0 );
+							$cs_card_title   = (string) ( $cs_card['title'] ?? '' );
+							$cs_card_text    = (string) ( $cs_card['text'] ?? '' );
+							$cs_card_url     = (string) ( $cs_card['url'] ?? '' );
+							$cs_card_btn_url = (string) ( $cs_card['btn_url'] ?? '' );
+							$cs_card_image   = (int) ( $cs_card['image_id'] ?? 0 );
+							$cs_card_img_url = $cs_card_image ? (string) wp_get_attachment_image_url( $cs_card_image, 'medium' ) : '';
+							$cs_card_items   = ( isset( $cs_card['items'] ) && is_array( $cs_card['items'] ) ) ? $cs_card['items'] : array();
+							?>
+							<div class="repeater-item" data-repeater-item>
+								<div class="cols">
+									<select name="tolstenko_block_defaults[case_section][custom_cards][<?php echo (int) $cs_idx; ?>][record_id]" title="<?php esc_attr_e( 'Запись кейса', 'tolstenko-theme' ); ?>">
+										<option value="0"><?php esc_html_e( '— Запись кейса —', 'tolstenko-theme' ); ?></option>
+										<?php foreach ( $cs_case_choices as $cs_case_id => $cs_case_title ) : ?>
+											<option value="<?php echo (int) $cs_case_id; ?>" <?php selected( $cs_rec_id, (int) $cs_case_id ); ?>><?php echo esc_html( $cs_case_title ); ?></option>
+										<?php endforeach; ?>
+									</select>
+									<input type="text" name="tolstenko_block_defaults[case_section][custom_cards][<?php echo (int) $cs_idx; ?>][title]" value="<?php echo esc_attr( $cs_card_title ); ?>" placeholder="<?php esc_attr_e( 'Заголовок (пусто = из записи)', 'tolstenko-theme' ); ?>" style="flex:1 1 200px">
+									<input type="url" name="tolstenko_block_defaults[case_section][custom_cards][<?php echo (int) $cs_idx; ?>][url]" value="<?php echo esc_attr( $cs_card_url ); ?>" placeholder="<?php esc_attr_e( 'Ссылка (пусто = страница кейса)', 'tolstenko-theme' ); ?>" style="flex:1 1 200px">
+						<input type="url" name="tolstenko_block_defaults[case_section][custom_cards][<?php echo (int) $cs_idx; ?>][btn_url]" value="<?php echo esc_attr( $cs_card_btn_url ); ?>" placeholder="<?php esc_attr_e( 'Ссылка кнопки «Разобрать кейс» (пусто = страница кейса)', 'tolstenko-theme' ); ?>" style="flex:1 1 200px">
+									<button type="button" class="button move-btn" data-move-up title="<?php esc_attr_e( 'Вверх', 'tolstenko-theme' ); ?>">↑</button>
+									<button type="button" class="button move-btn" data-move-down title="<?php esc_attr_e( 'Вниз', 'tolstenko-theme' ); ?>">↓</button>
+									<button type="button" class="button" data-remove-item><?php esc_html_e( 'Удалить', 'tolstenko-theme' ); ?></button>
+								</div>
+								<div class="row">
+									<textarea name="tolstenko_block_defaults[case_section][custom_cards][<?php echo (int) $cs_idx; ?>][text]" rows="2" style="width:100%" placeholder="<?php esc_attr_e( 'Текст на карточке (пусто = из записи)', 'tolstenko-theme' ); ?>"><?php echo esc_textarea( $cs_card_text ); ?></textarea>
+								</div>
+								<div class="row tolstenko-defaults-image-row">
+									<input type="hidden" class="tolstenko-defaults-icon-id" name="tolstenko_block_defaults[case_section][custom_cards][<?php echo (int) $cs_idx; ?>][image_id]" value="<?php echo (int) $cs_card_image; ?>">
+									<button type="button" class="button tolstenko-defaults-pick-icon"><?php esc_html_e( 'Картинка карточки', 'tolstenko-theme' ); ?></button>
+									<span class="muted"><?php esc_html_e( 'пусто = миниатюра записи', 'tolstenko-theme' ); ?></span>
+									<span class="icon-preview"><?php echo $cs_card_img_url ? '<img src="' . esc_url( $cs_card_img_url ) . '" alt="" style="max-height:80px">' : ''; ?></span>
+								</div>
+								<div class="row">
+									<div class="muted"><?php esc_html_e( 'Показатели (пусто = из записи)', 'tolstenko-theme' ); ?></div>
+									<div data-repeater-list="case-cards-items-list">
+										<?php foreach ( $cs_card_items as $cs_item_idx => $cs_item ) : ?>
+											<?php
+											$cs_item       = is_array( $cs_item ) ? $cs_item : array();
+											$cs_item_value = (string) ( $cs_item['value'] ?? '' );
+											$cs_item_text  = (string) ( $cs_item['text'] ?? '' );
+											?>
+											<div class="repeater-item" data-repeater-item>
+												<div class="cols">
+													<input type="text" name="tolstenko_block_defaults[case_section][custom_cards][<?php echo (int) $cs_idx; ?>][items][<?php echo (int) $cs_item_idx; ?>][value]" value="<?php echo esc_attr( $cs_item_value ); ?>" placeholder="<?php esc_attr_e( 'Значение', 'tolstenko-theme' ); ?>">
+													<input type="text" name="tolstenko_block_defaults[case_section][custom_cards][<?php echo (int) $cs_idx; ?>][items][<?php echo (int) $cs_item_idx; ?>][text]" value="<?php echo esc_attr( $cs_item_text ); ?>" placeholder="<?php esc_attr_e( 'Подпись', 'tolstenko-theme' ); ?>">
+													<button type="button" class="button move-btn" data-move-up title="<?php esc_attr_e( 'Вверх', 'tolstenko-theme' ); ?>">↑</button>
+													<button type="button" class="button move-btn" data-move-down title="<?php esc_attr_e( 'Вниз', 'tolstenko-theme' ); ?>">↓</button>
+													<button type="button" class="button" data-remove-item><?php esc_html_e( 'Удалить', 'tolstenko-theme' ); ?></button>
+												</div>
+											</div>
+										<?php endforeach; ?>
+									</div>
+									<button type="button" class="button" data-add-item="case-cards-items-list"><?php esc_html_e( 'Добавить показатель', 'tolstenko-theme' ); ?></button>
+								</div>
+							</div>
+						<?php endforeach; ?>
+					</div>
+					<button type="button" class="button" data-add-item="case-cards-list"><?php esc_html_e( 'Добавить карточку', 'tolstenko-theme' ); ?></button>
+				</div>
 			</div>
 		</div>
 
@@ -1868,6 +2398,7 @@ function tolstenko_render_block_defaults_admin_page() {
 		</div>
 
 		<div class="tolstenko-df-panel" data-panel="service_section_tile" data-group="post_sliders">
+			<div class="row"><input type="text" name="tolstenko_block_defaults[service_section_tile][subtitle]" value="<?php echo esc_attr( $all['service_section_tile']['subtitle'] ?? '' ); ?>" style="width:100%" placeholder="Подзаголовок"></div>
 			<div class="row"><textarea name="tolstenko_block_defaults[service_section_tile][title]" rows="2" style="width:100%" placeholder="Заголовок (HTML)"><?php echo esc_textarea( $all['service_section_tile']['title'] ?? '' ); ?></textarea></div>
 			<div class="row"><textarea name="tolstenko_block_defaults[service_section_tile][text]" rows="3" style="width:100%" placeholder="Текст под заголовком"><?php echo esc_textarea( $all['service_section_tile']['text'] ?? '' ); ?></textarea></div>
 			<p class="description"><?php esc_html_e( 'Плитка выводит все услуги с фильтром по категориям и кнопкой «Показать ещё» (после 6 карточек).', 'tolstenko-theme' ); ?></p>
@@ -1936,6 +2467,7 @@ function tolstenko_render_block_defaults_admin_page() {
 		</div>
 
 		<div class="tolstenko-df-panel" data-panel="partners" data-group="main">
+			<div class="row"><input type="text" name="tolstenko_block_defaults[partners][subtitle]" value="<?php echo esc_attr( $pr['subtitle'] ?? '' ); ?>" style="width:100%" placeholder="Подзаголовок"></div>
 			<div class="row"><input type="text" name="tolstenko_block_defaults[partners][title]" value="<?php echo esc_attr( $pr['title'] ?? '' ); ?>" style="width:100%" placeholder="Заголовок"></div>
 			<div class="row"><textarea name="tolstenko_block_defaults[partners][text]" rows="3" placeholder="Текст"><?php echo esc_textarea( $pr['text'] ?? '' ); ?></textarea></div>
 			<div class="row">
@@ -1973,6 +2505,7 @@ function tolstenko_render_block_defaults_admin_page() {
 		$ts  = $all['three_steps'] ?? array();
 		$doubts = $all['doubts'] ?? array();
 		$familiar = $all['familiar'] ?? array();
+		$too_long = $all['too_long'] ?? array();
 		$result = $all['result'] ?? array();
 		$faq = $all['faq'] ?? array();
 		$seo_section = $all['seo_section'] ?? array();
@@ -1987,6 +2520,7 @@ function tolstenko_render_block_defaults_admin_page() {
 		?>
 
 		<div class="tolstenko-df-panel" data-panel="strategy" data-group="main">
+			<div class="row"><input type="text" name="tolstenko_block_defaults[strategy][section_subtitle]" value="<?php echo esc_attr( $st['section_subtitle'] ?? '' ); ?>" style="width:100%" placeholder="Подзаголовок секции"></div>
 			<div class="row"><input type="text" name="tolstenko_block_defaults[strategy][title]" value="<?php echo esc_attr( $st['title'] ?? '' ); ?>" style="width:100%" placeholder="Заголовок"></div>
 			<div class="row"><input type="text" name="tolstenko_block_defaults[strategy][subtitle]" value="<?php echo esc_attr( $st['subtitle'] ?? '' ); ?>" style="width:100%" placeholder="Подзаголовок"></div>
 			<div class="row"><textarea name="tolstenko_block_defaults[strategy][text]" rows="3" placeholder="Текст"><?php echo esc_textarea( $st['text'] ?? '' ); ?></textarea></div>
@@ -2033,6 +2567,7 @@ function tolstenko_render_block_defaults_admin_page() {
 		</div>
 
 		<div class="tolstenko-df-panel" data-panel="team_cards" data-group="main">
+			<div class="row"><input type="text" name="tolstenko_block_defaults[team_cards][subtitle]" value="<?php echo esc_attr( $tmc['subtitle'] ?? '' ); ?>" style="width:100%" placeholder="Подзаголовок"></div>
 			<div class="row"><input type="text" name="tolstenko_block_defaults[team_cards][title]" value="<?php echo esc_attr( $tmc['title'] ?? '' ); ?>" style="width:100%" placeholder="Заголовок"></div>
 			<div class="row"><textarea name="tolstenko_block_defaults[team_cards][text]" rows="2" placeholder="Текст"><?php echo esc_textarea( $tmc['text'] ?? '' ); ?></textarea></div>
 			<div class="row">
@@ -2168,9 +2703,35 @@ function tolstenko_render_block_defaults_admin_page() {
 			</div>
 		</div>
 
+		<div class="tolstenko-df-panel" data-panel="too_long" data-group="main">
+			<div class="row"><input type="text" name="tolstenko_block_defaults[too_long][subtitle]" value="<?php echo esc_attr( $too_long['subtitle'] ?? '' ); ?>" style="width:100%" placeholder="Надзаголовок"></div>
+			<div class="row"><textarea name="tolstenko_block_defaults[too_long][title]" rows="2" style="width:100%" placeholder="Заголовок (HTML, span для акцента)"><?php echo esc_textarea( $too_long['title'] ?? '' ); ?></textarea></div>
+			<div class="row"><textarea name="tolstenko_block_defaults[too_long][text]" rows="2" style="width:100%" placeholder="Текст под карточками"><?php echo esc_textarea( $too_long['text'] ?? '' ); ?></textarea></div>
+			<div class="row">
+				<div class="muted"><?php esc_html_e( 'Этапы', 'tolstenko-theme' ); ?></div>
+				<div data-repeater-list="too-long-list">
+					<?php foreach ( (array) ( $too_long['items'] ?? array() ) as $idx => $it ) : ?>
+						<?php $it = is_array( $it ) ? $it : array(); ?>
+						<div class="repeater-item" data-repeater-item>
+							<div class="cols">
+								<input type="text" name="tolstenko_block_defaults[too_long][items][<?php echo (int) $idx; ?>][label]" value="<?php echo esc_attr( $it['label'] ?? '' ); ?>" placeholder="Срок (1-3 месяц)" style="flex:1">
+								<button type="button" class="button move-btn" data-move-up title="Вверх">↑</button>
+								<button type="button" class="button move-btn" data-move-down title="Вниз">↓</button>
+								<button type="button" class="button" data-remove-item><?php esc_html_e( 'Удалить', 'tolstenko-theme' ); ?></button>
+							</div>
+							<div class="row"><input type="text" name="tolstenko_block_defaults[too_long][items][<?php echo (int) $idx; ?>][title]" value="<?php echo esc_attr( $it['title'] ?? '' ); ?>" placeholder="Заголовок" style="width:100%"></div>
+							<div class="row"><textarea name="tolstenko_block_defaults[too_long][items][<?php echo (int) $idx; ?>][text]" rows="2" placeholder="Текст"><?php echo esc_textarea( $it['text'] ?? '' ); ?></textarea></div>
+						</div>
+					<?php endforeach; ?>
+				</div>
+				<div class="actions"><button type="button" class="button" data-add-item="too-long-list"><?php esc_html_e( 'Добавить карточку', 'tolstenko-theme' ); ?></button></div>
+			</div>
+		</div>
+
 		<div class="tolstenko-df-panel" data-panel="result" data-group="main">
 			<div class="row"><input type="text" name="tolstenko_block_defaults[result][subtitle]" value="<?php echo esc_attr( $result['subtitle'] ?? '' ); ?>" style="width:100%" placeholder="Подзаголовок"></div>
 			<div class="row"><textarea name="tolstenko_block_defaults[result][title]" rows="2" style="width:100%" placeholder="Заголовок (HTML, span для акцента)"><?php echo esc_textarea( $result['title'] ?? '' ); ?></textarea></div>
+			<div class="row"><textarea name="tolstenko_block_defaults[result][text]" rows="3" style="width:100%" placeholder="Текст после карточек (paragraph-15-25)"><?php echo esc_textarea( $result['text'] ?? '' ); ?></textarea></div>
 			<div class="row">
 				<div class="muted"><?php esc_html_e( 'Карточки гарантий', 'tolstenko-theme' ); ?></div>
 				<div data-repeater-list="result-list">
@@ -2198,7 +2759,155 @@ function tolstenko_render_block_defaults_admin_page() {
 			</div>
 		</div>
 
+		<div class="tolstenko-df-panel" data-panel="promotion" data-group="main">
+			<?php
+			$promo = $all['promotion'] ?? array();
+			?>
+			<div class="row"><input type="text" name="tolstenko_block_defaults[promotion][subtitle]" value="<?php echo esc_attr( $promo['subtitle'] ?? '' ); ?>" style="width:100%" placeholder="Подзаголовок"></div>
+			<div class="row"><textarea name="tolstenko_block_defaults[promotion][title]" rows="2" style="width:100%" placeholder="Заголовок (HTML, span для акцента)"><?php echo esc_textarea( $promo['title'] ?? '' ); ?></textarea></div>
+			<div class="row"><textarea name="tolstenko_block_defaults[promotion][text]" rows="3" style="width:100%" placeholder="Текст слева (paragraph-15-25)"><?php echo esc_textarea( $promo['text'] ?? '' ); ?></textarea></div>
+			<div class="row">
+				<div class="muted"><?php esc_html_e( 'Карточки слева (иконка + заголовок + текст)', 'tolstenko-theme' ); ?></div>
+				<div data-repeater-list="promotion-items-list">
+					<?php foreach ( (array) ( $promo['items'] ?? array() ) as $idx => $it ) : ?>
+						<?php
+						$it = is_array( $it ) ? $it : array();
+						$ico_id = isset( $it['ico'] ) ? (int) $it['ico'] : 0;
+						$ico_url = $ico_id ? wp_get_attachment_image_url( $ico_id, 'thumbnail' ) : '';
+						?>
+						<div class="repeater-item" data-repeater-item>
+							<div class="cols">
+								<input type="text" name="tolstenko_block_defaults[promotion][items][<?php echo (int) $idx; ?>][title]" value="<?php echo esc_attr( $it['title'] ?? '' ); ?>" placeholder="Заголовок" style="flex:1">
+								<input type="hidden" class="tolstenko-defaults-icon-id" name="tolstenko_block_defaults[promotion][items][<?php echo (int) $idx; ?>][ico]" value="<?php echo (int) $ico_id; ?>">
+								<button type="button" class="button tolstenko-defaults-pick-icon"><?php esc_html_e( 'Иконка', 'tolstenko-theme' ); ?></button>
+								<button type="button" class="button move-btn" data-move-up title="Вверх">↑</button>
+								<button type="button" class="button move-btn" data-move-down title="Вниз">↓</button>
+								<button type="button" class="button" data-remove-item><?php esc_html_e( 'Удалить', 'tolstenko-theme' ); ?></button>
+							</div>
+							<div class="icon-preview" style="margin-top:8px;"><?php if ( $ico_url ) : ?><img src="<?php echo esc_url( $ico_url ); ?>" alt=""><?php endif; ?></div>
+							<div class="row"><textarea name="tolstenko_block_defaults[promotion][items][<?php echo (int) $idx; ?>][text]" rows="2" placeholder="Текст"><?php echo esc_textarea( $it['text'] ?? '' ); ?></textarea></div>
+						</div>
+					<?php endforeach; ?>
+				</div>
+				<div class="actions"><button type="button" class="button" data-add-item="promotion-items-list"><?php esc_html_e( 'Добавить карточку', 'tolstenko-theme' ); ?></button></div>
+			</div>
+			<div class="row"><input type="text" name="tolstenko_block_defaults[promotion][micro_title]" value="<?php echo esc_attr( $promo['micro_title'] ?? '' ); ?>" style="width:100%" placeholder="Микрозаголовок справа"></div>
+			<div class="row">
+				<div class="muted"><?php esc_html_e( 'Список справа (простые текстовые пункты)', 'tolstenko-theme' ); ?></div>
+				<div data-repeater-list="promotion-list">
+					<?php foreach ( (array) ( $promo['list'] ?? array() ) as $idx => $txt ) : ?>
+						<div class="repeater-item" data-repeater-item>
+							<div class="cols">
+								<input type="text" name="tolstenko_block_defaults[promotion][list][<?php echo (int) $idx; ?>]" value="<?php echo esc_attr( is_array( $txt ) ? ( $txt['text'] ?? '' ) : (string) $txt ); ?>" placeholder="Текст пункта">
+								<button type="button" class="button move-btn" data-move-up title="Вверх">↑</button>
+								<button type="button" class="button move-btn" data-move-down title="Вниз">↓</button>
+								<button type="button" class="button" data-remove-item><?php esc_html_e( 'Удалить', 'tolstenko-theme' ); ?></button>
+							</div>
+						</div>
+					<?php endforeach; ?>
+				</div>
+				<div class="actions"><button type="button" class="button" data-add-item="promotion-list"><?php esc_html_e( 'Добавить пункт', 'tolstenko-theme' ); ?></button></div>
+			</div>
+		</div>
+
+		<div class="tolstenko-df-panel" data-panel="pricing" data-group="main">
+			<?php
+			$prc = $all['pricing'] ?? array();
+			?>
+			<div class="row"><input type="text" name="tolstenko_block_defaults[pricing][subtitle]" value="<?php echo esc_attr( $prc['subtitle'] ?? '' ); ?>" style="width:100%" placeholder="Подзаголовок"></div>
+			<div class="row"><textarea name="tolstenko_block_defaults[pricing][title]" rows="2" style="width:100%" placeholder="Заголовок (HTML, span для акцента)"><?php echo esc_textarea( $prc['title'] ?? '' ); ?></textarea></div>
+			<div class="row"><textarea name="tolstenko_block_defaults[pricing][text]" rows="3" style="width:100%" placeholder="Текст под заголовком"><?php echo esc_textarea( $prc['text'] ?? '' ); ?></textarea></div>
+			<div class="row">
+				<div class="muted"><?php esc_html_e( 'Тарифы (перетаскивайте карточки)', 'tolstenko-theme' ); ?></div>
+				<div data-repeater-list="pricing-list">
+					<?php foreach ( (array) ( $prc['items'] ?? array() ) as $idx => $it ) : ?>
+						<?php $it = is_array( $it ) ? $it : array(); ?>
+						<div class="repeater-item" data-repeater-item>
+							<div class="cols">
+								<input type="text" name="tolstenko_block_defaults[pricing][items][<?php echo (int) $idx; ?>][name]" value="<?php echo esc_attr( $it['name'] ?? '' ); ?>" placeholder="Название тарифа" style="flex:1">
+								<input type="text" name="tolstenko_block_defaults[pricing][items][<?php echo (int) $idx; ?>][badge]" value="<?php echo esc_attr( $it['badge'] ?? '' ); ?>" placeholder="Бейдж (пусто = обычный)">
+								<button type="button" class="button move-btn" data-move-up title="Вверх">↑</button>
+								<button type="button" class="button move-btn" data-move-down title="Вниз">↓</button>
+								<button type="button" class="button" data-remove-item><?php esc_html_e( 'Удалить', 'tolstenko-theme' ); ?></button>
+							</div>
+							<div class="row"><textarea name="tolstenko_block_defaults[pricing][items][<?php echo (int) $idx; ?>][for]" rows="2" placeholder="Для кого (описание)"><?php echo esc_textarea( $it['for'] ?? '' ); ?></textarea></div>
+							<div class="cols">
+								<textarea name="tolstenko_block_defaults[pricing][items][<?php echo (int) $idx; ?>][price]" rows="2" style="flex:1 1 100%" placeholder="Цена (HTML, напр. от 150 000 ₽/мес, span, br)"><?php echo esc_textarea( $it['price'] ?? '' ); ?></textarea>
+							</div>
+							<div class="cols">
+								<input type="text" name="tolstenko_block_defaults[pricing][items][<?php echo (int) $idx; ?>][btn_text]" value="<?php echo esc_attr( $it['btn_text'] ?? '' ); ?>" placeholder="Текст кнопки">
+								<input type="url" name="tolstenko_block_defaults[pricing][items][<?php echo (int) $idx; ?>][btn_url]" value="<?php echo esc_attr( $it['btn_url'] ?? '' ); ?>" placeholder="Ссылка кнопки (пусто = модалка)">
+							</div>
+							<div class="row"><input type="text" name="tolstenko_block_defaults[pricing][items][<?php echo (int) $idx; ?>][note]" value="<?php echo esc_attr( $it['note'] ?? '' ); ?>" style="width:100%" placeholder="Примечание (KPI)"></div>
+							<div class="row">
+								<div class="muted"><?php esc_html_e( 'Список «Что входит» (по строке на пункт)', 'tolstenko-theme' ); ?></div>
+								<div data-repeater-list="pricing-sub-<?php echo (int) $idx; ?>">
+									<?php foreach ( (array) ( $it['list'] ?? array() ) as $li_idx => $li ) : ?>
+										<?php $li_text = is_array( $li ) ? (string) ( $li['text'] ?? '' ) : (string) $li; ?>
+										<div class="repeater-item" data-repeater-item>
+											<div class="cols">
+												<input type="text" name="tolstenko_block_defaults[pricing][items][<?php echo (int) $idx; ?>][list][<?php echo (int) $li_idx; ?>]" value="<?php echo esc_attr( $li_text ); ?>" placeholder="Пункт" style="width:100%">
+												<button type="button" class="button move-btn" data-move-up title="Вверх">↑</button>
+												<button type="button" class="button move-btn" data-move-down title="Вниз">↓</button>
+												<button type="button" class="button" data-remove-item><?php esc_html_e( 'Удалить', 'tolstenko-theme' ); ?></button>
+											</div>
+										</div>
+									<?php endforeach; ?>
+								</div>
+								<button type="button" class="button" data-add-item="pricing-list-<?php echo (int) $idx; ?>"><?php esc_html_e( 'Добавить пункт', 'tolstenko-theme' ); ?></button>
+							</div>
+						</div>
+					<?php endforeach; ?>
+				</div>
+				<div class="actions"><button type="button" class="button" data-add-item="pricing-list"><?php esc_html_e( 'Добавить тариф', 'tolstenko-theme' ); ?></button></div>
+			</div>
+		</div>
+
+		<div class="tolstenko-df-panel" data-panel="not_the_end" data-group="main">
+			<?php
+			$nte = $all['not_the_end'] ?? array();
+			$nte_icon_id = isset( $nte['icon'] ) ? (int) $nte['icon'] : 0;
+			$nte_icon_url = $nte_icon_id ? wp_get_attachment_image_url( $nte_icon_id, 'thumbnail' ) : '';
+			?>
+			<div class="row"><textarea name="tolstenko_block_defaults[not_the_end][title]" rows="2" style="width:100%" placeholder="Заголовок (HTML, span для акцента, br)"><?php echo esc_textarea( $nte['title'] ?? '' ); ?></textarea></div>
+			<div class="row"><textarea name="tolstenko_block_defaults[not_the_end][text]" rows="3" style="width:100%" placeholder="Текст описания"><?php echo esc_textarea( $nte['text'] ?? '' ); ?></textarea></div>
+			<div class="row">
+				<div class="muted"><?php esc_html_e( 'Иконка слева (пусто = иконка чата по умолчанию)', 'tolstenko-theme' ); ?></div>
+				<div class="tolstenko-defaults-image-row">
+					<input type="hidden" class="tolstenko-defaults-icon-id" name="tolstenko_block_defaults[not_the_end][icon]" value="<?php echo (int) $nte_icon_id; ?>">
+					<button type="button" class="button tolstenko-defaults-pick-icon"><?php esc_html_e( 'Иконка', 'tolstenko-theme' ); ?></button>
+					<div class="icon-preview"><?php if ( $nte_icon_url ) : ?><img src="<?php echo esc_url( $nte_icon_url ); ?>" alt=""><?php endif; ?></div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="muted"><?php esc_html_e( 'Аватары в превью чата', 'tolstenko-theme' ); ?></div>
+				<div data-repeater-list="not-the-end-avatars">
+					<?php foreach ( (array) ( $nte['avatars'] ?? array() ) as $idx => $it ) : ?>
+						<?php
+						$it = is_array( $it ) ? $it : array( 'image' => (int) $it );
+						$ava_id = isset( $it['image'] ) ? (int) $it['image'] : 0;
+						$ava_url = $ava_id ? wp_get_attachment_image_url( $ava_id, 'thumbnail' ) : '';
+						?>
+						<div class="repeater-item" data-repeater-item>
+							<div class="cols">
+								<input type="hidden" class="tolstenko-defaults-icon-id" name="tolstenko_block_defaults[not_the_end][avatars][<?php echo (int) $idx; ?>][image]" value="<?php echo (int) $ava_id; ?>">
+								<button type="button" class="button tolstenko-defaults-pick-icon"><?php esc_html_e( 'Фото', 'tolstenko-theme' ); ?></button>
+								<button type="button" class="button move-btn" data-move-up title="Вверх">↑</button>
+								<button type="button" class="button move-btn" data-move-down title="Вниз">↓</button>
+								<button type="button" class="button" data-remove-item><?php esc_html_e( 'Удалить', 'tolstenko-theme' ); ?></button>
+							</div>
+							<div class="icon-preview" style="margin-top:8px;"><?php if ( $ava_url ) : ?><img src="<?php echo esc_url( $ava_url ); ?>" alt=""><?php endif; ?></div>
+						</div>
+					<?php endforeach; ?>
+				</div>
+				<div class="actions"><button type="button" class="button" data-add-item="not-the-end-avatars"><?php esc_html_e( 'Добавить аватар', 'tolstenko-theme' ); ?></button></div>
+			</div>
+			<div class="row"><input type="text" name="tolstenko_block_defaults[not_the_end][btn_text]" value="<?php echo esc_attr( $nte['btn_text'] ?? '' ); ?>" style="width:100%" placeholder="Текст кнопки"></div>
+			<div class="row"><input type="text" name="tolstenko_block_defaults[not_the_end][btn_url]" value="<?php echo esc_attr( $nte['btn_url'] ?? '' ); ?>" style="width:100%" placeholder="Ссылка кнопки (например #comments)"></div>
+		</div>
+
 		<div class="tolstenko-df-panel" data-panel="faq">
+			<div class="row"><input type="text" name="tolstenko_block_defaults[faq][subtitle]" value="<?php echo esc_attr( $faq['subtitle'] ?? '' ); ?>" style="width:100%" placeholder="Подзаголовок"></div>
 			<div class="row"><input type="text" name="tolstenko_block_defaults[faq][title]" value="<?php echo esc_attr( $faq['title'] ?? '' ); ?>" style="width:100%" placeholder="Заголовок"></div>
 			<div class="row"><textarea name="tolstenko_block_defaults[faq][text]" rows="3" placeholder="Текст под заголовком"><?php echo esc_textarea( $faq['text'] ?? '' ); ?></textarea></div>
 			<div class="row">
@@ -2241,8 +2950,8 @@ function tolstenko_render_block_defaults_admin_page() {
 
 		<div class="tolstenko-df-panel" data-panel="seo_section" data-group="main">
 			<p class="description"><?php esc_html_e( 'Заголовок, подзаголовок и текст кнопки «Читать далее». Блоки содержимого настраиваются в редакторе записи (блок «SEO продвижение»).', 'tolstenko-theme' ); ?></p>
-			<div class="row"><input type="text" name="tolstenko_block_defaults[seo_section][title]" value="<?php echo esc_attr( $seo_section['title'] ?? '' ); ?>" style="width:100%" placeholder="Заголовок"></div>
 			<div class="row"><textarea name="tolstenko_block_defaults[seo_section][subtitle]" rows="3" placeholder="Подзаголовок"><?php echo esc_textarea( $seo_section['subtitle'] ?? '' ); ?></textarea></div>
+			<div class="row"><input type="text" name="tolstenko_block_defaults[seo_section][title]" value="<?php echo esc_attr( $seo_section['title'] ?? '' ); ?>" style="width:100%" placeholder="Заголовок"></div>
 			<div class="row"><input type="text" name="tolstenko_block_defaults[seo_section][more_text]" value="<?php echo esc_attr( $seo_section['more_text'] ?? '' ); ?>" style="width:100%" placeholder="Текст кнопки раскрытия (по умолчанию: Читать далее)"></div>
 		</div>
 
@@ -2257,6 +2966,48 @@ function tolstenko_render_block_defaults_admin_page() {
 		var root = document.querySelector('.tolstenko-df');
 		if (!root) return;
 
+		// Опции для кастомных карточек кейсов (используются в генераторе репитера).
+		var caseCardsRecordOptions = <?php echo wp_json_encode( $cs_case_options_html ); ?>;
+		var caseCardsServiceOptions = <?php echo wp_json_encode( $cs_service_options_html ); ?>;
+
+		// Опции записей услуг для кастомных карточек «Слайдера услуг».
+		var serviceCardsRecordOptions = <?php
+			$svc_opts = '';
+			$svc_posts = get_posts(
+				array(
+					'post_type'              => 'service',
+					'post_status'            => 'publish',
+					'posts_per_page'         => 200,
+					'orderby'                => 'title',
+					'order'                  => 'ASC',
+					'no_found_rows'          => true,
+					'update_post_meta_cache' => false,
+					'update_post_term_cache' => false,
+				)
+			);
+			foreach ( $svc_posts as $svc_post ) {
+				if ( $svc_post instanceof WP_Post ) {
+					$svc_opts .= '<option value="' . (int) $svc_post->ID . '">' . esc_html( get_the_title( $svc_post ) ) . '</option>';
+				}
+			}
+			echo wp_json_encode( $svc_opts );
+		?>;
+
+		// Переключение «пост-селект ↔ кастомные карточки» для блока «Кейсы».
+		root.querySelectorAll('.tolstenko-toggle-post-select').forEach(function(cb){
+			var panel = cb.closest('.tolstenko-df-panel');
+			if (!panel) return;
+			var selRow = panel.querySelector('.tolstenko-post-select-row');
+			var customWrap = panel.querySelector('.tolstenko-custom-cards-wrap');
+			var sync = function(){
+				var on = cb.checked;
+				if (selRow) selRow.style.display = on ? '' : 'none';
+				if (customWrap) customWrap.style.display = on ? 'none' : '';
+			};
+			cb.addEventListener('change', sync);
+			sync();
+		});
+
 		var panelGroupMap = {
 			main_hero: 'main',
 			free_audit: 'main',
@@ -2269,7 +3020,9 @@ function tolstenko_render_block_defaults_admin_page() {
 			three_steps: 'main',
 			doubts: 'main',
 			familiar: 'main',
+			too_long: 'main',
 			result: 'main',
+			not_the_end: 'main',
 			strategy: 'main',
 			author: 'main',
 			team_cards: 'main',
@@ -2309,12 +3062,16 @@ function tolstenko_render_block_defaults_admin_page() {
 
 		// Функция переиндексации элементов репитера
 		function reindexRepeater(listEl, namePrefix) {
-			var items = listEl.querySelectorAll('[data-repeater-item]');
+			// Только прямые дети — вложенные репитеры индексируются отдельно.
+			var items = Array.prototype.filter.call(listEl.children || [], function(node){
+				return node.matches && node.matches('[data-repeater-item]');
+			});
+			var escaped = namePrefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+			var regex = new RegExp(escaped + '\\[\\d+\\]');
 			items.forEach(function(item, idx){
 				var inputs = item.querySelectorAll('[name]');
 				inputs.forEach(function(input){
 					var name = input.getAttribute('name');
-					var regex = new RegExp('\\' + namePrefix + '\\[\\d+\\]');
 					if (regex.test(name)) {
 						input.setAttribute('name', name.replace(regex, namePrefix + '[' + idx + ']'));
 					}
@@ -2330,8 +3087,11 @@ function tolstenko_render_block_defaults_admin_page() {
 		// Функция перемещения элемента
 		function moveItem(item, direction) {
 			var list = item.parentElement;
-			var items = list.querySelectorAll('[data-repeater-item]');
-			var index = Array.from(items).indexOf(item);
+			// Только прямые дети — вложенные репитеры не участвуют.
+			var items = Array.prototype.filter.call(list.children || [], function(node){
+				return node.matches && node.matches('[data-repeater-item]');
+			});
+			var index = items.indexOf(item);
 			var newIndex = index + direction;
 			if (newIndex < 0 || newIndex >= items.length) return;
 			
@@ -2339,8 +3099,15 @@ function tolstenko_render_block_defaults_admin_page() {
 			var nameInputs = item.querySelectorAll('[name]');
 			if (nameInputs.length > 0) {
 				var name = nameInputs[0].getAttribute('name');
-				var match = name.match(/^([^\[]+\[[^\]]+\])\[/);
-				if (match) namePrefix = match[1];
+				// Вложенный репитер: ...[…] [idx] [field] → префикс до [idx].
+				var m2 = name.match(/^(.*)\[\d+\]\[[^\]]+\]$/);
+				if (m2) {
+					namePrefix = m2[1];
+				} else {
+					// Простой репитер: ...[…] [idx].
+					var m1 = name.match(/^(.*)\[\d+\]$/);
+					if (m1) namePrefix = m1[1];
+				}
 			}
 			if (!namePrefix) {
 				// Пробуем найти через data-repeater-list
@@ -2403,10 +3170,91 @@ function tolstenko_render_block_defaults_admin_page() {
 				var panel = addBtn.closest('.tolstenko-df-panel') || document;
 				var list = panel.querySelector('[data-repeater-list="' + key + '"]') || document.querySelector('[data-repeater-list="' + key + '"]');
 				if (!list) return;
-				var directItems = list.querySelectorAll('[data-repeater-item]');
+				var directItems = Array.prototype.filter.call(list.children || [], function(node){
+					return node.matches && node.matches('[data-repeater-item]');
+				});
 				var idx = directItems.length;
 				var html = '';
-				if (key === 'main-hero-list') {
+				if (key === 'case-cards-list') {
+					var prefix = 'tolstenko_block_defaults[case_section][custom_cards][' + idx + ']';
+					html = '<div class="repeater-item" data-repeater-item>'
+						+ '<div class="cols">'
+						+ '<select name="' + prefix + '[record_id]" title="Запись кейса"><option value="0">— Запись кейса —</option>' + caseCardsRecordOptions + '</select>'
+						+ '<input type="text" name="' + prefix + '[title]" value="" placeholder="Заголовок (пусто = из записи)" style="flex:1 1 200px">'
+						+ '<input type="url" name="' + prefix + '[url]" value="" placeholder="Ссылка (пусто = страница кейса)" style="flex:1 1 200px">'
+												+ '<input type="url" name="' + prefix + '[btn_url]" value="" placeholder="Ссылка кнопки «Разобрать кейс» (пусто = страница кейса)" style="flex:1 1 200px">'
+						+ '<button type="button" class="button move-btn" data-move-up title="Вверх">↑</button>'
+						+ '<button type="button" class="button move-btn" data-move-down title="Вниз">↓</button>'
+						+ '<button type="button" class="button" data-remove-item>Удалить</button>'
+						+ '</div>'
+						+ '<div class="row"><textarea name="' + prefix + '[text]" rows="2" style="width:100%" placeholder="Текст на карточке (пусто = из записи)"></textarea></div>'
+						+ '<div class="row tolstenko-defaults-image-row">'
+						+ '<input type="hidden" class="tolstenko-defaults-icon-id" name="' + prefix + '[image_id]" value="0">'
+						+ '<button type="button" class="button tolstenko-defaults-pick-icon">Картинка карточки</button>'
+						+ '<span class="muted">пусто = миниатюра записи</span>'
+						+ '<span class="icon-preview"></span>'
+						+ '</div>'
+						+ '<div class="row">'
+						+ '<div class="muted">Показатели (пусто = из записи)</div>'
+						+ '<div data-repeater-list="case-cards-items-list"></div>'
+						+ '<button type="button" class="button" data-add-item="case-cards-items-list">Добавить показатель</button>'
+						+ '</div>'
+						+ '</div>';
+					list.insertAdjacentHTML('beforeend', html);
+				} else if (key === 'service-cards-list') {
+					var prefix = 'tolstenko_block_defaults[service_section][custom_cards][' + idx + ']';
+					html = '<div class="repeater-item" data-repeater-item>'
+						+ '<div class="cols">'
+						+ '<select name="' + prefix + '[record_id]" title="Запись услуги"><option value="0">— Запись услуги —</option>' + serviceCardsRecordOptions + '</select>'
+						+ '<input type="text" name="' + prefix + '[title]" value="" placeholder="Заголовок (пусто = из записи)" style="flex:1 1 200px">'
+						+ '<button type="button" class="button move-btn" data-move-up title="Вверх">↑</button>'
+						+ '<button type="button" class="button move-btn" data-move-down title="Вниз">↓</button>'
+						+ '<button type="button" class="button" data-remove-item>Удалить</button>'
+						+ '</div>'
+						+ '<div class="row"><textarea name="' + prefix + '[description]" rows="2" style="width:100%" placeholder="Описание (пусто = из записи)"></textarea></div>'
+						+ '<div class="row cols">'
+						+ '<input type="text" name="' + prefix + '[price_from]" value="" placeholder="Цена от" style="width:120px">'
+						+ '<input type="text" name="' + prefix + '[price_old]" value="" placeholder="Старая цена" style="width:120px">'
+						+ '<input type="text" name="' + prefix + '[discount]" value="" placeholder="Скидка" style="width:100px">'
+						+ '<input type="text" name="' + prefix + '[tag_name]" value="" placeholder="Тег" style="width:140px">'
+						+ '<label><input type="checkbox" name="' + prefix + '[is_hit]" value="1"> Хит</label>'
+						+ '</div>'
+						+ '<div class="cols">'
+						+ '<input type="url" name="' + prefix + '[url]" value="" placeholder="Ссылка (пусто = страница услуги)" style="flex:1 1 200px">'
+						+ '<input type="url" name="' + prefix + '[btn_url]" value="" placeholder="Ссылка кнопки «Подробнее» (пусто = страница услуги)" style="flex:1 1 200px">'
+						+ '</div>'
+						+ '<div class="row tolstenko-defaults-image-row">'
+						+ '<input type="hidden" class="tolstenko-defaults-icon-id" name="' + prefix + '[image_id]" value="0">'
+						+ '<button type="button" class="button tolstenko-defaults-pick-icon">Картинка карточки</button>'
+						+ '<span class="muted">пусто = миниатюра записи</span>'
+						+ '<span class="icon-preview"></span>'
+						+ '</div>'
+						+ '</div>';
+					list.insertAdjacentHTML('beforeend', html);
+				} else if (key === 'case-cards-items-list') {
+
+				} else if (key === 'case-cards-items-list') {
+					var itemRow = addBtn.closest('[data-repeater-item]') || addBtn.closest('.tolstenko-custom-cards-wrap');
+					var cardPrefix = '';
+					if (itemRow) {
+						var recInput = itemRow.querySelector('select[name$="[record_id]"]');
+						if (recInput) {
+							cardPrefix = recInput.getAttribute('name').replace(/\[record_id\]$/, '');
+						}
+					}
+					if (!cardPrefix) return;
+					var itemsList = addBtn.parentElement.querySelector('[data-repeater-list="case-cards-items-list"]');
+					if (!itemsList) return;
+					var itemIdx = itemsList.querySelectorAll('[data-repeater-item]').length;
+					var ihtml = '<div class="repeater-item" data-repeater-item><div class="cols">'
+						+ '<input type="text" name="' + cardPrefix + '[items][' + itemIdx + '][value]" placeholder="Значение">'
+						+ '<input type="text" name="' + cardPrefix + '[items][' + itemIdx + '][text]" placeholder="Подпись">'
+						+ '<button type="button" class="button move-btn" data-move-up title="Вверх">↑</button>'
+						+ '<button type="button" class="button move-btn" data-move-down title="Вниз">↓</button>'
+						+ '<button type="button" class="button" data-remove-item>Удалить</button>'
+						+ '</div></div>';
+					itemsList.insertAdjacentHTML('beforeend', ihtml);
+				} else if (key === 'main-hero-list') {
 					html = '<div class="repeater-item" data-repeater-item><div class="cols"><textarea name="tolstenko_block_defaults[main_hero][items][' + idx + ']" rows="2" style="width:100%"></textarea><button type="button" class="button move-btn" data-move-up title="Вверх">↑</button><button type="button" class="button move-btn" data-move-down title="Вниз">↓</button><button type="button" class="button" data-remove-item>Удалить</button></div></div>';
 				} else if (key === 'reviews-cards-list') {
 					html = '<div class="repeater-item" data-repeater-item><div class="cols"><input type="text" name="tolstenko_block_defaults[reviews][cards][' + idx + '][title]" placeholder="Название (Яндекс, 2ГИС…)" style="flex:1"><input type="url" name="tolstenko_block_defaults[reviews][cards][' + idx + '][url]" placeholder="Ссылка" style="flex:1"><input type="number" min="1" max="5" name="tolstenko_block_defaults[reviews][cards][' + idx + '][rating]" value="5" style="width:80px" title="Рейтинг"><button type="button" class="button move-btn" data-move-up title="Вверх">↑</button><button type="button" class="button move-btn" data-move-down title="Вниз">↓</button><button type="button" class="button" data-remove-item>Удалить</button></div></div>';
@@ -2441,6 +3289,15 @@ function tolstenko_render_block_defaults_admin_page() {
 					html = '<div class="repeater-item" data-repeater-item><div class="cols"><input type="text" name="tolstenko_block_defaults[doubts][items][' + idx + '][badge]" placeholder="Бейдж (Цена)"><input type="text" name="tolstenko_block_defaults[doubts][items][' + idx + '][title]" placeholder="Заголовок возражения" style="flex:1"><button type="button" class="button move-btn" data-move-up title="Вверх">↑</button><button type="button" class="button move-btn" data-move-down title="Вниз">↓</button><button type="button" class="button" data-remove-item>Удалить</button></div><div class="row"><textarea name="tolstenko_block_defaults[doubts][items][' + idx + '][text]" rows="3" placeholder="Текст ответа"></textarea></div></div>';
 				} else if (key === 'familiar-list') {
 					html = '<div class="repeater-item" data-repeater-item><div class="cols"><input type="text" name="tolstenko_block_defaults[familiar][items][' + idx + '][title]" placeholder="Заголовок" style="flex:1"><button type="button" class="button move-btn" data-move-up title="Вверх">↑</button><button type="button" class="button move-btn" data-move-down title="Вниз">↓</button><button type="button" class="button" data-remove-item>Удалить</button></div><div class="row"><textarea name="tolstenko_block_defaults[familiar][items][' + idx + '][text]" rows="2" placeholder="Текст"></textarea></div></div>';
+				} else if (key === 'too-long-list') {
+					html = '<div class="repeater-item" data-repeater-item><div class="cols"><input type="text" name="tolstenko_block_defaults[too_long][items][' + idx + '][label]" placeholder="Срок (1-3 месяц)" style="flex:1"><button type="button" class="button move-btn" data-move-up title="Вверх">↑</button><button type="button" class="button move-btn" data-move-down title="Вниз">↓</button><button type="button" class="button" data-remove-item>Удалить</button></div><div class="row"><input type="text" name="tolstenko_block_defaults[too_long][items][' + idx + '][title]" placeholder="Заголовок" style="width:100%"></div><div class="row"><textarea name="tolstenko_block_defaults[too_long][items][' + idx + '][text]" rows="2" placeholder="Текст"></textarea></div></div>';
+				} else if (key === 'promotion-items-list') {
+					html = '<div class="repeater-item" data-repeater-item><div class="cols"><input type="text" name="tolstenko_block_defaults[promotion][items][' + idx + '][title]" placeholder="Заголовок" style="flex:1"><input type="hidden" class="tolstenko-defaults-icon-id" name="tolstenko_block_defaults[promotion][items][' + idx + '][ico]" value="0"><button type="button" class="button tolstenko-defaults-pick-icon">Иконка</button><button type="button" class="button move-btn" data-move-up title="Вверх">↑</button><button type="button" class="button move-btn" data-move-down title="Вниз">↓</button><button type="button" class="button" data-remove-item>Удалить</button></div><div class="icon-preview" style="margin-top:8px;"></div><div class="row"><textarea name="tolstenko_block_defaults[promotion][items][' + idx + '][text]" rows="2" placeholder="Текст"></textarea></div></div>';
+				} else if (key === 'promotion-list') {
+					html = '<div class="repeater-item" data-repeater-item><div class="cols"><input type="text" name="tolstenko_block_defaults[promotion][list][' + idx + ']" placeholder="Текст пункта"><button type="button" class="button move-btn" data-move-up title="Вверх">↑</button><button type="button" class="button move-btn" data-move-down title="Вниз">↓</button><button type="button" class="button" data-remove-item>Удалить</button></div></div>';
+
+				} else if (key === 'not-the-end-avatars') {
+					html = '<div class="repeater-item" data-repeater-item><div class="cols"><input type="hidden" class="tolstenko-defaults-icon-id" name="tolstenko_block_defaults[not_the_end][avatars][' + idx + '][image]" value="0"><button type="button" class="button tolstenko-defaults-pick-icon">Фото</button><button type="button" class="button move-btn" data-move-up title="Вверх">↑</button><button type="button" class="button move-btn" data-move-down title="Вниз">↓</button><button type="button" class="button" data-remove-item>Удалить</button></div><div class="icon-preview" style="margin-top:8px;"></div></div>';
 				} else if (key === 'result-list') {
 					html = '<div class="repeater-item" data-repeater-item><div class="cols"><input type="text" name="tolstenko_block_defaults[result][items][' + idx + '][title]" placeholder="Заголовок" style="flex:1"><input type="hidden" class="tolstenko-defaults-icon-id" name="tolstenko_block_defaults[result][items][' + idx + '][ico]" value="0"><button type="button" class="button tolstenko-defaults-pick-icon">Иконка</button><button type="button" class="button move-btn" data-move-up title="Вверх">↑</button><button type="button" class="button move-btn" data-move-down title="Вниз">↓</button><button type="button" class="button" data-remove-item>Удалить</button></div><div class="icon-preview" style="margin-top:8px;"></div><div class="row"><textarea name="tolstenko_block_defaults[result][items][' + idx + '][text]" rows="2" placeholder="Текст"></textarea></div></div>';
 				} else if (key === 'actions-list') {
@@ -2659,6 +3516,7 @@ function tolstenko_save_block_defaults_from_request() {
 	);
 
 	$out['reviews'] = array(
+		'subtitle'   => tolstenko_kses_html( $raw['reviews']['subtitle'] ?? '' ),
 		'title'      => tolstenko_kses_html( $raw['reviews']['title'] ?? '' ),
 		'text'       => tolstenko_kses_html( $raw['reviews']['text'] ?? '' ),
 		'show_items' => ! empty( $raw['reviews']['show_items'] ),
@@ -2690,6 +3548,7 @@ function tolstenko_save_block_defaults_from_request() {
 		}
 	}
 
+	$out['certificates']['subtitle'] = tolstenko_kses_html( $raw['certificates']['subtitle'] ?? '' );
 	$out['certificates']['title'] = tolstenko_kses_html( $raw['certificates']['title'] ?? ''  );
 	$out['certificates']['text']  = tolstenko_kses_html( $raw['certificates']['text'] ?? ''  );
 	$out['certificates']['items'] = array();
@@ -2711,6 +3570,7 @@ function tolstenko_save_block_defaults_from_request() {
 	}
 
 	$out['actions'] = array(
+		'subtitle' => tolstenko_kses_html( $raw['actions']['subtitle'] ?? '' ),
 		'title' => tolstenko_kses_html( $raw['actions']['title'] ?? '' ),
 		'items' => array(),
 	);
@@ -2744,6 +3604,7 @@ function tolstenko_save_block_defaults_from_request() {
 	$out['actions_section']['title'] = tolstenko_kses_html( $raw['actions_section']['title'] ?? ''  );
 	$out['actions_section']['text']  = tolstenko_kses_html( $raw['actions_section']['text'] ?? ''  );
 
+	$out['city']['subtitle'] = tolstenko_kses_html( $raw['city']['subtitle'] ?? '' );
 	$out['city']['title'] = tolstenko_kses_html( $raw['city']['title'] ?? ''  );
 	$out['city']['text']  = tolstenko_kses_html( $raw['city']['text'] ?? ''  );
 
@@ -2753,25 +3614,35 @@ function tolstenko_save_block_defaults_from_request() {
 		'image' => isset( $raw['vacancies_banner']['image'] ) ? (int) $raw['vacancies_banner']['image'] : 0,
 	);
 	$out['vacancies_section'] = array(
+		'subtitle' => tolstenko_kses_html( $raw['vacancies_section']['subtitle'] ?? '' ),
 		'title' => tolstenko_kses_html( $raw['vacancies_section']['title'] ?? ''  ),
 		'text'  => tolstenko_kses_html( $raw['vacancies_section']['text'] ?? ''  ),
 	);
 
 	$out['case_section'] = array(
+		'subtitle'        => tolstenko_kses_html( $raw['case_section']['subtitle'] ?? '' ),
 		'title'          => tolstenko_kses_html( $raw['case_section']['title'] ?? '' ),
 		'text'           => tolstenko_kses_html( $raw['case_section']['text'] ?? '' ),
 		'posts_per_page' => isset( $raw['case_section']['posts_per_page'] ) ? (int) $raw['case_section']['posts_per_page'] : 4,
 		'ids'            => tolstenko_sanitize_ids( $raw['case_section']['ids'] ?? array() ),
+		// Чекбокс не приходит, если снят → считаем выключенным.
+		'use_post_select' => ! empty( $raw['case_section']['use_post_select'] ),
+		'custom_cards'    => tolstenko_sanitize_case_custom_cards( $raw['case_section']['custom_cards'] ?? array() ),
 	);
 
 	$out['service_section'] = array(
+		'subtitle'        => tolstenko_kses_html( $raw['service_section']['subtitle'] ?? '' ),
 		'title'          => tolstenko_kses_html( $raw['service_section']['title'] ?? '' ),
 		'text'           => tolstenko_kses_html( $raw['service_section']['text'] ?? '' ),
 		'posts_per_page' => isset( $raw['service_section']['posts_per_page'] ) ? (int) $raw['service_section']['posts_per_page'] : 6,
 		'ids'            => tolstenko_sanitize_service_section_ids( $raw['service_section']['ids'] ?? array() ),
+		// Чекбокс не приходит, если снят → считаем выключенным.
+		'use_post_select' => ! empty( $raw['service_section']['use_post_select'] ),
+		'custom_cards'    => tolstenko_sanitize_service_custom_cards( $raw['service_section']['custom_cards'] ?? array() ),
 	);
 
 	$out['service_section_filters'] = array(
+		'subtitle'        => tolstenko_kses_html( $raw['service_section_filters']['subtitle'] ?? '' ),
 		'title'          => tolstenko_kses_html( $raw['service_section_filters']['title'] ?? '' ),
 		'text'           => tolstenko_kses_html( $raw['service_section_filters']['text'] ?? '' ),
 		'posts_per_page' => isset( $raw['service_section_filters']['posts_per_page'] ) ? (int) $raw['service_section_filters']['posts_per_page'] : 6,
@@ -2779,11 +3650,13 @@ function tolstenko_save_block_defaults_from_request() {
 	);
 
 	$out['service_section_tile'] = array(
+		'subtitle' => tolstenko_kses_html( $raw['service_section_tile']['subtitle'] ?? '' ),
 		'title' => tolstenko_kses_html( $raw['service_section_tile']['title'] ?? '' ),
 		'text'  => tolstenko_kses_html( $raw['service_section_tile']['text'] ?? '' ),
 	);
 
 	$out['blog_section'] = array(
+		'subtitle'        => tolstenko_kses_html( $raw['blog_section']['subtitle'] ?? '' ),
 		'title'          => tolstenko_kses_html( $raw['blog_section']['title'] ?? '' ),
 		'text'           => tolstenko_kses_html( $raw['blog_section']['text'] ?? '' ),
 		'posts_per_page' => isset( $raw['blog_section']['posts_per_page'] ) ? (int) $raw['blog_section']['posts_per_page'] : 12,
@@ -2820,12 +3693,14 @@ function tolstenko_save_block_defaults_from_request() {
 	);
 
 	$out['consultation_tg'] = array(
-		'title'    => tolstenko_kses_html( $raw['consultation_tg']['title'] ?? ''  ),
-		'text'     => tolstenko_kses_html( $raw['consultation_tg']['text'] ?? ''  ),
-		'btn_text' => sanitize_text_field( $raw['consultation_tg']['btn_text'] ?? '' ),
-		'btn_url'  => esc_url_raw( $raw['consultation_tg']['btn_url'] ?? '' ),
-		'text_btn' => tolstenko_kses_html( $raw['consultation_tg']['text_btn'] ?? ''  ),
-		'image'    => isset( $raw['consultation_tg']['image'] ) ? (int) $raw['consultation_tg']['image'] : 0,
+		'title'       => tolstenko_kses_html( $raw['consultation_tg']['title'] ?? ''  ),
+		'text'        => tolstenko_kses_html( $raw['consultation_tg']['text'] ?? ''  ),
+		'btn_text'    => sanitize_text_field( $raw['consultation_tg']['btn_text'] ?? '' ),
+		'btn_url'     => esc_url_raw( $raw['consultation_tg']['btn_url'] ?? '' ),
+		'text_btn'    => tolstenko_kses_html( $raw['consultation_tg']['text_btn'] ?? ''  ),
+		'color'       => sanitize_hex_color( $raw['consultation_tg']['color'] ?? '' ) ?: sanitize_text_field( $raw['consultation_tg']['color'] ?? '' ),
+		'color_hover' => sanitize_hex_color( $raw['consultation_tg']['color_hover'] ?? '' ) ?: sanitize_text_field( $raw['consultation_tg']['color_hover'] ?? '' ),
+		'image'       => isset( $raw['consultation_tg']['image'] ) ? (int) $raw['consultation_tg']['image'] : 0,
 	);
 
 	$out['consultation_tel'] = array(
@@ -2868,6 +3743,7 @@ function tolstenko_save_block_defaults_from_request() {
 	}
 
 	$out['solution'] = array(
+		'subtitle'      => tolstenko_kses_html( $raw['solution']['subtitle'] ?? '' ),
 		'title'         => tolstenko_kses_html( $raw['solution']['title'] ?? '' ),
 		'text'          => tolstenko_kses_html( $raw['solution']['text'] ?? '' ),
 		'items'         => array(),
@@ -3021,6 +3897,7 @@ function tolstenko_save_block_defaults_from_request() {
 	}
 
 	$out['partners'] = array(
+		'subtitle' => tolstenko_kses_html( $raw['partners']['subtitle'] ?? '' ),
 		'title' => tolstenko_kses_html( $raw['partners']['title'] ?? ''  ),
 		'text'  => tolstenko_kses_html( $raw['partners']['text'] ?? ''  ),
 		'items' => array(),
@@ -3043,6 +3920,7 @@ function tolstenko_save_block_defaults_from_request() {
 	}
 
 	$out['strategy'] = array(
+		'section_subtitle' => tolstenko_kses_html( $raw['strategy']['section_subtitle'] ?? '' ),
 		'title'          => tolstenko_kses_html( $raw['strategy']['title'] ?? ''  ),
 		'subtitle'       => tolstenko_kses_html( $raw['strategy']['subtitle'] ?? ''  ),
 		'text'           => tolstenko_kses_html( $raw['strategy']['text'] ?? ''  ),
@@ -3068,6 +3946,7 @@ function tolstenko_save_block_defaults_from_request() {
 	}
 
 	$out['team_cards'] = array(
+		'subtitle' => tolstenko_kses_html( $raw['team_cards']['subtitle'] ?? '' ),
 		'title' => tolstenko_kses_html( $raw['team_cards']['title'] ?? ''  ),
 		'text'  => tolstenko_kses_html( $raw['team_cards']['text'] ?? ''  ),
 		'items' => array(),
@@ -3169,9 +4048,33 @@ function tolstenko_save_block_defaults_from_request() {
 		}
 	}
 
+	$out['too_long'] = array(
+		'subtitle' => tolstenko_kses_html( $raw['too_long']['subtitle'] ?? '' ),
+		'title'    => tolstenko_kses_html( $raw['too_long']['title'] ?? '' ),
+		'text'     => tolstenko_kses_html( $raw['too_long']['text'] ?? '' ),
+		'items'    => array(),
+	);
+	if ( isset( $raw['too_long']['items'] ) && is_array( $raw['too_long']['items'] ) ) {
+		foreach ( $raw['too_long']['items'] as $it ) {
+			if ( ! is_array( $it ) ) {
+				continue;
+			}
+			$row = array(
+				'label' => tolstenko_kses_html( $it['label'] ?? '' ),
+				'title' => tolstenko_kses_html( $it['title'] ?? '' ),
+				'text'  => tolstenko_kses_html( $it['text'] ?? '' ),
+			);
+			if ( $row['label'] === '' && $row['title'] === '' && $row['text'] === '' ) {
+				continue;
+			}
+			$out['too_long']['items'][] = $row;
+		}
+	}
+
 	$out['result'] = array(
 		'subtitle' => tolstenko_kses_html( $raw['result']['subtitle'] ?? '' ),
 		'title'    => tolstenko_kses_html( $raw['result']['title'] ?? '' ),
+		'text'     => tolstenko_kses_html( $raw['result']['text'] ?? '' ),
 		'items'    => array(),
 	);
 	if ( isset( $raw['result']['items'] ) && is_array( $raw['result']['items'] ) ) {
@@ -3191,7 +4094,105 @@ function tolstenko_save_block_defaults_from_request() {
 		}
 	}
 
+	$out['promotion'] = array(
+		'subtitle'    => tolstenko_kses_html( $raw['promotion']['subtitle'] ?? '' ),
+		'title'       => tolstenko_kses_html( $raw['promotion']['title'] ?? '' ),
+		'text'        => tolstenko_kses_html( $raw['promotion']['text'] ?? '' ),
+		'micro_title' => tolstenko_kses_html( $raw['promotion']['micro_title'] ?? '' ),
+		'items'       => array(),
+		'list'        => array(),
+	);
+	if ( isset( $raw['promotion']['items'] ) && is_array( $raw['promotion']['items'] ) ) {
+		foreach ( $raw['promotion']['items'] as $it ) {
+			if ( ! is_array( $it ) ) {
+				continue;
+			}
+			$row = array(
+				'ico'   => isset( $it['ico'] ) ? (int) $it['ico'] : 0,
+				'title' => tolstenko_kses_html( $it['title'] ?? '' ),
+				'text'  => tolstenko_kses_html( $it['text'] ?? '' ),
+			);
+			if ( ! $row['ico'] && $row['title'] === '' && $row['text'] === '' ) {
+				continue;
+			}
+			$out['promotion']['items'][] = $row;
+		}
+	}
+	if ( isset( $raw['promotion']['list'] ) && is_array( $raw['promotion']['list'] ) ) {
+		foreach ( $raw['promotion']['list'] as $it ) {
+			$it = trim( is_array( $it ) ? (string) ( $it['text'] ?? '' ) : (string) $it );
+			if ( $it !== '' ) {
+				$out['promotion']['list'][] = sanitize_text_field( $it );
+			}
+		}
+	}
+
+	$out['pricing'] = array(
+		'subtitle' => tolstenko_kses_html( $raw['pricing']['subtitle'] ?? '' ),
+		'title'    => tolstenko_kses_html( $raw['pricing']['title'] ?? '' ),
+		'text'     => tolstenko_kses_html( $raw['pricing']['text'] ?? '' ),
+		'items'    => array(),
+	);
+	if ( isset( $raw['pricing']['items'] ) && is_array( $raw['pricing']['items'] ) ) {
+		foreach ( $raw['pricing']['items'] as $it ) {
+			if ( ! is_array( $it ) ) {
+				continue;
+			}
+			$list = array();
+			if ( isset( $it['list'] ) && is_array( $it['list'] ) ) {
+				foreach ( $it['list'] as $li ) {
+					$li = trim( is_array( $li ) ? (string) ( $li['text'] ?? '' ) : (string) $li );
+					if ( $li !== '' ) {
+						$list[] = sanitize_text_field( $li );
+					}
+				}
+			}
+			$row = array(
+				'name'     => sanitize_text_field( $it['name'] ?? '' ),
+				'for'      => sanitize_textarea_field( $it['for'] ?? '' ),
+				'price'    => tolstenko_kses_html( $it['price'] ?? '' ),
+				'note'     => sanitize_text_field( $it['note'] ?? '' ),
+				'badge'    => sanitize_text_field( $it['badge'] ?? '' ),
+				'btn_text' => sanitize_text_field( $it['btn_text'] ?? '' ),
+				'btn_url'  => esc_url_raw( $it['btn_url'] ?? '' ),
+				'list'     => $list,
+			);
+			if ( $row['name'] === '' && $row['for'] === '' && $row['price'] === '' && $row['note'] === '' && $row['badge'] === '' && $row['btn_text'] === '' && empty( $row['list'] ) ) {
+				continue;
+			}
+			$out['pricing']['items'][] = $row;
+		}
+	}
+
+	$nte_btn_url = trim( (string) ( $raw['not_the_end']['btn_url'] ?? '' ) );
+	if ( $nte_btn_url !== '' && '#' === $nte_btn_url[0] ) {
+		$nte_btn_url = sanitize_text_field( $nte_btn_url );
+	} else {
+		$nte_btn_url = esc_url_raw( $nte_btn_url );
+	}
+
+	$out['not_the_end'] = array(
+		'title'    => tolstenko_kses_html( $raw['not_the_end']['title'] ?? '' ),
+		'text'     => tolstenko_kses_html( $raw['not_the_end']['text'] ?? '' ),
+		'icon'     => isset( $raw['not_the_end']['icon'] ) ? (int) $raw['not_the_end']['icon'] : 0,
+		'btn_text' => sanitize_text_field( $raw['not_the_end']['btn_text'] ?? '' ),
+		'btn_url'  => $nte_btn_url,
+		'avatars'  => array(),
+	);
+	if ( isset( $raw['not_the_end']['avatars'] ) && is_array( $raw['not_the_end']['avatars'] ) ) {
+		foreach ( $raw['not_the_end']['avatars'] as $it ) {
+			$img_id = 0;
+			if ( is_array( $it ) ) {
+				$img_id = isset( $it['image'] ) ? (int) $it['image'] : ( isset( $it['id'] ) ? (int) $it['id'] : 0 );
+			} elseif ( is_numeric( $it ) ) {
+				$img_id = (int) $it;
+			}
+			$out['not_the_end']['avatars'][] = array( 'image' => $img_id );
+		}
+	}
+
 	$out['faq'] = array(
+		'subtitle'     => tolstenko_kses_html( $raw['faq']['subtitle'] ?? '' ),
 		'title'        => tolstenko_kses_html( $raw['faq']['title'] ?? ''  ),
 		'text'         => tolstenko_kses_html( $raw['faq']['text'] ?? ''  ),
 		'form_title'   => tolstenko_kses_html( $raw['faq']['form_title'] ?? ''  ),

@@ -17,6 +17,11 @@ if ( ! is_array( $defaults ) ) {
 	$defaults = array();
 }
 
+$subtitle = function_exists( 'tolstenko_block_section_subtitle' )
+	? tolstenko_block_section_subtitle( $block_attrs, $defaults, 'block_case_section_subtitle', 'subtitle' )
+	: '';
+
+
 $title = '';
 if ( ! empty( $block_attrs['block_case_section_title'] ) ) {
 	$title = (string) $block_attrs['block_case_section_title'];
@@ -42,28 +47,30 @@ if ( $posts_per_page === 0 ) {
 	$posts_per_page = 4;
 }
 
+// Выбранные в редакторе кейсы (пусто = все по фильтру/лимиту).
+$post_ids = array();
+if ( ! empty( $block_attrs['block_case_section_ids'] ) && is_array( $block_attrs['block_case_section_ids'] ) ) {
+	foreach ( $block_attrs['block_case_section_ids'] as $id ) {
+		$id = (int) $id;
+		if ( $id > 0 ) {
+			$post_ids[] = $id;
+		}
+	}
+	$post_ids = array_values( array_unique( $post_ids ) );
+} elseif ( ! empty( $defaults['ids'] ) ) {
+	$post_ids = function_exists( 'tolstenko_sanitize_ids' )
+		? tolstenko_sanitize_ids( $defaults['ids'] )
+		: array_values( array_unique( array_filter( array_map( 'intval', (array) $defaults['ids'] ) ) ) );
+}
+
 $section_id = 'cases_' . wp_unique_id();
 $taxonomy   = 'case_cat';
 $post_type  = 'case';
 $card       = 'case';
 
-$all_categories = taxonomy_exists( $taxonomy )
-	? get_terms(
-		array(
-			'taxonomy'   => $taxonomy,
-			'hide_empty' => false,
-		)
-	)
+$categories_with_posts = function_exists( 'tolstenko_get_filter_top_level_terms' )
+	? tolstenko_get_filter_top_level_terms( $taxonomy )
 	: array();
-
-$categories_with_posts = array();
-if ( ! is_wp_error( $all_categories ) && is_array( $all_categories ) ) {
-	foreach ( $all_categories as $cat ) {
-		if ( $cat instanceof WP_Term && (int) $cat->count > 0 ) {
-			$categories_with_posts[] = $cat;
-		}
-	}
-}
 
 $active_term = function_exists( 'tolstenko_get_filter_active_term_slug' )
 	? tolstenko_get_filter_active_term_slug( $taxonomy )
@@ -80,9 +87,33 @@ $items_html = function_exists( 'tolstenko_render_filtered_posts_html' )
 			'term'           => $active_term,
 			'posts_per_page' => $posts_per_page,
 			'card'           => $card,
+			'post_ids'       => $post_ids,
 		)
 	)
 	: '';
+
+// Режим кастомных карточек (чекбокс «пост-селект» выключен в дефолтах).
+$use_post_select = ! isset( $defaults['use_post_select'] ) || ! empty( $defaults['use_post_select'] );
+$custom_cards    = ( ! $use_post_select && ! empty( $defaults['custom_cards'] ) && is_array( $defaults['custom_cards'] ) )
+	? $defaults['custom_cards']
+	: array();
+
+if ( $custom_cards && function_exists( 'tolstenko_get_case_custom_card_data' ) ) {
+	$cards_html = '';
+	foreach ( $custom_cards as $custom_card ) {
+		if ( ! is_array( $custom_card ) ) {
+			continue;
+		}
+		set_query_var( 'tolstenko_case_post', null );
+		set_query_var( 'tolstenko_case_card_override', tolstenko_get_case_custom_card_data( $custom_card ) );
+		set_query_var( 'tolstenko_case_card_class', 'case-section__item case-card fade-in-element splide__slide swiper-slide' );
+		ob_start();
+		get_template_part( 'template-parts/blocks/case-card' );
+		$cards_html .= (string) ob_get_clean();
+	}
+	set_query_var( 'tolstenko_case_card_override', null );
+	$items_html = $cards_html;
+}
 
 if ( $title === '' && $text === '' && $items_html === '' && empty( $categories_with_posts ) ) {
 	return;
@@ -96,9 +127,13 @@ if ( $title === '' && $text === '' && $items_html === '' && empty( $categories_w
 	data-post-type="<?php echo esc_attr( $post_type ); ?>"
 	data-posts-per-page="<?php echo esc_attr( (string) $posts_per_page ); ?>"
 	data-card="<?php echo esc_attr( $card ); ?>"
+	data-post-ids="<?php echo esc_attr( implode( ',', $post_ids ) ); ?>"
 >
 	<div class="container">
 		<div class="case-section__top section-top">
+			<?php if ( $subtitle !== '' ) : ?>
+				<p class="section-subtitle"><?php echo tolstenko_kses_html( $subtitle ); ?></p>
+			<?php endif; ?>
 			<?php if ( $title !== '' ) : ?>
 				<<?php echo esc_attr( $title_tag ); ?> class="case-section__title h2"><?php echo tolstenko_kses_html( $title ); ?></<?php echo esc_attr( $title_tag ); ?>>
 			<?php endif; ?>
@@ -107,34 +142,37 @@ if ( $title === '' && $text === '' && $items_html === '' && empty( $categories_w
 			<?php endif; ?>
 		</div>
 
-		<?php if ( ! empty( $categories_with_posts ) ) : ?>
-			<div class="case-section__filter filter">
-				<div class="filter__form">
-					<label class="filter__radio">
-						<input
-							type="radio"
-							name="<?php echo esc_attr( $section_id ); ?>_category"
-							value=""
-							data-section-id="<?php echo esc_attr( $section_id ); ?>"
-							class="tolstenko-filter-radio"
-							<?php checked( $active_term, '' ); ?>
-						>
-						<span class="filter__label"><?php esc_html_e( 'Все кейсы', 'tolstenko-theme' ); ?></span>
-					</label>
-					<?php foreach ( $categories_with_posts as $cat ) : ?>
-						<label class="filter__radio">
+		<?php if ( ! $custom_cards && ! empty( $categories_with_posts ) ) : ?>
+			<div class="case-section__filter filter filter--slider">
+				<div class="filter__form swiper">
+					<div class="swiper-wrapper">
+						<label class="filter__radio swiper-slide">
 							<input
 								type="radio"
 								name="<?php echo esc_attr( $section_id ); ?>_category"
-								value="<?php echo esc_attr( $cat->slug ); ?>"
+								value=""
 								data-section-id="<?php echo esc_attr( $section_id ); ?>"
 								class="tolstenko-filter-radio"
-								<?php checked( $active_term, $cat->slug ); ?>
+								<?php checked( $active_term, '' ); ?>
 							>
-							<span class="filter__label"><?php echo esc_html( $cat->name ); ?></span>
+							<span class="filter__label"><?php esc_html_e( 'Все кейсы', 'tolstenko-theme' ); ?></span>
 						</label>
-					<?php endforeach; ?>
+						<?php foreach ( $categories_with_posts as $cat ) : ?>
+							<label class="filter__radio swiper-slide">
+								<input
+									type="radio"
+									name="<?php echo esc_attr( $section_id ); ?>_category"
+									value="<?php echo esc_attr( $cat->slug ); ?>"
+									data-section-id="<?php echo esc_attr( $section_id ); ?>"
+									class="tolstenko-filter-radio"
+									<?php checked( $active_term, $cat->slug ); ?>
+								>
+								<span class="filter__label"><?php echo esc_html( $cat->name ); ?></span>
+							</label>
+						<?php endforeach; ?>
+					</div>
 				</div>
+				<?php get_template_part( 'template-parts/filter-arrows' ); ?>
 			</div>
 		<?php endif; ?>
 
@@ -177,4 +215,5 @@ if ( $title === '' && $text === '' && $items_html === '' && empty( $categories_w
 <?php
 set_query_var( 'tolstenko_case_post', null );
 set_query_var( 'tolstenko_case_card_class', '' );
+set_query_var( 'tolstenko_case_card_override', null );
 ?>

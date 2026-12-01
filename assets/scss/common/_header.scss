@@ -4,7 +4,7 @@
   width: 100vw;
   left: 0;
   top: 0;
-  transition: all .3s linear;
+  transition: all 0.3s linear;
   @media (min-width: $desk) {
   }
   @media (min-width: $desk_large) {
@@ -15,11 +15,12 @@
     position: relative;
     padding: vw(5px, $mobile) vw(16px, $mobile);
     background-color: var(--black-color);
-    transition: all .3s linear;
+    transition: all 0.3s linear;
     max-height: 200px;
     @media (min-width: $desk) {
       display: flex;
       padding: vw(5px, $desktop) 0;
+      z-index: 16;
     }
     @media (min-width: $desk_large) {
       padding: vw(5px, $desktop_large) 0;
@@ -27,7 +28,6 @@
     .container {
       display: flex;
       align-items: center;
-      
     }
   }
   &__location {
@@ -43,7 +43,7 @@
     }
 
     svg {
-      transition: all .3s linear;
+      transition: all 0.3s linear;
       display: block;
       max-width: vw(15px, $mobile);
       min-width: vw(15px, $mobile);
@@ -92,6 +92,7 @@
     width: 100%;
     display: block;
     border-top: 1px solid var(--gray-20-color);
+    transition: all 0.3s linear;
     @media (min-width: $desk) {
       width: auto;
       border: 0;
@@ -114,7 +115,7 @@
     display: inline-block;
     width: 100%;
     padding: vw(15px, $mobile) vw(16px, $mobile);
-    transition: all .3s linear;
+    transition: all 0.3s linear;
     @media (min-width: $desk) {
       padding: 0;
     }
@@ -122,11 +123,69 @@
       padding: 0;
     }
     @media (any-hover: hover) {
-      transition: all .3s linear;
+      transition: all 0.3s linear;
       &:hover {
         color: var(--brand-accent-yellow-color);
       }
     }
+  }
+  &__menu-list .menu-item:has(+ .menu-item-has-children) {
+    // display: flex;
+
+    @media (min-width: $desk) {
+      display: none !important;
+    }
+    @media (min-width: $desk_large) {
+      display: none !important;
+    }
+  }
+  &__menu-list .menu-item-has-children {
+    // display: flex;
+
+    @media (min-width: $desk) {
+      display: none !important;
+    }
+    @media (min-width: $desk_large) {
+      display: none !important;
+    }
+  }
+  &__menu-list .menu-item-has-children > a {
+    position: relative;
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: 0;
+      width: vw(14px, $mobile);
+      height: 2px;
+      border-radius: 5px;
+      background-color: var(--white-color);
+      transition: all 0.3s linear;
+    }
+    &::after {
+      right: 15px;
+      transform: translate(-10%, -50%) rotate(-45deg);
+    }
+    &::before {
+      right: 15px;
+      transform: translate(-75%, -50%) rotate(45deg);
+    }
+  }
+  &__menu-list .menu-item-has-children.open > a {
+    &::after {
+      transform: translate(-10%, -50%) rotate(45deg);
+    }
+    &::before {
+      transform: translate(-75%, -50%) rotate(-45deg);
+    }
+  }
+  &__menu-list .menu-item-has-children:not(.open) .sub-menu .menu-item,
+  &__menu-list .menu-item-has-children:not(.open) .sub-menu .menu-item a {
+    padding-top: 0;
+    padding-bottom: 0;
+    line-height: 0;
+    opacity: 0;
   }
   &__menu-services {
     display: none;
@@ -174,7 +233,7 @@
     display: inline-block;
     width: 100%;
     padding: vw(15px, $mobile) vw(16px, $mobile);
-    transition: all .3s linear;
+    transition: all 0.3s linear;
     text-transform: uppercase;
     color: var(--white-color);
     @media (min-width: $desk) {
@@ -184,7 +243,7 @@
       padding: vw(2px, $desktop_large);
     }
     @media (any-hover: hover) {
-      transition: all .3s linear;
+      transition: all 0.3s linear;
       &:hover {
         color: var(--brand-accent-yellow-color);
       }
@@ -223,34 +282,34 @@
     color: var(--gray-45-color);
     border: 1px solid var(--gray-15-color);
     @media (min-width: $desk) {
-        max-width: vw(35px, $desktop);
-        min-width: vw(35px, $desktop);
-        height: vw(30px, $desktop);
+      max-width: vw(35px, $desktop);
+      min-width: vw(35px, $desktop);
+      height: vw(30px, $desktop);
     }
     @media (min-width: $desk_large) {
-        max-width: vw(35px, $desktop_large);
-        min-width: vw(35px, $desktop_large);
-        height: vw(30px, $desktop_large);
+      max-width: vw(35px, $desktop_large);
+      min-width: vw(35px, $desktop_large);
+      height: vw(30px, $desktop_large);
     }
     &--tel {
       max-width: vw(135px, $mobile);
       min-width: vw(135px, $mobile);
       width: 100%;
       @media (min-width: $desk) {
-          max-width: vw(135px, $desktop);
-          min-width: vw(135px, $desktop);
-          font-weight: 400;
-          line-height: 0.833;
-          letter-spacing: 0%;
-          font-size: vw(12px, $desktop);
+        max-width: vw(135px, $desktop);
+        min-width: vw(135px, $desktop);
+        font-weight: 400;
+        line-height: 0.833;
+        letter-spacing: 0%;
+        font-size: vw(12px, $desktop);
       }
       @media (min-width: $desk_large) {
-          max-width: vw(135px, $desktop_large);
-          min-width: vw(135px, $desktop_large);
-          font-weight: 400;
-          line-height: 0.833;
-          letter-spacing: 0%;
-          font-size: vw(12px, $desktop_large);
+        max-width: vw(135px, $desktop_large);
+        min-width: vw(135px, $desktop_large);
+        font-weight: 400;
+        line-height: 0.833;
+        letter-spacing: 0%;
+        font-size: vw(12px, $desktop_large);
       }
     }
     svg,
@@ -260,7 +319,7 @@
       height: auto;
       aspect-ratio: 1/1;
       object-fit: contain;
-      transition: all .3s linear;
+      transition: all 0.3s linear;
       @media (min-width: $desk) {
         max-width: vw(20px, $desktop);
         min-width: vw(20px, $desktop);
@@ -274,7 +333,7 @@
       fill: var(--gray-45-color);
     }
     @media (any-hover: hover) {
-      transition: all .3s linear;
+      transition: all 0.3s linear;
       &:hover {
         color: var(--black-color);
         border-color: var(--white-color);
@@ -295,7 +354,7 @@
     opacity: 0;
     pointer-events: none;
     background-color: transparent;
-    transition: all .2s linear;
+    transition: all 0.2s linear;
     backdrop-filter: blur(5px);
     @media (min-width: $desk) {
       display: none;
@@ -310,7 +369,7 @@
     height: auto;
     aspect-ratio: 1/1;
     fill: var(--gray-45-color);
-    transition: all .3s linear;
+    transition: all 0.3s linear;
   }
   &__mobile-close::before,
   &__mobile-close::after {
@@ -322,7 +381,7 @@
     height: vw(2px, $mobile);
     border-radius: vw(20px, $mobile);
     background-color: var(--white-color);
-    transition: all .3s linear;
+    transition: all 0.3s linear;
   }
   &__mobile-close::before {
     transform: translate(-50%, -50%) rotate(-45deg);
@@ -341,7 +400,6 @@
     color: var(--gray-90-color);
 
     .header {
-
       &__location {
         padding: vw(4px, $mobile) vw(16px, $mobile);
         color: var(--white-color);
@@ -350,7 +408,7 @@
         font-weight: 500;
         line-height: 1.25;
         letter-spacing: -3%;
-    
+
         svg {
           max-width: vw(17px, $mobile);
           min-width: vw(17px, $mobile);
@@ -372,16 +430,17 @@
         padding-left: vw(16px, $mobile);
       }
     }
-    .header__menu-list  {
+    .header__menu-list + .header__menu-list {
       margin-bottom: vw(35px, $mobile);
     }
-
   }
   &__bottom {
     padding: vw(20px, $mobile) vw(16px, $mobile);
     background-color: var(--gray-10-color);
     box-shadow: 0 0 2px 0 #ffffff44;
     @media (min-width: $desk) {
+      position: relative;
+      z-index: 16;
       padding: vw(15px, $desktop) 0;
     }
     @media (min-width: $desk_large) {
@@ -458,20 +517,20 @@
       min-width: vw(135px, $mobile);
       width: 100%;
       @media (min-width: $desk) {
-          max-width: vw(135px, $desktop);
-          min-width: vw(135px, $desktop);
-          font-weight: 400;
-          line-height: 0.833;
-          letter-spacing: 0%;
-          font-size: vw(12px, $desktop);
+        max-width: vw(135px, $desktop);
+        min-width: vw(135px, $desktop);
+        font-weight: 400;
+        line-height: 0.833;
+        letter-spacing: 0%;
+        font-size: vw(12px, $desktop);
       }
       @media (min-width: $desk_large) {
-          max-width: vw(135px, $desktop_large);
-          min-width: vw(135px, $desktop_large);
-          font-weight: 400;
-          line-height: 0.833;
-          letter-spacing: 0%;
-          font-size: vw(12px, $desktop_large);
+        max-width: vw(135px, $desktop_large);
+        min-width: vw(135px, $desktop_large);
+        font-weight: 400;
+        line-height: 0.833;
+        letter-spacing: 0%;
+        font-size: vw(12px, $desktop_large);
       }
     }
     svg {
@@ -480,7 +539,7 @@
       height: auto;
       aspect-ratio: 1/1;
       fill: var(--gray-50-color);
-      transition: all .3s linear;
+      transition: all 0.3s linear;
       @media (min-width: $desk) {
         max-width: vw(20px, $desktop);
         min-width: vw(20px, $desktop);
@@ -491,7 +550,7 @@
       }
     }
     @media (any-hover: hover) {
-      transition: all .3s linear;
+      transition: all 0.3s linear;
       &:hover {
         color: var(--black-color);
         border-color: var(--white-color);
@@ -505,30 +564,32 @@
     display: flex;
     align-items: center;
     grid-gap: vw(5px, $mobile);
-    
+
     @media (min-width: $desk) {
       display: flex;
       grid-gap: vw(5px, $desktop);
       width: 100%;
       padding: vw(5px, $desktop);
       border-radius: vw(50px, $desktop);
-      background-color: rgba(#0d0d0d, .5);
+      background-color: rgba(#0d0d0d, 0.5);
     }
     @media (min-width: $desk_large) {
       display: flex;
       width: 100%;
       padding: vw(5px, $desktop_large);
       border-radius: vw(50px, $desktop_large);
-      background-color: rgba(#0d0d0d, .5);
+      background-color: rgba(#0d0d0d, 0.5);
     }
   }
-  // Правая часть бара: поиск + меню + заявка. Форма поиска раскрывается только здесь.
   &__bottom-tools {
     display: flex;
     align-items: center;
     grid-gap: vw(5px, $mobile);
     position: relative;
     overflow: hidden;
+    @media (min-width: $desk) {
+      overflow: visible;
+    }
     flex: 1 1 auto;
     min-width: 0;
     @media (min-width: $desk) {
@@ -544,7 +605,6 @@
       }
     }
   }
-  // Поиск сразу после «услуги»; .active — на всю ширину .header__bottom-tools
   &__search {
     display: none;
     position: static;
@@ -640,7 +700,7 @@
   }
   &__bottom-service {
     display: none;
-    
+
     @media (min-width: $desk) {
       display: flex;
       flex: 0 0 auto;
@@ -653,6 +713,109 @@
       padding: vw(10px, $desktop_large) vw(20px, $desktop_large);
       max-width: vw(122px, $desktop_large);
       border-radius: vw(60px, $desktop_large);
+    }
+  }
+  
+  &__tg {
+    position: relative;
+    display: none;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: transparent;
+    // border: 2px solid var(--gray-25-color);
+    cursor: pointer;
+    transition: background .35s ease, color .35s ease, border-color .35s ease;
+    @media (min-width: $desk) {
+      display: inline-flex;
+      width: vw(40px, $desktop);
+      height: vw(40px, $desktop);
+    }
+    @media (min-width: $desk_large) {
+      width: vw(40px, $desktop_large);
+      height: vw(40px, $desktop_large);
+    }
+    
+    &:hover {
+      // color: var(--brand-accent-yellow-color);
+      // border-color: transparent;
+    }
+  }
+  &__tg-list {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    pointer-events: none;
+    transition: opacity .35s ease, transform .35s ease, visibility .35s, border-color .35s, background-color .35s, max-height .35s ease;
+    border: 2px solid var(--gray-25-color);
+    border-radius: 20px;
+    background-color: transparent;
+    @media (min-width: $desk) {
+      display: inline-flex;
+      max-height: vw(40px, $desktop);
+      max-width: vw(40px, $desktop);
+      min-width: vw(40px, $desktop);
+      // padding: vw(2px, $desktop) 0;
+      gap: vw(8px, $desktop);
+      border-radius: vw(20px, $desktop);
+    }
+    @media (min-width: $desk_large) {
+      max-height: vw(40px, $desktop_large);
+      max-width: vw(40px, $desktop_large);
+      min-width: vw(40px, $desktop_large);
+      // padding: vw(2px, $desktop_large) 0;
+      gap: vw(8px, $desktop_large);
+      border-radius: vw(20px, $desktop_large);
+    }
+  }
+  &__tg:hover > .header__tg-list,
+  &__tg:focus-within > .header__tg-list {
+    height: min-content;
+    pointer-events: auto;
+    border-color: var(--brand-accent-yellow-color);
+    background-color: var(--gray-15-color);
+    @media (min-width: $desk) {
+      max-height: vw(220px, $desktop);
+    }
+    @media (min-width: $desk_large) {
+      max-height: vw(220px, $desktop_large);
+    }
+  }
+  &__tg-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+    @media (min-width: $desk) {
+      width: vw(40px, $desktop);
+      height: vw(40px, $desktop);
+    }
+    @media (min-width: $desk_large) {
+      width: vw(40px, $desktop_large);
+      height: vw(40px, $desktop_large);
+    }
+  }
+  &__tg-item:hover svg {
+    fill: var(--brand-accent-yellow-color);
+  }
+  &__tg-item svg {
+    height: auto;
+    aspect-ratio: 1/1;
+    fill: var(--gray-45-color);
+    @media (min-width: $desk) {
+      max-width: vw(20px, $desktop);
+      min-width: vw(20px, $desktop);
+    }
+    @media (min-width: $desk_large) {
+      max-width: vw(20px, $desktop_large);
+      min-width: vw(20px, $desktop_large);
     }
   }
 
@@ -702,7 +865,7 @@
       height: auto;
       aspect-ratio: 1/1;
       stroke: var(--white-color);
-      transition: all .3s linear;
+      transition: all 0.3s linear;
       @media (min-width: $desk) {
         max-width: vw(20px, $desktop);
         min-width: vw(20px, $desktop);
@@ -713,7 +876,7 @@
       }
     }
     @media (any-hover: hover) {
-      transition: all .3s linear;
+      transition: all 0.3s linear;
       &:hover {
         color: var(--black-color);
         background-color: var(--white-color);
@@ -747,7 +910,7 @@
     height: vw(2px, $mobile);
     border-radius: vw(20px, $mobile);
     background-color: var(--white-color);
-    transition: all .3s linear;
+    transition: all 0.3s linear;
     @media (min-width: $desk) {
     }
     @media (min-width: $desk_large) {
@@ -776,7 +939,7 @@
         height: 100vh;
         opacity: 1;
         left: 0;
-        background-color: rgba(#000000, .65);
+        background-color: rgba(#000000, 0.65);
         @media (min-width: $desk) {
           display: none;
         }
@@ -795,11 +958,13 @@
       padding-bottom: 0;
       overflow: hidden;
     }
-    &:not(.active) .header__bottom-tools .header__bottom-btn:not(.header__bottom-btn--tel) {
-      display: none;
-      @media (min-width: $desk_large) {
-        display: flex;
-      }
+    &:not(.active)
+      .header__bottom-tools
+      .header__bottom-btn:not(.header__bottom-btn--tel) {
+      // display: none;
+      // @media (min-width: $desk) {
+      //   display: flex;
+      // }
     }
   }
 }

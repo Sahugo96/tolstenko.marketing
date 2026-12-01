@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action( 'add_meta_boxes', 'tolstenko_blog_sliders_add_metabox' );
 add_action( 'save_post_blog', 'tolstenko_blog_sliders_save_metabox', 10, 2 );
 add_action( 'save_post_actions', 'tolstenko_blog_sliders_save_metabox', 10, 2 );
-add_action( 'save_post_case', 'tolstenko_blog_sliders_save_metabox', 10, 2 );
+
 
 /**
  * @param mixed $raw Raw IDs.
@@ -120,9 +120,7 @@ function tolstenko_blog_sliders_add_metabox() {
 	foreach ( $types as $pt ) {
 		$title = ( $pt === 'actions' )
 			? __( 'Слайдеры под акцией', 'tolstenko-theme' )
-			: ( $pt === 'case'
-				? __( 'Слайдеры под кейсом', 'tolstenko-theme' )
-				: __( 'Слайдеры под статьёй', 'tolstenko-theme' ) );
+			: __( 'Слайдеры под статьёй', 'tolstenko-theme' );
 		add_meta_box(
 			'tolstenko_blog_sliders',
 			$title,

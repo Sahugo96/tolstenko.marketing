@@ -39,6 +39,9 @@
 @import './modules/filter'; // - +
 @import './modules/anim'; // - +
 @import './modules/blog-section'; // - +
+@import './modules/warnings';
+@import './modules/pros-cons';
+@import './modules/define';
 @import './modules/seo-section'; // - +
 @import './modules/service-section'; // - +
 @import './modules/case-section'; // - +
@@ -68,12 +71,18 @@
 @import './pages/front/sections/faq'; // + +
 @import './pages/front/sections/doubts'; // + +
 @import './pages/front/sections/familiar'; // + +
+@import './pages/front/sections/too-long'; // + +
 @import './pages/front/sections/result'; // + +
+@import './pages/front/sections/promotion'; // + +
+@import './pages/front/sections/pricing'; // + +
+@import './pages/front/sections/not-the-end'; // + +
 @import './pages/front/sections/reviews'; // + +
 @import './pages/front/sections/consultation-free'; // + +
 
 
 
+
+@import './pages/search/search-results'; // + +
 
 
 @import './pages/services/sections/services'; // - +

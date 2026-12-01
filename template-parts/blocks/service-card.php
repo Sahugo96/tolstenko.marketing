@@ -9,14 +9,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $post = get_query_var( 'tolstenko_service_post' );
-if ( ! $post instanceof WP_Post || $post->post_type !== 'service' ) {
+$override = get_query_var( 'tolstenko_service_card_override', null );
+$override = is_array( $override ) ? $override : null;
+
+if ( null === $override && ( ! $post instanceof WP_Post || $post->post_type !== 'service' ) ) {
 	return;
 }
 
-$post_id = (int) $post->ID;
-$data    = function_exists( 'tolstenko_get_service_card_data' )
-	? tolstenko_get_service_card_data( $post_id )
-	: array();
+$post_id = null !== $override ? 0 : (int) $post->ID;
+if ( null !== $override ) {
+	$data = $override;
+} else {
+	$data = function_exists( 'tolstenko_get_service_card_data' )
+		? tolstenko_get_service_card_data( $post_id )
+		: array();
+}
 
 $title         = (string) ( $data['title'] ?? get_the_title( $post ) );
 $description   = (string) ( $data['description'] ?? '' );
@@ -25,14 +32,58 @@ $price_old     = (string) ( $data['price_old'] ?? '' );
 $is_hit        = ! empty( $data['is_hit'] );
 $discount      = (string) ( $data['discount'] ?? '' );
 $tag_name      = (string) ( $data['tag_name'] ?? '' );
-$link          = get_permalink( $post_id );
+$link          = (string) ( $data['link'] ?? '' );
+$btn_url       = (string) ( $data['btn_url'] ?? '' );
+if ( $btn_url === '' ) {
+	$btn_url = $link;
+}
+$image_id      = (int) ( $data['image_id'] ?? 0 );
+$image_url     = (string) ( $data['image_url'] ?? '' );
+$image_alt     = (string) ( $data['image_alt'] ?? $title );
 $extra_class   = (string) get_query_var( 'tolstenko_service_card_class', 'service-section__item service-card swiper-slide' );
-$has_thumb     = has_post_thumbnail( $post_id );
+
+if ( null === $override ) {
+	if ( $image_url === '' ) {
+		$image_url = (string) get_the_post_thumbnail_url( $post_id, 'large' );
+	}
+	if ( $image_id <= 0 ) {
+		$image_id = (int) get_post_thumbnail_id( $post_id );
+	}
+}
+$has_thumb = ( $image_url !== '' );
+
+// Проверяем ИМЕННО то, что выводит the_content() для поста карточки.
+$has_content = false;
+if ( null !== $override ) {
+	// override-карточка не привязана к записи — контента у неё нет по определению,
+	// решаем по наличию link/btn_url, как было раньше.
+	$has_content = true;
+} elseif ( $post instanceof WP_Post ) {
+	global $post;
+	$__orig = $post;
+	$post   = get_query_var( 'tolstenko_service_post' );
+	setup_postdata( $post );
+
+	ob_start();
+	the_content();
+	$__rendered = ob_get_clean();
+
+	wp_reset_postdata();
+	$post = $__orig;
+
+	$has_content = trim( $__rendered ) !== '';
+}
 ?>
 <article class="<?php echo esc_attr( $extra_class ); ?>">
-	<a class="service-card__image<?php echo $has_thumb ? '' : ' service-card__image--placeholder'; ?>" href="<?php echo esc_url( $link ); ?>">
+
+	<?php if ( $has_content ) : ?>
+		<a class="service-card__image<?php echo $has_thumb ? '' : ' service-card__image--placeholder'; ?>" href="<?php echo esc_url( $link ); ?>">
+	<?php else : ?>
+		<div class="service-card__image<?php echo $has_thumb ? '' : ' service-card__image--placeholder'; ?>">
+	<?php endif; ?>
+
 		<?php if ( $has_thumb ) : ?>
-			<?php echo get_the_post_thumbnail( $post_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core thumbnail HTML. ?>
+			<img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $image_alt ); ?>" loading="lazy">
 		<?php else : ?>
 			<?php echo tolstenko_get_card_placeholder_image_html( 'large', $title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		<?php endif; ?>
@@ -47,10 +98,20 @@ $has_thumb     = has_post_thumbnail( $post_id );
 				<span><?php echo esc_html( $discount ); ?>%</span>
 			<?php endif; ?>
 		</span>
-	</a>
+
+	<?php if ( $has_content ) : ?>
+		</a>
+	<?php else : ?>
+		</div>
+	<?php endif; ?>
 
 	<div class="service-card__wrapper">
-		<a class="service-card__title paragraph-15-15" href="<?php echo esc_url( $link ); ?>"><?php echo esc_html( $title ); ?></a>
+
+		<?php if ( $has_content ) : ?>
+			<a class="service-card__title paragraph-15-15" href="<?php echo esc_url( $link ); ?>"><?php echo esc_html( $title ); ?></a>
+		<?php else : ?>
+			<span class="service-card__title paragraph-15-15"><?php echo esc_html( $title ); ?></span>
+		<?php endif; ?>
 
 		<?php if ( $description !== '' ) : ?>
 			<div class="service-card__text line-13-15"><?php echo tolstenko_kses_html( $description ); ?></div>
@@ -73,9 +134,11 @@ $has_thumb     = has_post_thumbnail( $post_id );
 	</div>
 
 	<div class="service-card__btns">
-		<a class="service-card__btn default-btn" href="<?php echo esc_url( $link ); ?>">
-			<?php esc_html_e( 'Подробнее', 'tolstenko-theme' ); ?>
-		</a>
+		<?php if ( $has_content ) : ?>
+			<a class="service-card__btn default-btn" href="<?php echo esc_url( $btn_url ); ?>">
+				<?php esc_html_e( 'Подробнее', 'tolstenko-theme' ); ?>
+			</a>
+		<?php endif; ?>
 		<a class="service-card__btn default-btn" href="#modal">
 			<?php esc_html_e( 'Консультация', 'tolstenko-theme' ); ?>
 		</a>
