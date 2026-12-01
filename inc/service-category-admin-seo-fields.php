@@ -87,8 +87,4 @@ function tolstenko_sc_admin_save_seo_section_meta( $term_id ) {
 		return;
 	}
 	update_term_meta( $term_id, '_tolstenko_sc_seo_section', $bundle );
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 74a56b4617e2537378260d9e4393756c0acb1fe6
