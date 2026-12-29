@@ -106,7 +106,7 @@ if ( $title === '' && $text === '' && $items_html === '' ) {
 	return;
 }
 ?>
-<section class="service-section service-section--slider section" data-section-id="<?php echo esc_attr( $section_id ); ?>">
+<section id="service-section-simple" class="service-section service-section--slider section" data-section-id="<?php echo esc_attr( $section_id ); ?>">
 	<div class="container">
 		<div class="service-section__top section-top">
 			<?php if ( $subtitle !== '' ) : ?>

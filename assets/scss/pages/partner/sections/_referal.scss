@@ -2,7 +2,11 @@
   overflow: hidden;
 
   &__title {
+    text-align: center;
     color: var(--brand-accent-yellow-color);
+  }
+  &__text {
+    text-align: center;
   }
 
   &__inner {

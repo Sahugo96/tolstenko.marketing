@@ -297,6 +297,7 @@ function tolstenko_sanitize_partner_press_defaults_from_raw( $raw ) {
 	$patch['we_can'] = array(
 		'subtitle'   => tolstenko_kses_html( $raw['we_can']['subtitle'] ?? '' ),
 		'title'      => tolstenko_kses_html( $raw['we_can']['title'] ?? '' ),
+		'text'       => tolstenko_kses_html( $raw['we_can']['text'] ?? '' ),
 		'list_title' => tolstenko_kses_html( $raw['we_can']['list_title'] ?? '' ),
 		'form_title' => tolstenko_kses_html( $raw['we_can']['form_title'] ?? '' ),
 		'form_text'  => tolstenko_kses_html( $raw['we_can']['form_text'] ?? '' ),
@@ -307,7 +308,7 @@ function tolstenko_sanitize_partner_press_defaults_from_raw( $raw ) {
 		foreach ( $raw['we_can']['items'] as $it ) {
 			$it = trim( is_array( $it ) ? (string) ( $it['text'] ?? '' ) : (string) $it );
 			if ( $it !== '' ) {
-				$patch['we_can']['items'][] = sanitize_text_field( $it );
+				$patch['we_can']['items'][] = tolstenko_kses_html( $it );
 			}
 		}
 	}
@@ -315,7 +316,7 @@ function tolstenko_sanitize_partner_press_defaults_from_raw( $raw ) {
 		foreach ( $raw['we_can']['list'] as $it ) {
 			$it = trim( is_array( $it ) ? (string) ( $it['text'] ?? '' ) : (string) $it );
 			if ( $it !== '' ) {
-				$patch['we_can']['list'][] = sanitize_text_field( $it );
+				$patch['we_can']['list'][] = tolstenko_kses_html( $it );
 			}
 		}
 	}
@@ -360,6 +361,7 @@ function tolstenko_sanitize_partner_press_defaults_from_raw( $raw ) {
 	$patch['referal'] = array(
 		'subtitle'   => tolstenko_kses_html( $raw['referal']['subtitle'] ?? '' ),
 		'title'      => tolstenko_kses_html( $raw['referal']['title'] ?? '' ),
+		'text'       => tolstenko_kses_html( $raw['referal']['text'] ?? '' ),
 		'list_title' => tolstenko_kses_html( $raw['referal']['list_title'] ?? '' ),
 		'btn_text'   => sanitize_text_field( $raw['referal']['btn_text'] ?? '' ),
 		'btn_url'    => esc_url_raw( $raw['referal']['btn_url'] ?? '' ),
@@ -370,7 +372,7 @@ function tolstenko_sanitize_partner_press_defaults_from_raw( $raw ) {
 		foreach ( $raw['referal']['items'] as $it ) {
 			$it = trim( is_array( $it ) ? (string) ( $it['text'] ?? '' ) : (string) $it );
 			if ( $it !== '' ) {
-				$patch['referal']['items'][] = sanitize_text_field( $it );
+				$patch['referal']['items'][] = tolstenko_kses_html( $it );
 			}
 		}
 	}
@@ -378,7 +380,7 @@ function tolstenko_sanitize_partner_press_defaults_from_raw( $raw ) {
 		foreach ( $raw['referal']['list'] as $it ) {
 			$it = trim( is_array( $it ) ? (string) ( $it['text'] ?? '' ) : (string) $it );
 			if ( $it !== '' ) {
-				$patch['referal']['list'][] = sanitize_text_field( $it );
+				$patch['referal']['list'][] = tolstenko_kses_html( $it );
 			}
 		}
 	}
@@ -593,6 +595,7 @@ function tolstenko_render_partner_defaults_panels( $all ) {
 		<div class="tolstenko-df-panel" data-panel="referal" data-group="partner">
 			<div class="row"><input type="text" name="tolstenko_block_defaults[referal][subtitle]" value="<?php echo esc_attr( $ref['subtitle'] ?? '' ); ?>" style="width:100%" placeholder="Подзаголовок"></div>
 			<div class="row"><input type="text" name="tolstenko_block_defaults[referal][title]" value="<?php echo esc_attr( $ref['title'] ?? '' ); ?>" style="width:100%" placeholder="Заголовок"></div>
+			<div class="row"><textarea name="tolstenko_block_defaults[referal][text]" rows="3" placeholder="Текст под заголовком"><?php echo esc_textarea( $ref['text'] ?? '' ); ?></textarea></div>
 			<div class="row">
 				<div class="muted"><?php esc_html_e( 'Пункты слева', 'tolstenko-theme' ); ?></div>
 				<div data-repeater-list="referal-items">
@@ -630,6 +633,7 @@ function tolstenko_render_partner_defaults_panels( $all ) {
 		<div class="tolstenko-df-panel" data-panel="we_can" data-group="partner">
 			<div class="row"><input type="text" name="tolstenko_block_defaults[we_can][subtitle]" value="<?php echo esc_attr( $wc['subtitle'] ?? '' ); ?>" style="width:100%" placeholder="Подзаголовок"></div>
 			<div class="row"><input type="text" name="tolstenko_block_defaults[we_can][title]" value="<?php echo esc_attr( $wc['title'] ?? '' ); ?>" style="width:100%" placeholder="Заголовок"></div>
+			<div class="row"><textarea name="tolstenko_block_defaults[we_can][text]" rows="3" placeholder="Текст под заголовком"><?php echo esc_textarea( $wc['text'] ?? '' ); ?></textarea></div>
 			<div class="row">
 				<div class="muted"><?php esc_html_e( 'Пункты («мы можем»)', 'tolstenko-theme' ); ?></div>
 				<div data-repeater-list="we-can-items">

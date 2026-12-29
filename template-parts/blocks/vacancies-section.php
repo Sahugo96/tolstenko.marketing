@@ -73,7 +73,7 @@ if ( $title === '' && $text === '' && $items_html === '' && empty( $categories_w
 	return;
 }
 ?>
-<section
+<section id="vacancies-section"
 	class="vacancies-section section"
 	data-tolstenko-filter
 	data-section-id="<?php echo esc_attr( $section_id ); ?>"

@@ -71,7 +71,7 @@ if ( $title === '' && empty( $items ) ) {
 	return;
 }
 ?>
-<section class="actions section" aria-label="<?php esc_attr_e( 'Акции, бонусы, подарки', 'tolstenko-theme' ); ?>">
+<section id="actions" class="actions section" aria-label="<?php esc_attr_e( 'Акции, бонусы, подарки', 'tolstenko-theme' ); ?>">
 	<div class="container">
 		<?php if ( $title !== '' ) : ?>
 			<div class="section-top">

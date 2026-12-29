@@ -50,7 +50,7 @@ if ( ! $query->have_posts() && $title === '' && $text === '' ) {
 	return;
 }
 ?>
-<section class="actions-section section">
+<section id="actions-section" class="actions-section section">
 	<div class="container">
 		<?php if ( $title !== '' || $text !== '' ) : ?>
 			<div class="actions-section__top section-top">

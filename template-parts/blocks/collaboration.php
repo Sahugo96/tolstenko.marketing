@@ -56,7 +56,7 @@ if ( $title === '' && empty( $items ) && $img_url === '' && $btn_text === '' ) {
 	return;
 }
 ?>
-<section class="collaboration section">
+<section id="collaboration" class="collaboration section">
 	<div class="container">
 		<div class="collaboration__inner br-30">
 			<?php if ( $img_url !== '' ) : ?>

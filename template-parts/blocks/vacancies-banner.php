@@ -49,7 +49,7 @@ if ( $title === '' && $text === '' && $image_url === '' ) {
 	return;
 }
 ?>
-<section class="vacancies-banner section">
+<section id="vacancies-banner" class="vacancies-banner section">
 	<div class="container">
 		<div class="vacancies-banner__inner">
 			<?php if ( $title !== '' || $text !== '' ) : ?>

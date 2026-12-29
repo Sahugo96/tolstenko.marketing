@@ -84,7 +84,7 @@ if ( empty( $items ) && $title === '' && $text === '' ) {
 	return;
 }
 ?>
-<section class="certificates section">
+<section id="certificates" class="certificates section">
 	<div class="container">
 		<div class="certificates__inner br-30">
 			<?php if ( $title !== '' || $text !== '' ) : ?>

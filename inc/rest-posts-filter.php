@@ -555,10 +555,10 @@ function tolstenko_render_blog_archive_layout_payload( $args ) {
 	$post_type      = sanitize_key( $args['post_type'] ?? 'blog' );
 	$taxonomy       = sanitize_key( $args['taxonomy'] ?? 'blog_cat' );
 	$term           = sanitize_title( $args['term'] ?? '' );
-	$posts_per_page = isset( $args['posts_per_page'] ) ? (int) $args['posts_per_page'] : 9;
+	$posts_per_page = isset( $args['posts_per_page'] ) ? (int) $args['posts_per_page'] : 28;
 	$paged          = isset( $args['paged'] ) ? max( 1, (int) $args['paged'] ) : 1;
 	if ( $posts_per_page === 0 ) {
-		$posts_per_page = 9;
+		$posts_per_page = 28;
 	}
 
 	$post_ids = array();

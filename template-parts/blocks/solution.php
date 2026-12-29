@@ -87,7 +87,7 @@ $render_items = static function ( $rows ) use ( $list_svg ) {
 
 $has_second = ! empty( $items_second );
 ?>
-<section class="solution section">
+<section id="solution" class="solution section">
 	<div class="container">
 		<?php if ( $title !== '' || $text !== '' ) : ?>
 			<div class="solution__top section-top">

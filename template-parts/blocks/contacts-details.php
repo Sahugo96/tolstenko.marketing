@@ -74,7 +74,7 @@ if ( $form_text === '' ) {
 
 $form_sc = '[contact-form-7 id="c3a0a63" title="Контакты"]';
 ?>
-<section class="details section">
+<section id="contacts-details" class="details section">
 	<div class="container">
 		<div class="details__inner">
 			<div class="details__info br-30">

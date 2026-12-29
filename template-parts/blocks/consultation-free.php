@@ -81,7 +81,7 @@ $tg_icon    = $theme_dir . '/assets/img/telegram-icon.svg';
 $vk_icon    = $theme_dir . '/assets/img/vk-icon.svg';
 $wa_icon    = $theme_dir . '/assets/img/whatsapp-ion.svg';
 ?>
-<section class="consultation-free section"<?php echo $thanks_url ? ' data-thanks-url="' . esc_url( $thanks_url ) . '"' : ''; ?>>
+<section id="consultation-free" class="consultation-free section"<?php echo $thanks_url ? ' data-thanks-url="' . esc_url( $thanks_url ) . '"' : ''; ?>>
 	<div class="container">
 		<div class="consultation-free__inner br-30">
 			<div class="consultation-free__left">

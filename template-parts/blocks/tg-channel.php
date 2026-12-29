@@ -53,7 +53,7 @@ if ( $title === '' && $text === '' && empty( $items ) ) {
 	return;
 }
 ?>
-<section class="tg-channel section" aria-label="<?php esc_attr_e( 'Telegram-канал', 'tolstenko-theme' ); ?>">
+<section id="tg-channel" class="tg-channel section" aria-label="<?php esc_attr_e( 'Telegram-канал', 'tolstenko-theme' ); ?>">
 	<div class="container">
 		<div class="tg-channel__inner br-30">
 			<div class="tg-channel__circle" aria-hidden="true"></div>

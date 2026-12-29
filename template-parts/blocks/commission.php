@@ -76,7 +76,7 @@ $render_ico = static function ( $attachment_id ) {
 	}
 };
 ?>
-<section class="commission section">
+<section id="commission" class="commission section">
 	<div class="container">
 		<div class="commission__inner">
 			<div class="section-top">
@@ -84,10 +84,10 @@ $render_ico = static function ( $attachment_id ) {
 				<p class="section-subtitle"><?php echo tolstenko_kses_html( $subtitle ); ?></p>
 			<?php endif; ?>
 				<?php if ( $title !== '' ) : ?>
-					<<?php echo esc_attr( $title_tag ); ?> class="cases__title h2"><?php echo tolstenko_kses_html( $title ); ?></<?php echo esc_attr( $title_tag ); ?>>
+					<<?php echo esc_attr( $title_tag ); ?> class="commission__title h2"><?php echo tolstenko_kses_html( $title ); ?></<?php echo esc_attr( $title_tag ); ?>>
 				<?php endif; ?>
 				<?php if ( $text !== '' ) : ?>
-					<p class="cases__text"><?php echo tolstenko_kses_html( $text ); ?></p>
+					<p class="commission__text paragraph-15-15"><?php echo tolstenko_kses_html( $text ); ?></p>
 				<?php endif; ?>
 			</div>
 

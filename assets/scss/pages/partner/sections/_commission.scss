@@ -1,5 +1,10 @@
 .commission {
 
+  &__title,
+  &__text {
+    text-align: center;
+  }
+
   &__items {
     display: flex;
     flex-direction: column;
@@ -135,6 +140,16 @@
     }
     span {
       color: var(--white-color);
+    }
+  }
+  &__item-elem + &__item-elem {
+    align-items: center;
+    width: vw(110px, $mobile);
+    @media (min-width: $desk) {
+      width: vw(110px, $desktop);
+    }
+    @media (min-width: $desk_large) {
+      width: vw(110px, $desktop_large);
     }
   }
   &__item-title {

@@ -3267,6 +3267,10 @@ body:has(> #wpadminbar) .header {
   -webkit-box-pack: center;
       -ms-flex-pack: center;
           justify-content: center;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
   height: auto;
   aspect-ratio: 1/1;
   border-radius: 50%;
@@ -3295,14 +3299,8 @@ body:has(> #wpadminbar) .header {
 }
 @media (min-width: 992px) {
   .header__tg-item svg {
-    max-width: 1.563vw;
-    min-width: 1.563vw;
-  }
-}
-@media (min-width: 1440px) {
-  .header__tg-item svg {
-    max-width: 1.075vw;
-    min-width: 1.075vw;
+    max-width: 50%;
+    min-width: 50%;
   }
 }
 .header__modal-btn {
@@ -11340,6 +11338,9 @@ body:has(> #wpadminbar) .header {
     min-width: 1.613vw;
   }
 }
+.hero__list-text {
+  width: 100%;
+}
 .hero__bottom {
   max-width: 88.889vw;
   margin: 0 auto;
@@ -15516,6 +15517,7 @@ body:has(> #wpadminbar) .header {
 .faq__item:not(.active) .redactor li::before {
   margin: 0;
   height: 0;
+  display: none;
 }
 .faq__item:not(.active) .redactor ul, .faq__item:not(.active) .redactor ol {
   grid-gap: 0;
@@ -18873,7 +18875,11 @@ body:has(> #wpadminbar) .header {
   overflow: hidden;
 }
 .referal__title {
+  text-align: center;
   color: var(--brand-accent-yellow-color);
+}
+.referal__text {
+  text-align: center;
 }
 .referal__inner {
   padding: 12.92vw 5.168vw;
@@ -19190,6 +19196,9 @@ body:has(> #wpadminbar) .header {
     padding: 2.688vw;
   }
 }
+.we-can__title, .we-can__text {
+  text-align: center;
+}
 .we-can__wrapper {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -19414,6 +19423,9 @@ body:has(> #wpadminbar) .header {
 .we-can__item-text {
   color: var(--white-color);
 }
+.we-can__item-text span {
+  color: var(--brand-accent-yellow-color);
+}
 .we-can__right-wrapper {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -19539,6 +19551,9 @@ body:has(> #wpadminbar) .header {
     min-width: 1.613vw;
   }
 }
+.we-can__list-text span {
+  color: var(--brand-accent-yellow-color);
+}
 
 .recomendation {
   overflow: hidden;
@@ -19555,6 +19570,9 @@ body:has(> #wpadminbar) .header {
   .recomendation__inner {
     padding: 2.688vw;
   }
+}
+.recomendation__title {
+  text-align: center;
 }
 .recomendation__wrapper {
   display: -webkit-box;
@@ -19818,6 +19836,9 @@ body:has(> #wpadminbar) .header {
     min-width: 1.613vw;
   }
 }
+.commission__title, .commission__text {
+  text-align: center;
+}
 .commission__items {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -20050,6 +20071,22 @@ body:has(> #wpadminbar) .header {
 }
 .commission__item-elem span {
   color: var(--white-color);
+}
+.commission__item-elem + .commission__item-elem {
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  width: 28.424vw;
+}
+@media (min-width: 992px) {
+  .commission__item-elem + .commission__item-elem {
+    width: 8.594vw;
+  }
+}
+@media (min-width: 1440px) {
+  .commission__item-elem + .commission__item-elem {
+    width: 5.914vw;
+  }
 }
 .commission__item-title {
   font-family: "Montserrat";

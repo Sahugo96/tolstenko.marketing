@@ -139,7 +139,7 @@ if ( $title === '' && $text === '' && $items_html === '' ) {
 	return;
 }
 ?>
-<section class="blog-section blog-section--same section" data-section-id="<?php echo esc_attr( $section_id ); ?>">
+<section id="blog-section-simple" class="blog-section blog-section--same section" data-section-id="<?php echo esc_attr( $section_id ); ?>">
 	<div class="container">
 		<div class="blog-section__top section-top">
 			<?php if ( $subtitle !== '' ) : ?>

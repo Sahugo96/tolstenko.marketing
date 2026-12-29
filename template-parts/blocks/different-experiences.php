@@ -64,7 +64,7 @@ if ( $title === '' && $text === '' && empty( $items ) ) {
 	return;
 }
 ?>
-<section class="different-experiences section">
+<section id="different-experiences" class="different-experiences section">
 	<div class="container">
 		<div class="different-experiences__inner br-30">
 			<div class="different-experiences__top">

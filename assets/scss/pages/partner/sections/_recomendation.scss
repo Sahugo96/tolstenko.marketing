@@ -10,6 +10,9 @@
       padding: vw(50px, $desktop_large);
     }
   }
+  &__title {
+    text-align: center;
+  }
   &__wrapper {
     display: flex;
     flex-direction: column;

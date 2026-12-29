@@ -41,7 +41,7 @@ if ( empty( $items ) && $btn_text === '' ) {
 	return;
 }
 ?>
-<section class="free-audit section">
+<section id="free-audit" class="free-audit section">
 	<div class="free-audit__inner">
 		<?php foreach ( $items as $text ) : ?>
 			<div class="free-audit__item line-13-15">

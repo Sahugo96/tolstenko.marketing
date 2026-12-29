@@ -212,7 +212,7 @@ if (
 	return;
 }
 ?>
-<section class="author section">
+<section id="author" class="author section">
 	<div class="container">
 		<div class="author__inner">
 			<div class="author__top">

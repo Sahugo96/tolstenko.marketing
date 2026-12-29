@@ -230,7 +230,7 @@ $render_info_items = static function ( $contact_items ) {
 	echo '</div>';
 };
 ?>
-<section class="contacts section">
+<section id="contacts-page" class="contacts section">
 	<div class="container">
 		<div class="contacts__inner">
 			<?php if ( $has_addresses ) : ?>

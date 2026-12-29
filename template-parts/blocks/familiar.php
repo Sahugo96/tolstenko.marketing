@@ -52,7 +52,7 @@ if ( $subtitle === '' && $title === '' && $text === '' && empty( $items ) ) {
 	return;
 }
 ?>
-<section class="familiar section">
+<section id="familiar" class="familiar section">
 	<div class="container">
 		<div class="familiar__inner">
 			<?php if ( $subtitle !== '' || $title !== '' || $text !== '' ) : ?>

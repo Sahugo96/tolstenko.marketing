@@ -27,6 +27,9 @@ $title = ! empty( $block_attrs['block_we_can_title'] )
 $title_tag = function_exists( 'tolstenko_normalize_heading_tag' )
 	? tolstenko_normalize_heading_tag( $block_attrs['block_we_can_title_tag'] ?? 'h2', 'h2' )
 	: 'h2';
+$text = isset( $block_attrs['block_we_can_text'] ) && trim( (string) $block_attrs['block_we_can_text'] ) !== ''
+	? (string) $block_attrs['block_we_can_text']
+	: (string) ( $defaults['text'] ?? '' );
 
 $items     = array();
 $raw_items = ! empty( $block_attrs['block_we_can_items'] ) && is_array( $block_attrs['block_we_can_items'] )
@@ -65,7 +68,7 @@ if ( $title === '' && empty( $items ) && empty( $list ) && $form_title === '' &&
 	return;
 }
 ?>
-<section class="we-can section">
+<section id="we-can" class="we-can section">
 	<div class="container">
 		<div class="we-can__inner br-30">
 			<div class="section-top">
@@ -74,6 +77,9 @@ if ( $title === '' && empty( $items ) && empty( $list ) && $form_title === '' &&
 			<?php endif; ?>
 				<?php if ( $title !== '' ) : ?>
 					<<?php echo esc_attr( $title_tag ); ?> class="we-can__title h2"><?php echo tolstenko_kses_html( $title ); ?></<?php echo esc_attr( $title_tag ); ?>>
+				<?php endif; ?>
+				<?php if ( $text !== '' ) : ?>
+					<p class="we-can__text paragraph-15-15"><?php echo tolstenko_kses_html( $text ); ?></p>
 				<?php endif; ?>
 			</div>
 

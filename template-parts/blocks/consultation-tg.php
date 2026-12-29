@@ -98,7 +98,7 @@ $tg_icon = $theme_dir . '/assets/img/telegram-icon-white.svg';
 		<?php endif; ?>
 	</div>
 <?php else : ?>
-<section class="consultation-tg section">
+<section id="consultation-tg" class="consultation-tg section">
 	<div class="container">
 		<div class="consultation-tg__inner">
 			<?php if ( $img_src !== '' ) : ?>

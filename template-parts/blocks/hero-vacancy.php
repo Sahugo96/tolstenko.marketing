@@ -79,7 +79,7 @@ if ( $title === '' && $cost === '' && empty( $conditions ) && empty( $items ) &&
 	return;
 }
 ?>
-<section class="hero-vacancy">
+<section id="hero-vacancy" class="hero-vacancy">
 	<div class="container">
 		<div class="hero-vacancy__inner">
 			<?php if ( $title !== '' ) : ?>

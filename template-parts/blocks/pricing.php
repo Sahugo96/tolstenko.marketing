@@ -68,7 +68,7 @@ if ( $subtitle === '' && $title === '' && $text === '' && empty( $items ) ) {
 	return;
 }
 ?>
-<section class="pricing section">
+<section id="pricing" class="pricing section">
 	<div class="container">
 		<div class="pricing__inner">
 			<?php if ( $subtitle !== '' || $title !== '' ) : ?>

@@ -72,7 +72,7 @@ if ( $title === '' && $text === '' && empty( $items ) ) {
 	return;
 }
 ?>
-<section class="partners section" aria-label="<?php esc_attr_e( 'Партнёры', 'tolstenko-theme' ); ?>">
+<section id="partners" class="partners section" aria-label="<?php esc_attr_e( 'Партнёры', 'tolstenko-theme' ); ?>">
 	<div class="container">
 		<div class="partners__inner br-30">
 			<?php if ( $title !== '' || $text !== '' ) : ?>

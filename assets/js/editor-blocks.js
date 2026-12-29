@@ -3548,6 +3548,13 @@
                     onChange: function (v) { set({ block_we_can_title: v }); }
                 }) : null,
                 renderHeadingTagSelect(attrs, set, 'block_we_can_title_tag', 'Тег заголовка', 'h2'),
+                TextareaControl ? el(TextareaControl, {
+                    key: 'text',
+                    label: 'Текст',
+                    value: attrs.block_we_can_text || '',
+                    placeholder: getDefault('we_can.text', ''),
+                    onChange: function (v) { set({ block_we_can_text: v }); }
+                }) : null,
                 renderTextList(items, setItems, 'we-can-items', 'Пункты («мы можем»)', 'Добавить пункт', 'we_can.items'),
                 TextControl ? el(TextControl, {
                     key: 'list-title',
@@ -3647,6 +3654,13 @@
                     onChange: function (v) { set({ block_referal_title: v }); }
                 }) : null,
                 renderHeadingTagSelect(attrs, set, 'block_referal_title_tag', 'Тег заголовка', 'h2'),
+                TextareaControl ? el(TextareaControl, {
+                    key: 'text',
+                    label: 'Текст',
+                    value: attrs.block_referal_text || '',
+                    placeholder: getDefault('referal.text', ''),
+                    onChange: function (v) { set({ block_referal_text: v }); }
+                }) : null,
                 renderTextList(items, setItems, 'referal-items', 'Пункты слева', 'Добавить пункт', 'referal.items'),
                 TextControl ? el(TextControl, {
                     key: 'list-title',

@@ -38,7 +38,7 @@ if ( $title === '' && empty( $items ) ) {
 	return;
 }
 ?>
-<section class="three-steps section">
+<section id="three-steps" class="three-steps section">
 	<div class="container">
 		<div class="three-steps__inner br-30">
 			<div class="three-steps__top">

@@ -62,7 +62,7 @@ if ( $title === '' && $btn_text === '' && empty( $items ) ) {
 	return;
 }
 ?>
-<section class="one-team section">
+<section id="one-team" class="one-team section">
 	<div class="container">
 		<div class="one-team__inner br-30">
 			<div class="one-team__left">

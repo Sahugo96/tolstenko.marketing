@@ -60,7 +60,7 @@ if ( $title === '' && empty( $items ) && $img_url === '' ) {
 	return;
 }
 ?>
-<section class="themes section">
+<section id="themes" class="themes section">
 	<div class="container">
 		<div class="themes__inner">
 			<?php if ( ! empty( $items ) || $title !== '' || $btn_text !== '' ) : ?>

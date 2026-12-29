@@ -258,7 +258,7 @@ $render_splide_nav = static function () {
 
 $checked = 'checked';
 ?>
-<section class="reviews section" aria-label="<?php esc_attr_e( 'Отзывы', 'tolstenko-theme' ); ?>">
+<section id="reviews" class="reviews section" aria-label="<?php esc_attr_e( 'Отзывы', 'tolstenko-theme' ); ?>">
 	<div class="container">
 		<div class="reviews__inner br-30">
 			<div class="reviews__top section-top">

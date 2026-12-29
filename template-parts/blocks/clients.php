@@ -141,7 +141,7 @@ $render_splide = static function ( $root_class, $list_class, $item_class, $rows,
 	<?php
 };
 ?>
-<section class="clients section">
+<section id="clients" class="clients section">
 	<div class="container">
 		<div class="clients__inner br-30">
 			<?php if ( $show_top ) : ?>

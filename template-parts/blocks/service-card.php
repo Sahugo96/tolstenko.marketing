@@ -91,13 +91,15 @@ if ( null !== $override ) {
 		<?php if ( $tag_name !== '' ) : ?>
 			<span class="service-card__tag caption-8-10"><?php echo esc_html( $tag_name ); ?></span>
 		<?php endif; ?>
-
-		<span class="service-card__hit caption-8-10">
-			<?php esc_html_e( 'хит', 'tolstenko-theme' ); ?>
-			<?php if ( $is_hit && $discount !== '' ) : ?>
-				<span><?php echo esc_html( $discount ); ?>%</span>
-			<?php endif; ?>
-		</span>
+		
+		<?php if ( $is_hit ) : ?>
+			<span class="service-card__hit caption-8-10">
+				<?php esc_html_e( 'хит', 'tolstenko-theme' ); ?>
+				<?php if ( $is_hit && $discount !== '' ) : ?>
+					<span><?php echo esc_html( $discount ); ?>%</span>
+				<?php endif; ?>
+			</span>
+		<?php endif; ?>
 
 	<?php if ( $has_content ) : ?>
 		</a>
@@ -108,9 +110,9 @@ if ( null !== $override ) {
 	<div class="service-card__wrapper">
 
 		<?php if ( $has_content ) : ?>
-			<a class="service-card__title paragraph-15-15" href="<?php echo esc_url( $link ); ?>"><?php echo esc_html( $title ); ?></a>
+			<a class="service-card__title line-caps-bold-16-15" href="<?php echo esc_url( $link ); ?>"><?php echo esc_html( $title ); ?></a>
 		<?php else : ?>
-			<span class="service-card__title paragraph-15-15"><?php echo esc_html( $title ); ?></span>
+			<span class="service-card__title line-caps-bold-16-15"><?php echo esc_html( $title ); ?></span>
 		<?php endif; ?>
 
 		<?php if ( $description !== '' ) : ?>
@@ -118,7 +120,7 @@ if ( null !== $override ) {
 		<?php endif; ?>
 
 		<?php if ( $price_from !== '' ) : ?>
-			<div class="service-card__cost line-13-15">
+			<div class="service-card__cost line-caps-bold-16-15">
 				<?php
 				printf(
 					/* translators: %s: price from */

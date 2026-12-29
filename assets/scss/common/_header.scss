@@ -789,6 +789,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-direction: column;
     height: auto;
     aspect-ratio: 1/1;
     border-radius: 50%;
@@ -810,12 +811,12 @@
     aspect-ratio: 1/1;
     fill: var(--gray-45-color);
     @media (min-width: $desk) {
-      max-width: vw(20px, $desktop);
-      min-width: vw(20px, $desktop);
+      max-width: 50%;
+      min-width: 50%;
     }
     @media (min-width: $desk_large) {
-      max-width: vw(20px, $desktop_large);
-      min-width: vw(20px, $desktop_large);
+      // max-width: vw(20px, $desktop_large);
+      // min-width: vw(20px, $desktop_large);
     }
   }
 

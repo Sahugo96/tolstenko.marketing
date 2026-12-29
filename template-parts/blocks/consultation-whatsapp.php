@@ -114,7 +114,7 @@ if ( $btn_url !== '' && $btn_text !== '' ) {
 	$btn_html = ob_get_clean();
 }
 ?>
-<section class="consultation-whatsapp section">
+<section id="consultation-whatsapp" class="consultation-whatsapp section">
 	<div class="container">
 		<div class="consultation-whatsapp__inner">
 			<div class="consultation-whatsapp__wrapper whatsapp-block br-30">

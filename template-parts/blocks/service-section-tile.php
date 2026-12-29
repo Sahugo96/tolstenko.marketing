@@ -82,7 +82,7 @@ if ( $title === '' && $text === '' && $items_html === '' && empty( $categories_w
 	return;
 }
 ?>
-<section
+<section id="service-section-tile"
 	class="service-section service-section--archive section"
 	data-tolstenko-layout="tile"
 	data-section-id="<?php echo esc_attr( $section_id ); ?>"

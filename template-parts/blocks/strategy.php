@@ -76,7 +76,7 @@ if ( $title === '' && empty( $items ) && $text === '' ) {
 	return;
 }
 ?>
-<section class="strategy section" aria-label="<?php esc_attr_e( 'Стратегия', 'tolstenko-theme' ); ?>">
+<section id="strategy" class="strategy section" aria-label="<?php esc_attr_e( 'Стратегия', 'tolstenko-theme' ); ?>">
 	<div class="container">
 		<?php if ( $title !== '' || $section_subtitle !== '' ) : ?>
 			<div class="section-top">

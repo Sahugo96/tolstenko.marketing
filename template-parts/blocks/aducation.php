@@ -76,7 +76,7 @@ if ( $title === '' && empty( $items ) ) {
 	return;
 }
 ?>
-<section class="aducation section">
+<section id="aducation" class="aducation section">
 	<div class="container">
 		<div class="aducation__inner br-30">
 			<div class="aducation__top section-top">

@@ -85,7 +85,7 @@ if ( $btn_url !== '' ) {
 	$card_attrs = ' href="' . $href . '"';
 }
 ?>
-<section class="not-the-end section">
+<section id="not-the-end" class="not-the-end section">
 	<div class="container">
 		<<?php echo esc_attr( $card_tag ); ?> class="not-the-end__card"<?php echo $card_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>>
 			<span class="not-the-end__icon">

@@ -152,6 +152,7 @@
   &__item:not(.active) .redactor li::before {
     margin: 0;
     height: 0;
+    display: none;
   }
   &__item:not(.active) .redactor ul,
   &__item:not(.active) .redactor ol {

@@ -61,7 +61,7 @@ if ( $title === '' && $subtitle === '' && empty( $blocks ) ) {
 	return;
 }
 ?>
-<section class="seo-section section">
+<section id="seo-section" class="seo-section section">
 	<div class="container">
 		<div class="seo-section__body">
 			<?php if ( $title !== '' || $subtitle !== '' ) : ?>

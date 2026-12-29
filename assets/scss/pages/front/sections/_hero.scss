@@ -111,6 +111,9 @@
       min-width: vw(30px, $desktop_large);
     }
   }
+  &__list-text  {
+    width: 100%;
+  }
   &__bottom {
     max-width: vw(344px, $mobile);
     margin: 0 auto;

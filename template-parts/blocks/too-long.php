@@ -53,7 +53,7 @@ if ( $subtitle === '' && $title === '' && $text === '' && empty( $items ) ) {
 	return;
 }
 ?>
-<section class="too-long section">
+<section id="too-long" class="too-long section">
 	<div class="container">
 		<div class="too-long__inner">
 			<?php if ( $subtitle !== '' || $title !== '' ) : ?>

@@ -88,7 +88,7 @@ if ( $title === '' && $content === '' && ! $has_sidebar ) {
 	return;
 }
 ?>
-<section class="single-vacancy section">
+<section id="vacancy-content" class="single-vacancy section">
 	<div class="container">
 		<div class="single-vacancy__wrapper">
 			<div class="single-vacancy__content">

@@ -66,7 +66,7 @@ if ( $title === '' && empty( $columns ) ) {
 	return;
 }
 ?>
-<section class="benefits-cooperation section">
+<section id="benefits-cooperation" class="benefits-cooperation section">
 	<div class="container">
 		<div class="benefits-cooperation__inner">
 			<div class="benefits-cooperation__top section-top">

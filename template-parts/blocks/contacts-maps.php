@@ -66,7 +66,7 @@ if ( empty( $maps_items ) && $maps_title === '' ) {
 	return;
 }
 ?>
-<section class="maps section">
+<section id="contacts-maps" class="maps section">
 	<div class="container">
 		<div class="maps__inner">
 			<div class="maps__top section-top">

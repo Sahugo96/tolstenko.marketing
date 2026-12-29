@@ -109,7 +109,7 @@ if ( $title === '' && $text === '' && $items_html === '' && empty( $categories_w
 	return;
 }
 ?>
-<section
+<section id="blog-section-tile"
 	class="blog-section blog-section--blog section"
 	data-tolstenko-filter
 	data-tolstenko-layout="tile"

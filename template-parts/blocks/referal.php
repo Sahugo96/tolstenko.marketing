@@ -27,6 +27,9 @@ $title = ! empty( $block_attrs['block_referal_title'] )
 $title_tag = function_exists( 'tolstenko_normalize_heading_tag' )
 	? tolstenko_normalize_heading_tag( $block_attrs['block_referal_title_tag'] ?? 'h2', 'h2' )
 	: 'h2';
+$text = isset( $block_attrs['block_referal_text'] ) && trim( (string) $block_attrs['block_referal_text'] ) !== ''
+	? (string) $block_attrs['block_referal_text']
+	: (string) ( $defaults['text'] ?? '' );
 
 $items     = array();
 $raw_items = ! empty( $block_attrs['block_referal_items'] ) && is_array( $block_attrs['block_referal_items'] )
@@ -71,7 +74,7 @@ if ( $title === '' && empty( $items ) && empty( $list ) && $btn_text === '' ) {
 	return;
 }
 ?>
-<section class="referal section">
+<section id="referal" class="referal section">
 	<div class="container">
 		<div class="referal__inner br-30">
 			<div class="section-top">
@@ -80,6 +83,9 @@ if ( $title === '' && empty( $items ) && empty( $list ) && $btn_text === '' ) {
 			<?php endif; ?>
 				<?php if ( $title !== '' ) : ?>
 					<<?php echo esc_attr( $title_tag ); ?> class="referal__title h2"><?php echo tolstenko_kses_html( $title ); ?></<?php echo esc_attr( $title_tag ); ?>>
+				<?php endif; ?>
+				<?php if ( $text !== '' ) : ?>
+					<p class="referal__text paragraph-15-15"><?php echo tolstenko_kses_html( $text ); ?></p>
 				<?php endif; ?>
 			</div>
 

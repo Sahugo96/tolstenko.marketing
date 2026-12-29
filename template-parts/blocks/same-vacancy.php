@@ -77,7 +77,7 @@ if ( empty( $vacancies ) ) {
 	return;
 }
 ?>
-<section class="same-vacancy section">
+<section id="same-vacancy" class="same-vacancy section">
 	<div class="container">
 		<?php if ( $title !== '' ) : ?>
 			<<?php echo esc_attr( $title_tag ); ?> class="same-vacancy__title <?php echo esc_attr( $title_tag ); ?>"><?php echo tolstenko_kses_html( $title ); ?></<?php echo esc_attr( $title_tag ); ?>>

@@ -113,7 +113,7 @@ $has_item_ico = static function ( $item ) use ( $render_item_ico ) {
 	return (int) ( $item['ico'] ?? 0 ) > 0;
 };
 ?>
-<section class="promotion section">
+<section id="promotion" class="promotion section">
 	<div class="container">
 		<div class="promotion__inner">
 			<?php if ( $subtitle !== '' || $title !== '' ) : ?>

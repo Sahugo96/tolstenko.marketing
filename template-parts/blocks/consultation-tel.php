@@ -76,7 +76,7 @@ if ( $title === '' && $message === '' && $phone === '' ) {
 $phone_icon = $theme_dir . '/assets/img/phone-icon.svg';
 $tg_icon    = $theme_dir . '/assets/img/telegram-icon-white.svg';
 ?>
-<section class="consultation-tel section">
+<section id="consultation-tel" class="consultation-tel section">
 	<div class="container">
 		<div class="consultation-tel__inner">
 			<div class="consultation-tel__left">

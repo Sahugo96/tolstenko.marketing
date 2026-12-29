@@ -109,7 +109,7 @@ $render_ico = static function ( $attachment_id ) {
 	}
 };
 ?>
-<section class="recomendation section">
+<section id="recomendation" class="recomendation section">
 	<div class="container">
 		<div class="recomendation__inner br-30">
 			<div class="section-top">

@@ -64,7 +64,7 @@ if ( $title === '' && empty( $items ) ) {
 	return;
 }
 ?>
-<section class="team section">
+<section id="team-cards" class="team section">
 	<div class="container">
 		<div class="team__inner">
 			<?php if ( $title !== '' || $text !== '' ) : ?>
