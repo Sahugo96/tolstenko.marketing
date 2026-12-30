@@ -1537,7 +1537,12 @@ document.addEventListener('DOMContentLoaded', () => {
             url.searchParams.set('taxonomy', section.getAttribute('data-taxonomy') || '');
             url.searchParams.set('term', term || '');
             url.searchParams.set('posts_per_page', section.getAttribute('data-posts-per-page') || '-1');
-            url.searchParams.set('card', section.getAttribute('data-card') || '');
+            var card = section.getAttribute('data-card') || '';
+            var termCard = section.getAttribute('data-term-card') || '';
+            if (termCard && !term) {
+                card = termCard;
+            }
+            url.searchParams.set('card', card);
             var postIds = section.getAttribute('data-post-ids') || '';
             if (postIds) {
                 url.searchParams.set('post_ids', postIds);
@@ -1754,6 +1759,46 @@ document.addEventListener('DOMContentLoaded', () => {
                 var moreContent = section.querySelector('.more-content');
                 if (moreContent) {
                     moreContent.classList.add('active');
+                }
+            });
+        });
+    })();
+
+    // Описание хаба категории услуг: сворачивание по высоте с кнопкой «Читать полностью» / «Свернуть».
+    (function() {
+        document.querySelectorAll('[data-hub-desc-wrap]').forEach(function(wrap) {
+            var body = wrap.querySelector('[data-hub-desc-body]');
+            var btn = wrap.querySelector('[data-hub-desc-more]');
+            if (!body || !btn || btn.dataset.ready) return;
+            btn.dataset.ready = '1';
+
+            var textEl = btn.querySelector('.seo-section__more-text');
+            var hiddenTextEl = btn.querySelector('.seo-section__more-text-hidden');
+
+            var syncOverflow = function() {
+                if (wrap.classList.contains('is-expanded')) return;
+                wrap.classList.remove('is-short');
+                wrap.classList.toggle('is-short', body.scrollHeight <= body.clientHeight + 4);
+            };
+
+            syncOverflow();
+            window.addEventListener('resize', syncOverflow, { passive: true });
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(syncOverflow);
+            }
+            body.querySelectorAll('img').forEach(function(img) {
+                if (!img.complete) {
+                    img.addEventListener('load', syncOverflow, { once: true });
+                }
+            });
+
+            btn.addEventListener('click', function() {
+                var expanded = wrap.classList.toggle('is-expanded');
+                btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+                if (textEl && hiddenTextEl) {
+                    var tmp = textEl.textContent;
+                    textEl.textContent = hiddenTextEl.textContent;
+                    hiddenTextEl.textContent = tmp;
                 }
             });
         });

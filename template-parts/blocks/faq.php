@@ -88,6 +88,9 @@ if ( $telegram_url === '' && ! empty( $site['telegram'] ) ) {
 if ( $title === '' && $text === '' && empty( $items ) ) {
 	return;
 }
+if ( function_exists( 'tolstenko_sc_render_service_hub_description' ) ) {
+	tolstenko_sc_render_service_hub_description();
+}
 ?>
 <section class="faq section" id="faq">
 	<div class="container">

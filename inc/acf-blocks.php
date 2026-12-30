@@ -109,6 +109,7 @@ function tolstenko_filter_allowed_blocks_by_post_type( $allowed, $editor_context
         'tolstenko/service-section',
         'tolstenko/service-section-simple',
         'tolstenko/service-section-tile',
+        'tolstenko/services-terms-slider',
         'tolstenko/blog-section-simple',
         'tolstenko/blog-section',
         'tolstenko/blog-section-tile',
@@ -231,6 +232,7 @@ function tolstenko_enqueue_editor_blocks() {
                 'service_section'   => tolstenko_get_block_defaults( 'service_section' ),
                 'service_section_filters' => tolstenko_get_block_defaults( 'service_section_filters' ),
                 'service_section_tile' => tolstenko_get_block_defaults( 'service_section_tile' ),
+                'services_terms_slider' => tolstenko_get_block_defaults( 'services_terms_slider' ),
                 'blog_section'          => tolstenko_get_block_defaults( 'blog_section' ),
                 'blog_section_filters'  => tolstenko_get_block_defaults( 'blog_section_filters' ),
                 'blog_section_tile'     => tolstenko_get_block_defaults( 'blog_section_tile' ),
@@ -462,6 +464,13 @@ function tolstenko_get_theme_block_attributes() {
             'block_service_section_title'     => array( 'type' => 'string', 'default' => '' ),
             'block_service_section_title_tag' => array( 'type' => 'string', 'default' => 'h2' ),
             'block_service_section_text'      => array( 'type' => 'string', 'default' => '' ),
+        ),
+        'services-terms-slider' => array(
+            'block_services_terms_slider_subtitle' => array( 'type' => 'string', 'default' => '' ),
+            'block_services_terms_slider_title' => array( 'type' => 'string', 'default' => '' ),
+            'block_services_terms_slider_title_tag' => array( 'type' => 'string', 'default' => 'h2' ),
+            'block_services_terms_slider_text' => array( 'type' => 'string', 'default' => '' ),
+            'block_services_terms_slider_posts_per_page' => array( 'type' => 'number', 'default' => 6 ),
         ),
         'consultation-whatsapp' => array(
             'block_consultation_whatsapp_title'       => array( 'type' => 'string', 'default' => '' ),
@@ -872,6 +881,7 @@ function tolstenko_register_theme_blocks() {
         array( 'name' => 'service-section-simple', 'title' => __( 'Слайдер услуг', 'tolstenko-theme' ), 'category' => $cat_new ),
         array( 'name' => 'service-section', 'title' => __( 'Слайдер услуг (фильтры)', 'tolstenko-theme' ), 'category' => $cat_new ),
         array( 'name' => 'service-section-tile', 'title' => __( 'Услуги (плитка)', 'tolstenko-theme' ), 'category' => $cat_new ),
+        array( 'name' => 'services-terms-slider', 'title' => __( 'Слайдер рубрик услуг', 'tolstenko-theme' ), 'category' => $cat_new ),
         array( 'name' => 'blog-section-simple', 'title' => __( 'Слайдер статей', 'tolstenko-theme' ), 'category' => $cat_new ),
         array( 'name' => 'blog-section', 'title' => __( 'Статьи', 'tolstenko-theme' ), 'category' => $cat_new ),
         array( 'name' => 'blog-section-tile', 'title' => __( 'Статьи плитка', 'tolstenko-theme' ), 'category' => $cat_new ),
@@ -969,6 +979,17 @@ function tolstenko_render_theme_block( $attributes, $content, $block ) {
         return '';
     }
 
+    $block_attributes = is_array( $attributes ) ? $attributes : array();
+
+    // Хаб категории услуг: переопределения полей блока из терм-меты (табы на term.php).
+    $category_term = get_query_var( 'tolstenko_service_category_term' );
+    if ( $category_term instanceof WP_Term && function_exists( 'tolstenko_sc_get_block_attribute_overrides' ) ) {
+        $overrides = tolstenko_sc_get_block_attribute_overrides( $slug, $category_term );
+        if ( is_array( $overrides ) && ! empty( $overrides ) ) {
+            $block_attributes = array_merge( $block_attributes, $overrides );
+        }
+    }
+
     // В теле статьи/акции — компактная вёрстка без section/container.
     $blog_inline = function_exists( 'tolstenko_is_content_body_singular' )
         ? tolstenko_is_content_body_singular()
@@ -976,7 +997,7 @@ function tolstenko_render_theme_block( $attributes, $content, $block ) {
     $bem         = function_exists( 'tolstenko_get_single_content_bem' )
         ? tolstenko_get_single_content_bem()
         : 'single-blog';
-    set_query_var( 'tolstenko_block_attributes', is_array( $attributes ) ? $attributes : array() );
+    set_query_var( 'tolstenko_block_attributes', $block_attributes );
     set_query_var( 'tolstenko_block_inner_content', $content );
     set_query_var( 'tolstenko_block_blog_inline', $blog_inline );
     ob_start();

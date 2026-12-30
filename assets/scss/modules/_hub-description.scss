@@ -1,0 +1,55 @@
+// Описание хаба категории услуг (pages/sections/service-hub-description.php):
+// свёрнуто по высоте с затемнением снизу и кнопкой «Читать полностью» (как .seo-section).
+.single-blog--hub-description {
+  .single-blog__hub-wrap {
+    .single-blog__content-contents {
+      position: relative;
+      overflow: hidden;
+      max-height: vw(480px, $mobile);
+      @media (min-width: $desk) {
+        max-height: vw(480px, $desktop);
+      }
+      @media (min-width: $desk_large) {
+        max-height: vw(480px, $desktop_large);
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: vw(120px, $mobile);
+        background: linear-gradient(180deg, rgba(26, 26, 26, 0) 0%, var(--gray-10-color) 100%);
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+        @media (min-width: $desk) {
+          height: vw(120px, $desktop);
+        }
+        @media (min-width: $desk_large) {
+          height: vw(120px, $desktop_large);
+        }
+      }
+    }
+
+    &.is-expanded,
+    &.is-short {
+      .single-blog__content-contents {
+        max-height: none;
+
+        &::after {
+          opacity: 0;
+          visibility: hidden;
+        }
+      }
+    }
+
+    &.is-expanded .single-blog__hub-more svg {
+      transform: scaleY(-1);
+    }
+
+    &.is-short .single-blog__hub-more {
+      display: none;
+    }
+  }
+}

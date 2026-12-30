@@ -31,6 +31,7 @@ function tolstenko_get_posts_filter_card_renderers() {
 		'case'         => 'tolstenko_render_case_filter_card',
 		'service'      => 'tolstenko_render_service_filter_card',
 		'service_tile' => 'tolstenko_render_service_tile_filter_card',
+		'service_term' => 'tolstenko_render_service_term_filter_card',
 		'blog'         => 'tolstenko_render_blog_filter_card',
 		'blog_slider'  => 'tolstenko_render_blog_slider_filter_card',
 		'blog_tile'    => 'tolstenko_render_blog_tile_filter_card',
@@ -213,6 +214,71 @@ function tolstenko_render_service_tile_filter_card( $post ) {
 	set_query_var( 'tolstenko_service_post', $post );
 	set_query_var( 'tolstenko_service_card_class', 'service-section__item service-card fade-in-element' );
 	get_template_part( 'template-parts/blocks/service-card' );
+}
+
+/**
+ * Карточка рубрики услуг для фильтра «Слайдер рубрик услуг»
+ * (через service-term-card.php, данные из терм-меты _tolstenko_sc_service_card).
+ *
+ * @param WP_Term $term Термин таксономии услуг.
+ */
+function tolstenko_render_service_term_filter_card( $term ) {
+	if ( ! $term instanceof WP_Term ) {
+		return;
+	}
+	set_query_var( 'tolstenko_service_term', $term );
+	set_query_var( 'tolstenko_service_term_card_class', 'service-section__item service-card swiper-slide' );
+	get_template_part( 'template-parts/blocks/service-term-card' );
+}
+
+/**
+ * HTML карточек рубрик услуг (для «Слайдера рубрик услуг» и REST-фильтра card=service_term).
+ *
+ * @param array $args Аргументы фильтра (taxonomy).
+ * @return array{html:string,pagination:string,max_pages:int,page:int}
+ */
+function tolstenko_render_service_terms_slider_payload( $args ) {
+	$empty = array(
+		'html'       => '',
+		'pagination' => '',
+		'max_pages'  => 0,
+		'page'       => 1,
+	);
+
+	$taxonomy = sanitize_key( (string) ( $args['taxonomy'] ?? 'service_category' ) );
+	if ( $taxonomy === '' || ! taxonomy_exists( $taxonomy ) ) {
+		$taxonomy = 'service_category';
+	}
+	if ( ! taxonomy_exists( $taxonomy ) ) {
+		return $empty;
+	}
+
+	$terms = get_terms(
+		array(
+			'taxonomy'   => $taxonomy,
+			'hide_empty' => false,
+			'parent'     => 0,
+		)
+	);
+	if ( is_wp_error( $terms ) || ! is_array( $terms ) || empty( $terms ) ) {
+		return $empty;
+	}
+
+	ob_start();
+	foreach ( $terms as $term ) {
+		if ( $term instanceof WP_Term ) {
+			tolstenko_render_service_term_filter_card( $term );
+		}
+	}
+	set_query_var( 'tolstenko_service_term', null );
+	set_query_var( 'tolstenko_service_term_card_class', '' );
+
+	return array(
+		'html'       => (string) ob_get_clean(),
+		'pagination' => '',
+		'max_pages'  => 0,
+		'page'       => 1,
+	);
 }
 
 /**
@@ -783,6 +849,11 @@ function tolstenko_render_filtered_posts_payload( $args ) {
 	$renderers = tolstenko_get_posts_filter_card_renderers();
 	if ( $card === '' || empty( $renderers[ $card ] ) || ! is_callable( $renderers[ $card ] ) ) {
 		return $empty;
+	}
+
+	// «Слайдер рубрик услуг»: карточки рубрик услуг (таксономия service_category).
+	if ( $card === 'service_term' ) {
+		return tolstenko_render_service_terms_slider_payload( $args );
 	}
 
 	// Блок «Статьи»: крупная карточка слева + колонка справа + кнопка.

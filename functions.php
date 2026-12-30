@@ -1945,6 +1945,23 @@ function tolstenko_wrap_header_services_panel_html( $tabs_html, $panels_html ) {
 }
 
 /**
+ * Проверяет, можно ли выводить пункт меню: записи (post_type) со статусом не publish скрываются.
+ *
+ * @param object $item Пункт меню.
+ * @return bool
+ */
+function tolstenko_is_nav_menu_item_published( $item ) {
+	if ( ! is_object( $item ) || empty( $item->type ) || $item->type !== 'post_type' ) {
+		return true;
+	}
+	$object_id = isset( $item->object_id ) ? (int) $item->object_id : 0;
+	if ( $object_id <= 0 ) {
+		return true;
+	}
+	return get_post_status( $object_id ) === 'publish';
+}
+
+/**
  * Колонки мегаменю «Услуги» из назначенного меню (локация header_services).
  * Структура: корень — вкладки слева; уровень 1 — колонка (заголовок-ссылка); уровень 2 — ссылки услуг.
  *
@@ -1962,7 +1979,7 @@ function tolstenko_get_header_services_wp_menu_columns_html() {
 	}
 	$by_parent = array();
 	foreach ( $all as $item ) {
-		if ( ! isset( $item->ID ) ) {
+		if ( ! isset( $item->ID ) || ! tolstenko_is_nav_menu_item_published( $item ) ) {
 			continue;
 		}
 		$p = (int) $item->menu_item_parent;
@@ -2175,6 +2192,7 @@ function tolstenko_get_header_services_menu_data() {
 				$services = get_posts(
 					array(
 						'post_type'      => 'service',
+						'post_status'    => 'publish',
 						'posts_per_page' => 50,
 						'orderby'        => 'menu_order title',
 						'order'          => 'ASC',
@@ -2193,6 +2211,7 @@ function tolstenko_get_header_services_menu_data() {
 			$services = get_posts(
 				array(
 					'post_type'      => 'service',
+					'post_status'    => 'publish',
 					'posts_per_page' => 50,
 					'orderby'        => 'menu_order title',
 					'order'          => 'ASC',
@@ -2213,6 +2232,7 @@ function tolstenko_get_header_services_menu_data() {
 		$all = get_posts(
 			array(
 				'post_type'      => 'service',
+				'post_status'    => 'publish',
 				'posts_per_page' => 50,
 				'orderby'        => 'menu_order title',
 				'order'          => 'ASC',
@@ -2584,6 +2604,7 @@ require_once get_template_directory() . '/inc/service-category-admin-seo-fields.
 /**
  * ACF: поля для категорий услуг (страница подкатегории — баннер и т.д.)
  */
+require_once get_template_directory() . '/inc/service-category-blocks-fields.php';
 require_once get_template_directory() . '/inc/acf-service-category-fields.php';
 
 /**
@@ -2624,6 +2645,11 @@ require_once get_template_directory() . '/inc/rest-posts-filter.php';
 require_once get_template_directory() . '/inc/contact-data-admin.php';
 require_once get_template_directory() . '/inc/contacts-page-admin.php';
 require_once get_template_directory() . '/inc/site-variables-admin.php';
+
+/**
+ * Schema.org JSON-LD (Organization, BlogPosting, Service, CollectionPage, ItemList).
+ */
+// require_once get_template_directory() . '/inc/schema.php';
 
 /**
  * Данные шапки и подвала (телефон, соцсети) из «Контактных данных».

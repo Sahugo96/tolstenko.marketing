@@ -113,6 +113,12 @@ function tolstenko_block_defaults_schema() {
 			'title' => 'Услуги',
 			'text'  => '',
 		),
+		'services_terms_slider' => array(
+			'subtitle'       => '',
+			'title'          => '',
+			'text'           => '',
+			'posts_per_page' => 6,
+		),
 		'blog_section' => array(
 			'subtitle'        => '',
 			'title'          => 'Похожие статьи',
@@ -1624,6 +1630,7 @@ function tolstenko_render_block_defaults_admin_page() {
 				<button type="button" class="tolstenko-df-tab" data-panel="service_section" data-group="post_sliders"><?php esc_html_e( 'Слайдер услуг', 'tolstenko-theme' ); ?></button>
 				<button type="button" class="tolstenko-df-tab" data-panel="service_section_filters" data-group="post_sliders"><?php esc_html_e( 'Слайдер услуг (фильтры)', 'tolstenko-theme' ); ?></button>
 				<button type="button" class="tolstenko-df-tab" data-panel="service_section_tile" data-group="post_sliders"><?php esc_html_e( 'Услуги (плитка)', 'tolstenko-theme' ); ?></button>
+				<button type="button" class="tolstenko-df-tab" data-panel="services_terms_slider" data-group="post_sliders"><?php esc_html_e( 'Слайдер рубрик услуг', 'tolstenko-theme' ); ?></button>
 				<button type="button" class="tolstenko-df-tab" data-panel="blog_section" data-group="post_sliders"><?php esc_html_e( 'Слайдер статей', 'tolstenko-theme' ); ?></button>
 				<button type="button" class="tolstenko-df-tab" data-panel="blog_section_filters" data-group="post_sliders"><?php esc_html_e( 'Статьи', 'tolstenko-theme' ); ?></button>
 				<button type="button" class="tolstenko-df-tab" data-panel="blog_section_tile" data-group="post_sliders"><?php esc_html_e( 'Статьи плитка', 'tolstenko-theme' ); ?></button>
@@ -2406,6 +2413,15 @@ function tolstenko_render_block_defaults_admin_page() {
 			<p class="description"><?php esc_html_e( 'Плитка выводит все услуги с фильтром по категориям и кнопкой «Показать ещё» (после 6 карточек).', 'tolstenko-theme' ); ?></p>
 		</div>
 
+		<div class="tolstenko-df-panel" data-panel="services_terms_slider" data-group="post_sliders">
+			<?php $sts = $all['services_terms_slider'] ?? array(); ?>
+			<div class="row"><input type="text" name="tolstenko_block_defaults[services_terms_slider][subtitle]" value="<?php echo esc_attr( $sts['subtitle'] ?? '' ); ?>" style="width:100%" placeholder="Надзаголовок"></div>
+			<div class="row"><textarea name="tolstenko_block_defaults[services_terms_slider][title]" rows="2" style="width:100%" placeholder="Заголовок (HTML, акцентная часть — в &lt;span&gt;)"><?php echo esc_textarea( $sts['title'] ?? '' ); ?></textarea></div>
+			<div class="row"><textarea name="tolstenko_block_defaults[services_terms_slider][text]" rows="3" style="width:100%" placeholder="Текст под заголовком"><?php echo esc_textarea( $sts['text'] ?? '' ); ?></textarea></div>
+			<div class="row"><input type="number" min="-1" name="tolstenko_block_defaults[services_terms_slider][posts_per_page]" value="<?php echo esc_attr( (string) ( $sts['posts_per_page'] ?? 6 ) ); ?>" style="width:100%" placeholder="Количество услуг при выборе рубрики (-1 = все)"></div>
+			<p class="description"><?php esc_html_e( 'Фильтр по рубрикам услуг: на «Все решения» — карточки рубрик (данные из вкладки «Карточка рубрики» в редакторе рубрики), при выборе рубрики — услуги этой рубрики.', 'tolstenko-theme' ); ?></p>
+		</div>
+
 		<div class="tolstenko-df-panel" data-panel="blog_section" data-group="post_sliders">
 			<?php tolstenko_render_blog_section_defaults_fields( 'blog_section', $all['blog_section'] ?? array() ); ?>
 		</div>
@@ -3043,6 +3059,7 @@ function tolstenko_render_block_defaults_admin_page() {
 			service_section: 'post_sliders',
 			service_section_filters: 'post_sliders',
 			service_section_tile: 'post_sliders',
+			services_terms_slider: 'post_sliders',
 			blog_section: 'post_sliders',
 			blog_section_filters: 'post_sliders',
 			blog_section_tile: 'post_sliders',
@@ -3655,6 +3672,13 @@ function tolstenko_save_block_defaults_from_request() {
 		'subtitle' => tolstenko_kses_html( $raw['service_section_tile']['subtitle'] ?? '' ),
 		'title' => tolstenko_kses_html( $raw['service_section_tile']['title'] ?? '' ),
 		'text'  => tolstenko_kses_html( $raw['service_section_tile']['text'] ?? '' ),
+	);
+
+	$out['services_terms_slider'] = array(
+		'subtitle'       => tolstenko_kses_html( $raw['services_terms_slider']['subtitle'] ?? '' ),
+		'title'          => tolstenko_kses_html( $raw['services_terms_slider']['title'] ?? '' ),
+		'text'           => tolstenko_kses_html( $raw['services_terms_slider']['text'] ?? '' ),
+		'posts_per_page' => isset( $raw['services_terms_slider']['posts_per_page'] ) ? (int) $raw['services_terms_slider']['posts_per_page'] : 6,
 	);
 
 	$out['blog_section'] = array(

@@ -43,6 +43,12 @@ get_header();
 	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Gutenberg via the_content.
 	echo $page_html;
 
+	// Если на странице «Услуги» нет блока FAQ — выводим описание хаба после контента.
+	$has_faq_in_page = strpos( (string) $services_page->post_content, 'tolstenko/faq' ) !== false;
+	if ( ! $has_faq_in_page && function_exists( 'tolstenko_sc_render_service_hub_description' ) ) {
+		tolstenko_sc_render_service_hub_description( $term );
+	}
+
 	$has_seo_in_page = is_string( $page_html ) && strpos( $page_html, 'seo-section' ) !== false;
 	$raw_seo         = get_term_meta( $term->term_id, '_tolstenko_sc_seo_section', true );
 	$need_seo        = ! $has_seo_in_page && function_exists( 'tolstenko_sc_seo_section_has_custom_content' ) && tolstenko_sc_seo_section_has_custom_content( $raw_seo );

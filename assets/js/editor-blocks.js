@@ -4988,6 +4988,63 @@
     registerServiceSectionVariant('tolstenko/service-section-simple', 'Слайдер услуг', 'Слайдер услуг', 'service_section');
     registerServiceSectionVariant('tolstenko/service-section', 'Слайдер услуг (фильтры)', 'Слайдер услуг (фильтры)', 'service_section_filters');
 
+    wp.blocks.registerBlockType('tolstenko/services-terms-slider', {
+        title: 'Слайдер рубрик услуг',
+        category: 'tolstenko-blocks-new',
+        icon: 'slides',
+        edit: function ServicesTermsSliderEdit(props) {
+            var attrs = props.attributes || {};
+            var set = props.setAttributes;
+            var blockProps = useBlockProps ? useBlockProps() : {};
+            var defSubtitle = getDefault('services_terms_slider.subtitle', '');
+            var defTitle = getDefault('services_terms_slider.title', '');
+            var defText = getDefault('services_terms_slider.text', '');
+            var defPpp = getDefault('services_terms_slider.posts_per_page', 6);
+
+            return el('div', blockProps, [
+                el('p', { key: 'l', style: { marginBottom: '8px', fontWeight: '600' } }, 'Слайдер рубрик услуг'),
+                el('p', {
+                    key: 'h',
+                    style: { marginTop: 0, marginBottom: '12px', opacity: 0.7, fontSize: '12px' }
+                }, 'Фильтр по рубрикам услуг (AJAX): на «Все решения» — карточки рубрик (вкладка «Карточка рубрики» в редакторе рубрики), при выборе рубрики — услуги этой рубрики. Пустые поля — из дефолтов «Слайдер рубрик услуг».'),
+                TextControl ? el(TextControl, {
+                    key: 'subtitle',
+                    label: 'Подзаголовок',
+                    value: attrs.block_services_terms_slider_subtitle || '',
+                    placeholder: defSubtitle,
+                    onChange: function (v) { set({ block_services_terms_slider_subtitle: v }); }
+                }) : null,
+                TextareaControl ? el(TextareaControl, {
+                    key: 't',
+                    label: 'Заголовок (HTML, акцентная часть — в <span>)',
+                    value: attrs.block_services_terms_slider_title || '',
+                    placeholder: defTitle,
+                    onChange: function (v) { set({ block_services_terms_slider_title: v }); },
+                    rows: 2
+                }) : null,
+                renderHeadingTagSelect(attrs, set, 'block_services_terms_slider_title_tag', 'Тег заголовка', 'h2'),
+                TextareaControl ? el(TextareaControl, {
+                    key: 'tx',
+                    label: 'Текст',
+                    value: attrs.block_services_terms_slider_text || '',
+                    placeholder: defText,
+                    onChange: function (v) { set({ block_services_terms_slider_text: v }); }
+                }) : null,
+                TextControl ? el(TextControl, {
+                    key: 'ppp',
+                    label: 'Количество услуг при выборе рубрики (−1 = все)',
+                    type: 'number',
+                    value: attrs.block_services_terms_slider_posts_per_page != null ? String(attrs.block_services_terms_slider_posts_per_page) : String(defPpp),
+                    onChange: function (v) {
+                        var n = parseInt(v, 10);
+                        set({ block_services_terms_slider_posts_per_page: isNaN(n) ? 6 : n });
+                    }
+                }) : null
+            ]);
+        },
+        save: function () { return null; }
+    });
+
     wp.blocks.registerBlockType('tolstenko/blog-section-simple', {
         title: 'Слайдер статей',
         category: 'tolstenko-blocks-new',

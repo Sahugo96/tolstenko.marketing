@@ -25,6 +25,8 @@ define( 'TOLSTENKO_CONTACT_DATA_OPTION', 'tolstenko_contact_data' );
  *   footer_bottom_logo: int,
  *   footer_copyright: string,
  *   footer_links: array<int, array{title: string, url: string}>,
+ *   modal_call_link: string,
+ *   modal_telegram_link: string,
  *   socials: array<int, array{icon: string, link: string, text: string, enabled: int}>,
  *   socials_rgb: array<int, array{icon: string, link: string, text: string, enabled: int}>
  * }
@@ -46,9 +48,23 @@ function tolstenko_contact_data_defaults() {
 			array( 'title' => '', 'url' => '' ),
 			array( 'title' => '', 'url' => '' ),
 		),
+		'modal_call_link'     => '',
+		'modal_telegram_link' => '',
 		'socials'          => array(),
 		'socials_rgb'      => array(),
 	);
+}
+
+/**
+ * Номер для ссылки tel: (только цифры и ведущий +).
+ *
+ * @param string $phone Номер в любом формате.
+ * @return string
+ */
+function tolstenko_contact_phone_href( $phone ) {
+	$phone = trim( (string) $phone );
+	$plus  = strpos( $phone, '+' ) === 0 ? '+' : '';
+	return $plus . preg_replace( '/\D/', '', $phone );
 }
 
 /**
@@ -129,6 +145,18 @@ function tolstenko_sanitize_contact_data( $raw ) {
 	}
 	$base['footer_copyright']    = sanitize_text_field( (string) ( $raw['footer_copyright'] ?? '' ) );
 	$base['footer_links']     = tolstenko_sanitize_contact_footer_links( $raw['footer_links'] ?? array() );
+
+	// Модальное окно: ссылки «Позвонить» / «Telegram» в форме (пусто — из контактов).
+	$modal_call_link = trim( (string) ( $raw['modal_call_link'] ?? '' ) );
+	if ( $modal_call_link !== '' && ! preg_match( '~^[a-z][a-z0-9+.-]*:~i', $modal_call_link ) && preg_match( '~^[+\d][\d\s().-]*$~', $modal_call_link ) ) {
+		$modal_call_digits = tolstenko_contact_phone_href( $modal_call_link );
+		$modal_call_link   = $modal_call_digits !== '' ? 'tel:' . $modal_call_digits : '';
+	} else {
+		$modal_call_link = esc_url_raw( $modal_call_link );
+	}
+	$base['modal_call_link']     = $modal_call_link;
+	$base['modal_telegram_link'] = esc_url_raw( trim( (string) ( $raw['modal_telegram_link'] ?? '' ) ) );
+
 	$base['socials']          = tolstenko_sanitize_contact_social_rows( $raw['socials'] ?? array() );
 	$base['socials_rgb']      = tolstenko_sanitize_contact_social_rows( $raw['socials_rgb'] ?? array() );
 	return $base;
@@ -580,6 +608,20 @@ function tolstenko_render_contact_data_admin_page() {
 							</div>
 						<?php endfor; ?>
 					</div>
+				</div>
+			</div>
+
+			<div class="tolstenko-cd-card">
+				<h2 style="margin-top:0;"><?php esc_html_e( 'Модальное окно', 'tolstenko-theme' ); ?></h2>
+				<div class="row">
+					<label for="tolstenko-cd-modal-call-link"><?php esc_html_e( 'Ссылка «Позвонить»', 'tolstenko-theme' ); ?></label>
+					<input type="text" id="tolstenko-cd-modal-call-link" name="tolstenko_contact_data[modal_call_link]" value="<?php echo esc_attr( $data['modal_call_link'] ); ?>" placeholder="tel:+7 911 299-69-09">
+					<p class="description"><?php esc_html_e( 'Ссылка в форме модального окна ({modal_links}). Если пусто — используется телефон из «Контактных данных».', 'tolstenko-theme' ); ?></p>
+				</div>
+				<div class="row">
+					<label for="tolstenko-cd-modal-tg-link"><?php esc_html_e( 'Ссылка «Telegram»', 'tolstenko-theme' ); ?></label>
+					<input type="url" id="tolstenko-cd-modal-tg-link" name="tolstenko_contact_data[modal_telegram_link]" value="<?php echo esc_attr( $data['modal_telegram_link'] ); ?>" placeholder="https://t.me/...">
+					<p class="description"><?php esc_html_e( 'Ссылка в форме модального окна ({modal_links}). Если пусто — используется Telegram из «Контактных данных».', 'tolstenko-theme' ); ?></p>
 				</div>
 			</div>
 
