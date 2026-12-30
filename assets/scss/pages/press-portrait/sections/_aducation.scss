@@ -206,13 +206,14 @@
     align-items: stretch;
     grid-gap: vw(20px, $mobile);
     @media (min-width: $desk) {
-      max-width: vw(404px, $desktop);
+    grid-template-columns: 1fr;
+      max-width: vw(320px, $desktop);
       justify-content: center;
       grid-gap: vw(20px, $desktop);
       padding: vw(13px, $desktop) vw(10px, $desktop);
     }
     @media (min-width: $desk_large) {
-      max-width: vw(404px, $desktop_large);
+      max-width: vw(320px, $desktop_large);
       justify-content: center;
       grid-gap: vw(20px, $desktop_large);
       padding: vw(13px, $desktop_large) vw(10px, $desktop_large);
@@ -225,17 +226,18 @@
     align-items: center;
     width: 100%;
     height: auto;
-    aspect-ratio: 182/289;
+    aspect-ratio: 182/280;
     border-radius: vw(15px, $mobile);
     background-color: var(--gray-12-color);
     overflow: hidden;
     color: var(--gray-25-color);
     @media (min-width: $desk) {
-      max-width: vw(182px, $desktop);
+      // max-width: vw(182px, $desktop);
+      max-width: unset;
       border-radius: vw(15px, $desktop);
     }
     @media (min-width: $desk_large) {
-      max-width: vw(182px, $desktop_large);
+      // max-width: vw(182px, $desktop_large);
       border-radius: vw(15px, $desktop_large);
     }
     img {

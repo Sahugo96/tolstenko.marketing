@@ -87,7 +87,7 @@
     margin-top: vw(20px, $mobile);
     @media (min-width: $desk) {
       margin-top: vw(24px, $desktop);
-      max-width: 66%;
+      // max-width: 66%;
     }
     @media (min-width: $desk_large) {
       margin-top: vw(24px, $desktop_large);
